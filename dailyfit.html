@@ -237,7 +237,7 @@
         <div>
           <div class="text-[11px] text-slate-500 mb-1.5">快速點選常見動作：</div>
           <div class="flex flex-wrap gap-1.5">
-            <button type="button" onclick="fillPresetExercise('收下巴 Chin Tuck', 'time', 3, 3, 10, 'chintuck', 'chin-tuck.gif', '頭水平向後收，向前望，唔好低頭或仰頭')" class="text-xs px-2.5 py-1 rounded-lg bg-emerald-100 hover:bg-emerald-200 text-emerald-800 font-bold border border-emerald-200">✨ 收下巴 Chin Tuck 3秒</button>
+            <button type="button" onclick="fillPresetExercise('收下巴 Chin Tuck', 'time', 3, 3, 10, 'chintuck', '/assets/img/chin-tuck.gif', '頭水平向後收，向前望，唔好低頭或仰頭')" class="text-xs px-2.5 py-1 rounded-lg bg-emerald-100 hover:bg-emerald-200 text-emerald-800 font-bold border border-emerald-200">✨ 收下巴 Chin Tuck 3秒</button>
             <button type="button" onclick="fillPresetExercise('跳高', 'reps', 10, 3, 15, 'jump', '', '')" class="text-xs px-2.5 py-1 rounded-lg bg-white border border-slate-200 hover:bg-slate-100 text-slate-700 font-medium">跳高 10下</button>
             <button type="button" onclick="fillPresetExercise('平板支撐', 'time', 30, 2, 15, 'plank', '', '')" class="text-xs px-2.5 py-1 rounded-lg bg-white border border-slate-200 hover:bg-slate-100 text-slate-700 font-medium">平板支撐 30秒</button>
             <button type="button" onclick="fillPresetExercise('深蹲', 'reps', 12, 3, 20, 'squat', '', '')" class="text-xs px-2.5 py-1 rounded-lg bg-white border border-slate-200 hover:bg-slate-100 text-slate-700 font-medium">深蹲 12下</button>
@@ -546,7 +546,7 @@
         <button onclick="closeGuideModal()" class="w-8 h-8 rounded-full bg-slate-100 text-slate-600 font-bold flex items-center justify-center">✕</button>
       </div>
       <div class="bg-white border border-slate-200 rounded-2xl overflow-hidden flex items-center justify-center p-2">
-        <img src="chin-tuck-compare (1).jpg" onerror="this.onerror=null; this.src='chin-tuck.gif';" alt="收下巴 Chin Tuck 姿勢對比" class="max-h-64 w-auto object-contain" />
+        <img src="/assets/img/chin-tuck-compare.jpg" onerror="this.onerror=null; this.src='/assets/img/chin-tuck.gif';" alt="收下巴 Chin Tuck 姿勢對比" class="max-h-64 w-auto object-contain" />
       </div>
       <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-3 text-xs text-emerald-900 space-y-1">
         <div class="font-bold">✅ 正確做法（每次保持 3 秒）：</div>
@@ -1090,7 +1090,7 @@
             sets: 3,
             rest: 10,
             anim: 'chintuck',
-            gifUrl: 'chin-tuck.gif',
+            gifUrl: '/assets/img/chin-tuck.gif',
             cue: '頭水平向後收，向前望，唔好低頭或仰頭'
           }
         ]
@@ -1176,7 +1176,7 @@
       const anim = document.getElementById('new-ex-anim').value || (type === 'time' ? 'chintuck' : 'jump');
 
       if (!gifUrl && name.toLowerCase().includes('chin tuck')) {
-        gifUrl = 'chin-tuck.gif';
+        gifUrl = '/assets/img/chin-tuck.gif';
       }
 
       if (!name) return;
