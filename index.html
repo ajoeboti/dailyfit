@@ -127,6 +127,12 @@
         </button>
       </div>
 
+      <!-- Weekday suggestion: hint only, does not overwrite the saved programme -->
+      <div id="weekday-plan" class="rounded-2xl border border-sky-200 bg-sky-50 px-4 py-3">
+        <p id="weekday-plan-text" class="text-sm font-semibold text-sky-950 leading-relaxed">今日建議</p>
+        <button id="weekday-plan-btn" type="button" class="hidden mt-2 px-3 py-1.5 rounded-xl bg-white border border-sky-200 text-sky-800 text-xs font-bold hover:bg-sky-100"></button>
+      </div>
+
       <!-- Programme Selector Pills -->
       <div>
         <div class="flex items-center justify-between mb-2.5">
@@ -148,7 +154,7 @@
               ● 今日待完成
             </span>
             <h3 id="selected-prog-name" class="text-2xl font-black tracking-tight text-slate-900">日常體態修正 & 燃脂</h3>
-            <p id="selected-prog-desc" class="text-xs text-slate-500 mt-1">包含收下巴 Chin Tuck 3秒修正頸椎前傾，每日快速喚醒</p>
+            <p id="selected-prog-desc" class="text-xs text-slate-500 mt-1">收下巴（每次停 3 秒）＋跳高及平板支撐。練習頭部位置，唔保證改變頸椎弧度。</p>
           </div>
         </div>
 
@@ -173,23 +179,43 @@
           <!-- Populated by JS -->
         </div>
 
-        <!-- Pace Setting for Rep-based exercises -->
-        <div class="flex items-center justify-between bg-slate-50 border border-slate-200 rounded-2xl px-3.5 py-2.5 mb-5">
-          <div class="text-xs text-slate-700 font-semibold">
-            計次動作節奏 <span class="text-slate-400 font-normal">(自動倒數速度)</span>
+        <!-- Pace Setting for plain rep-count exercises (jumps, squats). Hold doses ignore this. -->
+        <div class="bg-slate-50 border border-slate-200 rounded-2xl px-3.5 py-2.5 mb-4">
+          <div class="flex items-center justify-between gap-3">
+            <div class="text-xs text-slate-700 font-semibold">
+              計次動作節奏 <span class="text-slate-400 font-normal">(自動倒數速度)</span>
+            </div>
+            <select id="rep-pace-select" onchange="updateRepPace(this.value)" class="bg-white text-xs font-bold text-slate-800 rounded-xl px-2.5 py-1.5 border border-slate-300 focus:outline-none focus:border-emerald-500">
+              <option value="1.5">快節奏 (1.5秒/下)</option>
+              <option value="2.0" selected>標準節奏 (2.0秒/下)</option>
+              <option value="2.8">慢速標準 (2.8秒/下)</option>
+            </select>
           </div>
-          <select id="rep-pace-select" onchange="updateRepPace(this.value)" class="bg-white text-xs font-bold text-slate-800 rounded-xl px-2.5 py-1.5 border border-slate-300 focus:outline-none focus:border-emerald-500">
-            <option value="1.5">快節奏 (1.5秒/下)</option>
-            <option value="2.0" selected>標準節奏 (2.0秒/下)</option>
-            <option value="2.8">慢速標準 (2.8秒/下)</option>
-          </select>
+          <p class="text-[11px] text-slate-500 mt-1.5 leading-relaxed">跳高、深蹲呢類計次先用上面節奏。有「每次停幾秒」或者自己節奏嘅動作，會跟該動作嘅秒數。</p>
+        </div>
+
+        <div id="neck-safety" class="hidden mb-4 rounded-2xl border border-slate-200 bg-slate-50 px-3.5 py-3 text-xs leading-relaxed text-slate-600">
+          <div class="font-bold text-slate-800 mb-1">練習之前</div>
+          <p id="neck-safety-text"></p>
         </div>
 
         <!-- BIG START BUTTON -->
-        <button onclick="startWorkoutSession()" class="w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-emerald-500 via-emerald-600 to-teal-600 hover:brightness-105 active:scale-[0.98] text-white font-black text-xl tracking-wide shadow-lg shadow-emerald-600/25 flex items-center justify-center gap-3 transition-all">
+        <button id="btn-start-workout" onclick="startWorkoutSession()" class="w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-emerald-500 via-emerald-600 to-teal-600 hover:brightness-105 active:scale-[0.98] text-white font-black text-xl tracking-wide shadow-lg shadow-emerald-600/25 flex items-center justify-center gap-3 transition-all">
           <span>START 開始運動</span>
           <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
         </button>
+      </section>
+
+      <section class="rounded-3xl border border-slate-200 bg-white p-4 shadow-sm space-y-3">
+        <p class="text-xs leading-relaxed text-slate-600">居家練習參考，唔係診斷，亦唔係個人化醫療建議。</p>
+        <details id="neck-library" class="group">
+          <summary class="cursor-pointer text-sm font-extrabold text-slate-900 list-none flex items-center justify-between gap-3">
+            <span>頸肩背動作說明、可替換動作同延伸閱讀</span>
+            <span class="text-slate-400 text-xs font-bold group-open:hidden">展開</span>
+            <span class="text-slate-400 text-xs font-bold hidden group-open:inline">收起</span>
+          </summary>
+          <div id="neck-library-body" class="mt-3 space-y-3"></div>
+        </details>
       </section>
     </main>
 
@@ -220,7 +246,7 @@
       <div class="space-y-2.5">
         <div class="flex items-center justify-between">
           <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500">組合內動作列表 (可調整次序)</h3>
-          <button onclick="resetDefaultProgrammes()" class="text-[11px] text-slate-500 hover:text-slate-800 underline">還原預設組合</button>
+          <button onclick="resetDefaultProgrammes()" title="還原預設運動組合，保留你另外新增嘅組合同打卡紀錄" class="text-[11px] text-slate-500 hover:text-slate-800 underline">還原預設組合</button>
         </div>
         <div id="custom-exercise-list" class="space-y-2.5">
           <!-- Populated by JS -->
@@ -236,12 +262,8 @@
         <!-- Quick Presets Chips -->
         <div>
           <div class="text-[11px] text-slate-500 mb-1.5">快速點選常見動作：</div>
-          <div class="flex flex-wrap gap-1.5">
-            <button type="button" onclick="fillPresetExercise('收下巴 Chin Tuck', 'time', 3, 3, 10, 'chintuck', '/assets/img/chin-tuck.gif', '頭水平向後收，向前望，唔好低頭或仰頭')" class="text-xs px-2.5 py-1 rounded-lg bg-emerald-100 hover:bg-emerald-200 text-emerald-800 font-bold border border-emerald-200">✨ 收下巴 Chin Tuck 3秒</button>
-            <button type="button" onclick="fillPresetExercise('跳高', 'reps', 10, 3, 15, 'jump', '', '')" class="text-xs px-2.5 py-1 rounded-lg bg-white border border-slate-200 hover:bg-slate-100 text-slate-700 font-medium">跳高 10下</button>
-            <button type="button" onclick="fillPresetExercise('平板支撐', 'time', 30, 2, 15, 'plank', '', '')" class="text-xs px-2.5 py-1 rounded-lg bg-white border border-slate-200 hover:bg-slate-100 text-slate-700 font-medium">平板支撐 30秒</button>
-            <button type="button" onclick="fillPresetExercise('深蹲', 'reps', 12, 3, 20, 'squat', '', '')" class="text-xs px-2.5 py-1 rounded-lg bg-white border border-slate-200 hover:bg-slate-100 text-slate-700 font-medium">深蹲 12下</button>
-          </div>
+          <div id="preset-chip-row" class="flex flex-wrap gap-1.5"></div>
+          <p id="preset-dose-note" class="text-[11px] text-slate-500 mt-1.5 leading-relaxed"></p>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -254,6 +276,7 @@
             <select id="new-ex-type" onchange="updateNewExUnitLabel()" class="w-full bg-white border border-slate-300 rounded-xl px-3 py-2 text-sm text-slate-900 focus:outline-none focus:border-emerald-500">
               <option value="time">計時間 (秒)</option>
               <option value="reps">計次數 (下)</option>
+              <option value="holds">次數＋每次停留 (秒)</option>
             </select>
           </div>
         </div>
@@ -271,6 +294,11 @@
             <label class="block text-xs text-slate-600 font-semibold mb-1">組間休息 (秒)</label>
             <input id="new-ex-rest" type="number" min="3" max="180" value="10" required class="w-full bg-white border border-slate-300 rounded-xl px-3 py-2 text-sm font-bold text-slate-900 tabular-nums focus:outline-none focus:border-emerald-500" />
           </div>
+        </div>
+
+        <div id="new-ex-hold-wrap" class="hidden">
+          <label class="block text-xs text-slate-600 font-semibold mb-1">每次停留 (秒)</label>
+          <input id="new-ex-hold" type="number" min="1" max="120" value="5" class="w-full bg-white border border-slate-300 rounded-xl px-3 py-2 text-sm font-bold text-slate-900 tabular-nums focus:outline-none focus:border-emerald-500" />
         </div>
 
         <div>
@@ -435,9 +463,10 @@
       </div>
 
       <!-- Coaching Cue Text -->
-      <p id="active-ex-cue" class="hidden text-xs font-semibold text-slate-600 bg-slate-50 border border-slate-200 rounded-xl px-3 py-1.5 mb-2 max-w-xs">
+      <p id="active-ex-cue" class="hidden text-xs font-semibold text-slate-600 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 mb-2 max-w-sm leading-relaxed">
         頭水平向後收，向前望，唔好低頭或仰頭
       </p>
+      <button id="btn-open-step-guide" type="button" onclick="openCurrentStepGuide()" class="hidden mb-2 text-xs font-bold text-emerald-700 underline">睇動作說明</button>
 
       <!-- Circular Countdown / Rep Ring -->
       <div class="relative w-44 h-44 sm:w-52 sm:h-52 flex items-center justify-center my-1">
@@ -471,7 +500,7 @@
         <span>⏸ 暫停</span>
       </button>
       <button id="btn-skip-step" onclick="skipCurrentStep()" class="py-3.5 rounded-2xl bg-slate-100 border border-slate-300 hover:bg-slate-200 text-slate-800 font-bold text-sm flex items-center justify-center gap-1 transition active:scale-[0.98]">
-        <span>跳過 ⏭</span>
+        <span id="skip-label">跳過 ⏭</span>
       </button>
     </div>
 
@@ -516,7 +545,7 @@
       </div>
 
       <div class="w-full bg-slate-50 border border-slate-200 rounded-2xl p-4 text-xs text-slate-600 leading-relaxed">
-        太棒了！每日堅持少少時間，身體與體態就會慢慢改變。聽日同一時間繼續保持！💪
+        今日呢一段做完就得。如果仍然舒服，聽日同一時間可以再繼續。
       </div>
 
       <button onclick="closeWorkoutOverlay()" class="w-full py-4 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-600 text-white font-black text-lg shadow-lg shadow-emerald-600/25 active:scale-[0.98] transition">
@@ -538,22 +567,15 @@
     </div>
   </div>
 
-  <!-- Posture Guide Modal for Chin Tuck Comparison -->
-  <div id="guide-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-white border border-slate-200 rounded-3xl p-5 max-w-md w-full space-y-4 shadow-2xl">
-      <div class="flex items-center justify-between">
-        <h3 class="text-base font-black text-slate-900">收下巴 Chin Tuck 姿勢要點</h3>
-        <button onclick="closeGuideModal()" class="w-8 h-8 rounded-full bg-slate-100 text-slate-600 font-bold flex items-center justify-center">✕</button>
+  <!-- Exercise guide: demo, dose, caution. Content is filled from the selected exercise. -->
+  <div id="guide-modal" class="hidden fixed inset-0 z-[80] bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white border border-slate-200 rounded-3xl p-5 max-w-md w-full max-h-[90vh] overflow-y-auto space-y-4 shadow-2xl">
+      <div class="flex items-center justify-between gap-3">
+        <h3 id="guide-title" class="text-base font-black text-slate-900">動作說明</h3>
+        <button type="button" onclick="closeGuideModal()" class="w-8 h-8 rounded-full bg-slate-100 text-slate-600 font-bold flex items-center justify-center shrink-0">✕</button>
       </div>
-      <div class="bg-white border border-slate-200 rounded-2xl overflow-hidden flex items-center justify-center p-2">
-        <img src="/assets/img/chin-tuck-compare.jpg" onerror="this.onerror=null; this.src='/assets/img/chin-tuck.gif';" alt="收下巴 Chin Tuck 姿勢對比" class="max-h-64 w-auto object-contain" />
-      </div>
-      <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-3 text-xs text-emerald-900 space-y-1">
-        <div class="font-bold">✅ 正確做法（每次保持 3 秒）：</div>
-        <p>• 開始位置：頭可以稍微向前。</p>
-        <p>• 動作執行：頭水平向後收，眼睛向前望，唔好低頭或仰頭。</p>
-      </div>
-      <button onclick="closeGuideModal()" class="w-full py-3 rounded-xl bg-slate-900 text-white font-bold text-sm">明白！</button>
+      <div id="guide-body" class="space-y-3"></div>
+      <button type="button" onclick="closeGuideModal()" class="w-full py-3 rounded-xl bg-slate-900 text-white font-bold text-sm">明白</button>
     </div>
   </div>
 
@@ -565,12 +587,247 @@
        1. DATA & STATE MANAGEMENT (localStorage Persistence)
        ========================================================================= */
     const STORAGE_KEY = 'dailyfit_hk_data_v2_white';
+    const LEGACY_DEFAULT_IDS = ['prog-basic', 'prog-office', 'prog-core'];
+
+    const SAFETY_TEXT = '呢啲係一般居家練習參考，唔係診斷，亦唔係個人化醫療建議，唔能夠取代物理治療或睇醫生。若已經有治療師或醫師嘅處方，以佢哋為準。練習期間不適應保持大約 3/10 或以下，並期望約兩小時內回落；否則減量或停止。如有麻痺、手放射性痛、無力、頭暈，停止並求醫。呢套練習唔承諾改善 X 光上的頸椎弧度。';
+
+    const OVERVIEW_LINKS = [
+      { href: 'https://sportsmedicine.tw/content/rehab/', label: '居家復健總覽' },
+      { href: 'https://sportsmedicine.tw/content/rehab/neck-pain/', label: '頸痛相關說明' }
+    ];
+
+    function cloneData(obj) {
+      return JSON.parse(JSON.stringify(obj));
+    }
+
+    function escapeHtml(value) {
+      return String(value ?? '').replace(/[&<>"']/g, (ch) => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#39;'
+      }[ch]));
+    }
+
+    function normalizeAssetPath(url) {
+      if (typeof url !== 'string' || !url) return '';
+      if (url.startsWith('data:') || url.startsWith('blob:') || /^https?:\/\//i.test(url)) return url;
+      if (url.startsWith('/assets/img/')) return url.slice(1);
+      return url;
+    }
+
+    function isAllowedReadMore(url) {
+      return typeof url === 'string' && url.startsWith('https://sportsmedicine.tw/');
+    }
+
+    // Neck plan. `holds` means each rep is its own countdown of holdSeconds,
+    // with a short release between reps, then the longer `rest` between sets.
+    // Plain `reps` keep the old pace counter. A per-exercise paceSeconds overrides it.
+    const NECK_LIBRARY = [
+      {
+        key: 'chin',
+        presetLabel: '收下巴 停 5 秒',
+        presetNote: '每日頸肩劑量：2 組，每組 10 次，每次倒數 5 秒。次與次之間有 2 秒放鬆。',
+        name: '收下巴 Chin Tuck',
+        type: 'holds',
+        value: 10,
+        holdSeconds: 5,
+        releaseSeconds: 2,
+        sets: 2,
+        rest: 30,
+        setNoun: '組',
+        anim: 'chintuck',
+        track: 'neck',
+        gifUrl: 'assets/img/chin-tuck.gif',
+        compareUrl: 'assets/img/chin-tuck-compare.jpg',
+        readMore: 'https://sportsmedicine.tw/content/rehab/videos/chin-tuck/',
+        cue: '望住前方，下巴水平向後收，好似淺嘅雙下巴。唔好低頭、仰頭或大力。',
+        detail: {
+          intro: '坐或企直，望住前方，下巴水平向後收，好似做一個好淺嘅雙下巴，停幾秒再放鬆。',
+          help: '練習深層頸屈肌同頭部位置控制，減輕長期頭向前傾嘅負荷。',
+          caution: '唔好低頭或仰頭；動作要細同穩；唔好用大力。',
+          dose: '每日 2 組，每組 10 次，每次停 5 秒。',
+          note: '每次倒數 5 秒停住，跟住 2 秒放鬆，再做下一次。組與組之間先至長休息。'
+        }
+      },
+      {
+        key: 'scap',
+        presetLabel: '肩胛後收',
+        presetNote: '計時行 10 次、每次停 5 秒。劑量範圍係 10–12 次；想做多啲，改次數就得。',
+        name: '肩胛後收 Scapular Squeeze',
+        type: 'holds',
+        value: 10,
+        holdSeconds: 5,
+        releaseSeconds: 2,
+        sets: 2,
+        rest: 30,
+        setNoun: '組',
+        anim: 'scapular',
+        track: 'neck',
+        gifUrl: 'assets/img/scapular-squeeze.gif',
+        compareUrl: 'assets/img/scapular-compare.jpg',
+        readMore: 'https://sportsmedicine.tw/content/rehab/videos/scapular-squeeze/',
+        cue: '肩放鬆，兩邊肩胛骨向後、稍微向下夾。唔好聳肩，亦唔好過度弓腰。',
+        detail: {
+          intro: '肩放鬆，將兩邊肩胛骨向後、稍微向下夾，停住再放鬆。',
+          help: '喚醒中下斜方同菱形肌，練習肩胛向後向下，而唔係用上斜方聳肩。',
+          caution: '唔好聳肩；夾嘅幅度要明顯，但唔好過度弓腰。',
+          dose: '每日 2 組，每組 10–12 次，每次停 5 秒。',
+          note: '計時行 10 次，每次停 5 秒。範圍係 10–12 次；想做多啲，可以喺自訂組合改次數。'
+        }
+      },
+      {
+        key: 'iso',
+        presetLabel: '頸等長收縮',
+        presetNote: '四個方向各停 5 秒算一輪，做 2 輪。方向之間有 2 秒換手。',
+        name: '頸等長收縮 Neck Isometrics',
+        type: 'holds',
+        value: 4,
+        holdSeconds: 5,
+        releaseSeconds: 2,
+        releaseCue: '換方向',
+        repLabels: ['前額', '後腦', '左太陽穴', '右太陽穴'],
+        sets: 2,
+        rest: 40,
+        setNoun: '輪',
+        anim: 'isometric',
+        track: 'neck',
+        gifUrl: 'assets/img/isometrics.gif',
+        compareUrl: 'assets/img/isometrics-compare.jpg',
+        readMore: 'https://sportsmedicine.tw/content/rehab/videos/neck-isometric/',
+        cue: '頭保持唔郁，用手輕輕對抗，力度大約三至五成。暈、麻痺或手放射性痛就停。',
+        detail: {
+          intro: '頭保持唔郁，用手輕輕喺前額、後腦、左太陽穴、右太陽穴對抗，力度大約三至五成。',
+          help: '喺唔需要大幅度郁頸嘅情況下，練習頸部周圍肌力同控制。',
+          caution: '頭唔好被推郁；力度唔好過頭；如暈、麻痺或手放射性痛就停。',
+          dose: '一三五進行。四個方向做一輪（前、後、左、右），每個方向對抗約 5 秒，可做 2 輪。',
+          note: '一輪會順序做前額、後腦、左、右。每個方向倒數 5 秒，中間有 2 秒換手。'
+        }
+      },
+      {
+        key: 'wall',
+        presetLabel: '靠牆天使',
+        presetNote: '計時行 8 次，每次大約 6 秒慢慢上落。範圍係 8–10 次。可以改用俯臥 T。',
+        name: '靠牆天使 Wall Angels',
+        type: 'reps',
+        value: 8,
+        paceSeconds: 6,
+        sets: 2,
+        rest: 40,
+        anim: 'wall',
+        track: 'neck',
+        gifUrl: 'assets/img/wall-angels.gif',
+        compareUrl: 'assets/img/wall-angels-compare.jpg',
+        readMore: 'https://sportsmedicine.tw/content/rehab/videos/wall-angel/',
+        cue: '背同頭輕貼牆，腰唔好刻意拱起。雙手沿牆慢慢向上，再循原路落返。唔好聳肩，亦唔使全程貼牆。',
+        detail: {
+          intro: '背同頭輕貼牆，腰唔好刻意拱起；雙手沿牆慢慢向上，再循原路落返。',
+          help: '練習肩胛同肩部嘅活動控制。',
+          caution: '唔好聳肩；腰唔好拱起；做到舒適範圍就得，唔好強迫雙手全程貼牆。',
+          dose: '一三五，2 組，每組 8–10 次。與俯臥 T 二選一。',
+          note: '計時行 8 次，每次大約 6 秒慢慢上落。範圍係 8–10 次；想改次數，喺自訂組合調。今日唔方便靠牆，就用俯臥 T 代替。'
+        }
+      },
+      {
+        key: 'prone',
+        presetLabel: '俯臥 T',
+        presetNote: '用來代替靠牆天使，唔係每日主流程。計時行 8 次，大約 6 秒一趟。',
+        name: '俯臥 T Prone T',
+        type: 'reps',
+        value: 8,
+        paceSeconds: 6,
+        sets: 2,
+        rest: 40,
+        anim: 'prone',
+        track: 'neck',
+        gifUrl: 'assets/img/prone-t.gif',
+        compareUrl: 'assets/img/prone-t-compare.jpg',
+        readMore: 'https://sportsmedicine.tw/content/rehab/videos/prone-t-raise/',
+        cue: '趴住，雙手向兩側成 T 字，輕輕提起。肩胛向後向下，頭頸放鬆望地，唔好抬頭或甩手。',
+        detail: {
+          intro: '趴住，雙手向兩側打開成 T 字，輕輕提起雙臂，肩胛向後向下，頭頸放鬆望地。',
+          help: '喺冇靠牆嘅情況下練習肩胛後收同中斜方控制。',
+          caution: '頸唔好抬頭；提起要輕，唔好靠擺動或大力甩手。',
+          dose: '若今日用呢個代替靠牆天使，2 組，每組 8–10 次。',
+          note: '預設主流程用靠牆天使。想改用俯臥 T，喺自訂組合加入，或者喺一三五組合入面換走靠牆天使。計時行 8 次，大約 6 秒一趟。'
+        }
+      },
+      {
+        key: 'trap',
+        presetLabel: '上斜方肌伸展',
+        presetNote: '左右各倒數 25 秒算一輪，做 2 輪。建議範圍大約 20–30 秒，緊就早停。',
+        name: '上斜方肌伸展 Upper Trap Stretch',
+        type: 'holds',
+        value: 2,
+        holdSeconds: 25,
+        releaseSeconds: 2,
+        releaseCue: '換邊',
+        repLabels: ['左邊', '右邊'],
+        sets: 2,
+        rest: 40,
+        setNoun: '輪',
+        anim: 'stretch',
+        track: 'neck',
+        gifUrl: 'assets/img/upper-trap-stretch.gif',
+        compareUrl: 'assets/img/upper-trap-stretch-compare.jpg',
+        readMore: 'https://sportsmedicine.tw/content/rehab/videos/upper-trap-stretch/',
+        cue: '坐穩，一邊耳向同側肩輕輕側。另一邊肩保持向下，唔好用力扳。手痺或頭暈就停。',
+        detail: {
+          intro: '坐穩，一邊耳向同側肩輕輕側過去，另一邊肩保持向下；可用手輕輕放喺頭側協助，唔好用力扳。',
+          help: '放鬆常常代償收緊嘅上斜方。',
+          caution: '對側肩唔好聳起；唔好用力拉；如果手痺或頭暈就停。',
+          dose: '一三五，每邊停留約 20–30 秒，做 2 輪，範圍要保守。',
+          note: '計時用 25 秒做參考。未到時間已經緊，可以撳「跳過成組」。左右兩邊算一輪，做 2 輪。'
+        }
+      },
+      {
+        key: 'row',
+        presetLabel: '彈力帶划船',
+        presetNote: '可選，預設唔放入主流程。冇帶就做肩胛後收。計時行 10 次，大約 4 秒一趟。',
+        name: '彈力帶划船 Band Row',
+        type: 'reps',
+        value: 10,
+        paceSeconds: 4,
+        sets: 2,
+        rest: 40,
+        anim: 'row',
+        track: 'neck',
+        gifUrl: 'assets/img/band-row.gif',
+        compareUrl: 'assets/img/band-row-compare.jpg',
+        readMore: 'https://sportsmedicine.tw/content/rehab/videos/band-row/',
+        cue: '先夾肩胛，再屈肘將手拉近身體，慢慢放返。唔好聳肩或大幅後仰。冇帶就改做肩胛後收。',
+        detail: {
+          intro: '握住固定喺前面嘅彈力帶，先夾肩胛，再屈肘將手拉近身體，慢慢放返。',
+          help: '加強肩胛後收同上背拉力。',
+          caution: '唔好聳肩；唔好靠大幅後仰借力；冇帶可以用肩胛後收代替。',
+          dose: '一三五可選，2 組，每組 8–12 次。',
+          note: '預設唔放入一三五主流程。計時行 10 次，大約 4 秒一趟，範圍係 8–12 次。冇彈力帶就唔使做，用肩胛後收代替。'
+        }
+      }
+    ];
+
+    function neckTemplate(key) {
+      const found = NECK_LIBRARY.find((item) => item.key === key);
+      if (!found) throw new Error('Unknown neck exercise: ' + key);
+      return found;
+    }
+
+    function instantiateExercise(template, id, rest) {
+      const ex = cloneData(template);
+      delete ex.key;
+      delete ex.presetLabel;
+      delete ex.presetNote;
+      ex.id = id;
+      if (rest != null) ex.rest = rest;
+      return ex;
+    }
 
     const DEFAULT_PROGRAMMES = [
       {
         id: 'prog-basic',
         name: '日常體態修正 & 燃脂',
-        desc: '收下巴 Chin Tuck 3秒修正頸椎 + 跳高及平板支撐',
+        desc: '收下巴（每次停 3 秒）＋跳高及平板支撐。練習頭部位置，唔保證改變頸椎弧度。',
         exercises: [
           {
             id: 'ex-chintuck',
@@ -580,7 +837,8 @@
             sets: 3,
             rest: 10,
             anim: 'chintuck',
-            gifUrl: '/assets/img/chin-tuck.gif',
+            gifUrl: 'assets/img/chin-tuck.gif',
+            compareUrl: 'assets/img/chin-tuck-compare.jpg',
             cue: '頭水平向後收，向前望，唔好低頭或仰頭'
           },
           {
@@ -610,7 +868,7 @@
       {
         id: 'prog-office',
         name: '辦公室肩頸鬆一鬆',
-        desc: '低頭族救星！快速改善烏龜頸與久坐僵硬',
+        desc: '收下巴（每次停 3 秒）＋深蹲及高抬腿，畀久坐之後郁一郁。唔承諾快速改變頸部形態。',
         exercises: [
           {
             id: 'ex-o1',
@@ -620,7 +878,8 @@
             sets: 4,
             rest: 8,
             anim: 'chintuck',
-            gifUrl: '/assets/img/chin-tuck.gif',
+            gifUrl: 'assets/img/chin-tuck.gif',
+            compareUrl: 'assets/img/chin-tuck-compare.jpg',
             cue: '頭水平向後收，向前望，唔好低頭或仰頭'
           },
           {
@@ -656,14 +915,112 @@
           { id: 'ex-c2', name: '登山者跑', type: 'reps', value: 16, sets: 3, rest: 15, anim: 'jump', gifUrl: '', cue: '' },
           { id: 'ex-c3', name: '深蹲', type: 'reps', value: 12, sets: 3, rest: 15, anim: 'squat', gifUrl: '', cue: '' }
         ]
+      },
+      {
+        id: 'prog-neck-daily',
+        name: '每日頸肩',
+        track: 'neck',
+        desc: '星期二、四、六用呢個就得。收下巴同肩胛後收，大約 5–8 分鐘。練習控制同位置，唔承諾改變頸椎弧度。',
+        exercises: [
+          instantiateExercise(neckTemplate('chin'), 'daily-chin', 30),
+          instantiateExercise(neckTemplate('scap'), 'daily-scap', 30)
+        ]
+      },
+      {
+        id: 'prog-neck-mwf',
+        name: '一三五頸肩背',
+        track: 'neck',
+        desc: '星期一、三、五。每日兩個動作，再加頸等長收縮、靠牆天使同上斜方肌伸展。計時大約 15 分鐘，連擺位大約 15–20 分鐘。俯臥 T 可以代替靠牆天使；彈力帶划船可選，預設唔放喺主流程，冇帶就做肩胛後收。',
+        exercises: [
+          instantiateExercise(neckTemplate('chin'), 'mwf-chin', 40),
+          instantiateExercise(neckTemplate('scap'), 'mwf-scap', 40),
+          instantiateExercise(neckTemplate('iso'), 'mwf-iso', 40),
+          instantiateExercise(neckTemplate('wall'), 'mwf-wall', 40),
+          instantiateExercise(neckTemplate('trap'), 'mwf-trap', 40)
+        ]
       }
     ];
 
+    const LEGACY_DESC = {
+      'prog-basic': {
+        '收下巴 Chin Tuck 3秒修正頸椎 + 跳高及平板支撐':
+          '收下巴（每次停 3 秒）＋跳高及平板支撐。練習頭部位置，唔保證改變頸椎弧度。'
+      },
+      'prog-office': {
+        '低頭族救星！快速改善烏龜頸與久坐僵硬':
+          '收下巴（每次停 3 秒）＋深蹲及高抬腿，畀久坐之後郁一郁。唔承諾快速改變頸部形態。'
+      }
+    };
+
+    const PRESETS = [
+      {
+        key: 'chin3',
+        label: '收下巴 3 秒',
+        neck: false,
+        note: '呢個係舊組合嘅短版本：每次停 3 秒。每日頸肩計劃係每次停 5 秒、每組 10 次。',
+        name: '收下巴 Chin Tuck',
+        type: 'time',
+        value: 3,
+        sets: 3,
+        rest: 10,
+        anim: 'chintuck',
+        gifUrl: 'assets/img/chin-tuck.gif',
+        cue: '頭水平向後收，向前望，唔好低頭或仰頭',
+        extra: { compareUrl: 'assets/img/chin-tuck-compare.jpg' }
+      },
+      {
+        key: 'jump',
+        label: '跳高 10 下',
+        neck: false,
+        name: '跳高',
+        type: 'reps',
+        value: 10,
+        sets: 3,
+        rest: 15,
+        anim: 'jump',
+        gifUrl: '',
+        cue: ''
+      },
+      {
+        key: 'plank',
+        label: '平板支撐 30 秒',
+        neck: false,
+        name: '平板支撐',
+        type: 'time',
+        value: 30,
+        sets: 2,
+        rest: 15,
+        anim: 'plank',
+        gifUrl: '',
+        cue: ''
+      },
+      {
+        key: 'squat',
+        label: '深蹲 12 下',
+        neck: false,
+        name: '深蹲',
+        type: 'reps',
+        value: 12,
+        sets: 3,
+        rest: 20,
+        anim: 'squat',
+        gifUrl: '',
+        cue: ''
+      }
+    ].concat(NECK_LIBRARY.map((ex) => ({
+      key: ex.key,
+      label: ex.presetLabel,
+      neck: true,
+      note: ex.presetNote,
+      exercise: ex
+    })));
+
     let appState = {
-      programmes: JSON.parse(JSON.stringify(DEFAULT_PROGRAMMES)),
+      programmes: cloneData(DEFAULT_PROGRAMMES),
       selectedProgrammeId: 'prog-basic',
       soundEnabled: true,
       repPaceSeconds: 2.0,
+      mergedDefaultIds: DEFAULT_PROGRAMMES.map((item) => item.id),
       reminder: {
         enabled: false,
         time: '19:30',
@@ -672,20 +1029,82 @@
       history: []
     };
 
+    let pendingPresetExtra = null;
+    let applyingPreset = false;
+
+    function patchSavedProgramme(prog) {
+      let changed = false;
+      const exercises = (prog.exercises || []).map((ex) => {
+        const gifUrl = normalizeAssetPath(ex.gifUrl || '');
+        const compareUrl = normalizeAssetPath(ex.compareUrl || '');
+        if (gifUrl !== (ex.gifUrl || '')) changed = true;
+        if (ex.compareUrl && compareUrl !== ex.compareUrl) changed = true;
+        const next = { ...ex, gifUrl };
+        if (ex.compareUrl) next.compareUrl = compareUrl;
+        return next;
+      });
+      let desc = prog.desc;
+      const legacy = LEGACY_DESC[prog.id] && LEGACY_DESC[prog.id][prog.desc];
+      if (legacy) {
+        desc = legacy;
+        changed = true;
+      }
+      return { changed, programme: { ...prog, desc, exercises } };
+    }
+
+    function mergeSavedProgrammes(savedProgrammes, mergedDefaultIds) {
+      const known = new Set(Array.isArray(mergedDefaultIds) ? mergedDefaultIds : []);
+      let changed = false;
+      const programmes = (savedProgrammes || []).map((prog) => {
+        const patched = patchSavedProgramme(prog);
+        if (patched.changed) changed = true;
+        return patched.programme;
+      });
+      const present = new Set(programmes.map((item) => item.id));
+      const firstMerge = !Array.isArray(mergedDefaultIds);
+      if (firstMerge) {
+        LEGACY_DEFAULT_IDS.forEach((id) => known.add(id));
+        changed = true;
+      }
+      DEFAULT_PROGRAMMES.forEach((def) => {
+        if (!present.has(def.id) && !known.has(def.id)) {
+          programmes.push(cloneData(def));
+          present.add(def.id);
+          changed = true;
+        }
+        if (!known.has(def.id)) {
+          known.add(def.id);
+          changed = true;
+        }
+      });
+      return {
+        programmes,
+        mergedDefaultIds: DEFAULT_PROGRAMMES.map((def) => def.id).filter((id) => known.has(id)),
+        changed
+      };
+    }
+
     function loadState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          appState = {
-            ...appState,
-            ...parsed,
-            reminder: { ...appState.reminder, ...(parsed.reminder || {}) }
-          };
-          if (!appState.programmes || appState.programmes.length === 0) {
-            appState.programmes = JSON.parse(JSON.stringify(DEFAULT_PROGRAMMES));
-          }
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        appState = {
+          ...appState,
+          ...parsed,
+          reminder: { ...appState.reminder, ...(parsed.reminder || {}) }
+        };
+        if (!Array.isArray(appState.history)) appState.history = [];
+        if (!Array.isArray(appState.programmes) || appState.programmes.length === 0) {
+          appState.programmes = cloneData(DEFAULT_PROGRAMMES);
+          appState.mergedDefaultIds = DEFAULT_PROGRAMMES.map((item) => item.id);
+          saveState();
+          return;
         }
+        const merged = mergeSavedProgrammes(appState.programmes, parsed.mergedDefaultIds);
+        appState.programmes = merged.programmes;
+        appState.mergedDefaultIds = merged.mergedDefaultIds;
+        if (merged.changed) saveState();
       } catch (e) {
         console.error('Failed to load state:', e);
       }
@@ -697,6 +1116,67 @@
       } catch (e) {
         console.error('Failed to save state:', e);
       }
+    }
+
+    function activeSecondsPerSet(ex) {
+      if (!ex) return 0;
+      if (ex.type === 'holds') {
+        const reps = ex.value || 0;
+        const hold = ex.holdSeconds || 5;
+        const release = ex.releaseSeconds != null ? ex.releaseSeconds : 2;
+        return reps * hold + Math.max(0, reps - 1) * release;
+      }
+      if (ex.type === 'time') return ex.value || 0;
+      const pace = ex.paceSeconds || appState.repPaceSeconds;
+      return Math.round((ex.value || 0) * pace);
+    }
+
+    function programmeEstimateSeconds(prog) {
+      let total = 3;
+      (prog.exercises || []).forEach((ex, idx, arr) => {
+        total += activeSecondsPerSet(ex) * (ex.sets || 0);
+        total += (ex.rest || 0) * Math.max(0, (ex.sets || 0) - 1);
+        if (idx < arr.length - 1) total += (ex.rest || 0);
+      });
+      return total;
+    }
+
+    function formatDose(ex) {
+      if (!ex) return '';
+      const noun = ex.setNoun || '組';
+      if (ex.type === 'holds') {
+        if (ex.repLabels && ex.repLabels.length === 2 && (ex.holdSeconds || 0) >= 15) {
+          return `每邊 ${ex.holdSeconds} 秒 × ${ex.sets} ${noun}`;
+        }
+        if (ex.repLabels && ex.repLabels.length >= 4) {
+          return `${ex.value} 向 × 停 ${ex.holdSeconds} 秒 × ${ex.sets} ${noun}`;
+        }
+        return `${ex.value} 次 × 停 ${ex.holdSeconds} 秒 × ${ex.sets} ${noun}`;
+      }
+      if (ex.type === 'time') return `${ex.value} 秒 × ${ex.sets} 組`;
+      const paceNote = ex.paceSeconds ? ` · 約 ${ex.paceSeconds} 秒/下` : '';
+      return `${ex.value} 下 × ${ex.sets} 組${paceNote}`;
+    }
+
+    function previewDose(ex) {
+      if (ex.type === 'holds') {
+        if (ex.repLabels && ex.repLabels.length === 2 && (ex.holdSeconds || 0) >= 15) return `每邊停 ${ex.holdSeconds} 秒`;
+        if (ex.repLabels && ex.repLabels.length >= 4) return `${ex.value} 向 × 停 ${ex.holdSeconds} 秒`;
+        return `${ex.value} 次 × 停 ${ex.holdSeconds} 秒`;
+      }
+      if (ex.type === 'time') return `${ex.value} 秒`;
+      return `${ex.value} 下`;
+    }
+
+    function programmeUsesNeck(prog) {
+      if (!prog) return false;
+      if (prog.track === 'neck') return true;
+      return (prog.exercises || []).some((ex) => ex.track === 'neck');
+    }
+
+    function isChinTuckExercise(ex) {
+      if (!ex) return false;
+      return ex.anim === 'chintuck' || /chin tuck|收下巴/i.test(ex.name || '');
     }
 
     function getTodayDateStr() {
@@ -849,24 +1329,35 @@
           <path d="M32 25 L46 25" />
         </svg>`;
       }
-      return `<svg class="w-20 h-20 text-emerald-600 anim-jump" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
-        <circle cx="32" cy="14" r="5" fill="currentColor" stroke="none"/>
-        <path d="M32 21 L32 38" />
-        <path d="M32 26 L18 16" />
-        <path d="M32 26 L46 16" />
-        <path d="M32 38 L22 52" />
-        <path d="M32 38 L42 52" />
-      </svg>`;
+      if (animType === 'jump') {
+        return `<svg class="w-20 h-20 text-emerald-600 anim-jump" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="32" cy="14" r="5" fill="currentColor" stroke="none"/>
+          <path d="M32 21 L32 38" />
+          <path d="M32 26 L18 16" />
+          <path d="M32 26 L46 16" />
+          <path d="M32 38 L22 52" />
+          <path d="M32 38 L42 52" />
+        </svg>`;
+      }
+      return `<div class="px-3 py-6 text-center text-xs font-bold text-slate-500">示範暫時載入唔到</div>`;
+    }
+
+    function demoImgError(img) {
+      const anim = img.getAttribute('data-anim') || '';
+      const wrap = document.createElement('div');
+      wrap.className = 'py-3 flex items-center justify-center bg-white';
+      wrap.innerHTML = getFallbackExerciseSvg(anim);
+      img.replaceWith(wrap);
     }
 
     function renderExerciseVisualHtml(gifUrl, animType, altName = '動作示範') {
-      if (gifUrl && gifUrl.trim() !== '') {
-        const safeSvg = getFallbackExerciseSvg(animType).replace(/"/g, '&quot;');
+      const src = normalizeAssetPath(gifUrl || '');
+      if (src) {
         return `
           <div class="w-full flex flex-col items-center justify-center bg-white">
-            <img src="${gifUrl}" alt="${altName}"
-                 class="max-h-44 sm:max-h-48 w-auto object-contain rounded-xl bg-white"
-                 onerror="this.outerHTML='<div class=\\'py-3\\'>${safeSvg}</div>'" />
+            <img src="${escapeHtml(src)}" alt="${escapeHtml(altName)}" data-anim="${escapeHtml(animType || '')}"
+                 class="max-h-48 sm:max-h-56 w-auto object-contain rounded-xl bg-white"
+                 onerror="demoImgError(this)" />
           </div>
         `;
       }
@@ -912,6 +1403,10 @@
     }
 
     function getSelectedProgramme() {
+      if (!Array.isArray(appState.programmes) || appState.programmes.length === 0) {
+        appState.programmes = cloneData(DEFAULT_PROGRAMMES);
+        appState.selectedProgrammeId = DEFAULT_PROGRAMMES[0].id;
+      }
       let prog = appState.programmes.find(p => p.id === appState.selectedProgrammeId);
       if (!prog) {
         prog = appState.programmes[0];
@@ -920,12 +1415,152 @@
       return prog;
     }
 
-    function openGuideModal() {
+    function guideBlock(title, text) {
+      return `<div class="rounded-2xl border border-slate-200 bg-slate-50 px-3 py-2">
+        <div class="text-[11px] font-bold text-slate-500">${escapeHtml(title)}</div>
+        <p class="text-xs leading-relaxed text-slate-800 mt-0.5">${escapeHtml(text)}</p>
+      </div>`;
+    }
+
+    function renderGuideBody(ex) {
+      const parts = [];
+      const gif = normalizeAssetPath(ex.gifUrl || '');
+      const compare = normalizeAssetPath(ex.compareUrl || (isChinTuckExercise(ex) ? 'assets/img/chin-tuck-compare.jpg' : ''));
+      if (gif || compare) {
+        parts.push('<div class="grid grid-cols-1 gap-2">');
+        if (gif) {
+          parts.push(`<figure class="bg-white border border-slate-200 rounded-2xl p-2">
+            <figcaption class="text-[11px] font-bold text-slate-500 mb-1">示範</figcaption>
+            <img src="${escapeHtml(gif)}" alt="${escapeHtml((ex.name || '') + ' 示範')}" data-anim="${escapeHtml(ex.anim || '')}" class="max-h-52 w-full object-contain" onerror="demoImgError(this)" />
+          </figure>`);
+        }
+        if (compare) {
+          parts.push(`<figure class="bg-white border border-slate-200 rounded-2xl p-2">
+            <figcaption class="text-[11px] font-bold text-slate-500 mb-1">開始／結束對照</figcaption>
+            <img src="${escapeHtml(compare)}" alt="${escapeHtml((ex.name || '') + ' 對照')}" class="max-h-56 w-full object-contain" />
+          </figure>`);
+        }
+        parts.push('</div>');
+      }
+      const detail = ex.detail || {};
+      if (detail.intro) parts.push(guideBlock('點做', detail.intro));
+      if (detail.help) parts.push(guideBlock('幫助', detail.help));
+      if (detail.caution) parts.push(guideBlock('注意', detail.caution));
+      parts.push(guideBlock('劑量', detail.dose || formatDose(ex)));
+      if (detail.note) parts.push(guideBlock('計時點樣跟', detail.note));
+      if (!detail.intro && ex.cue) parts.push(guideBlock('提示', ex.cue));
+      if (isChinTuckExercise(ex) && !detail.intro) {
+        parts.push(guideBlock('提醒', '呢個係練習頭部位置同控制，唔保證改變頸椎弧度。'));
+      }
+      if (isAllowedReadMore(ex.readMore)) {
+        parts.push(`<p class="text-xs"><a class="font-bold text-sky-700 underline" href="${escapeHtml(ex.readMore)}" target="_blank" rel="noopener noreferrer">延伸閱讀：吳易澄醫師示範</a></p>`);
+      }
+      parts.push(`<p class="text-[11px] leading-relaxed text-slate-500">${escapeHtml(SAFETY_TEXT)}</p>`);
+      return parts.join('');
+    }
+
+    function openExerciseGuide(ex) {
+      if (!ex) return;
+      const overlay = document.getElementById('workout-overlay');
+      const workoutOpen = overlay && !overlay.classList.contains('hidden');
+      if (workoutOpen && !isPaused) {
+        resumeAfterGuide = true;
+        setWorkoutPaused(true);
+      }
+      document.getElementById('guide-title').textContent = ex.name || '動作說明';
+      document.getElementById('guide-body').innerHTML = renderGuideBody(ex);
       document.getElementById('guide-modal').classList.remove('hidden');
+    }
+
+    function openTodayExerciseGuide(index) {
+      const prog = getSelectedProgramme();
+      openExerciseGuide(prog.exercises[index]);
+    }
+
+    function openLibraryGuide(index) {
+      openExerciseGuide(NECK_LIBRARY[index]);
+    }
+
+    function openGuideModal() {
+      const prog = getSelectedProgramme();
+      const chin = (prog.exercises || []).find((ex) => isChinTuckExercise(ex));
+      if (chin) openExerciseGuide(chin);
     }
 
     function closeGuideModal() {
       document.getElementById('guide-modal').classList.add('hidden');
+      if (resumeAfterGuide) {
+        resumeAfterGuide = false;
+        setWorkoutPaused(false);
+      }
+    }
+
+    function weekdaySuggestion(date) {
+      const day = (date || new Date()).getDay();
+      const names = ['日', '一', '二', '三', '四', '五', '六'];
+      if (day === 0) {
+        return {
+          programmeId: null,
+          text: '星期日建議休息。如果想郁，只做唔痛嘅輕輕轉頸就得，唔使開程式。'
+        };
+      }
+      if (day === 1 || day === 3 || day === 5) {
+        return {
+          programmeId: 'prog-neck-mwf',
+          text: `星期${names[day]}：建議做「一三五頸肩背」（計時大約 15 分鐘，連擺位大約 15–20 分鐘）。`
+        };
+      }
+      return {
+        programmeId: 'prog-neck-daily',
+        text: `星期${names[day]}：建議做「每日頸肩」（大約 5–8 分鐘）。`
+      };
+    }
+
+    function renderWeekdayPlan() {
+      const suggestion = weekdaySuggestion(new Date());
+      const textEl = document.getElementById('weekday-plan-text');
+      const btn = document.getElementById('weekday-plan-btn');
+      if (!textEl || !btn) return;
+      const match = suggestion.programmeId
+        ? appState.programmes.find((item) => item.id === suggestion.programmeId)
+        : null;
+      let text = suggestion.text;
+      if (match && appState.selectedProgrammeId === match.id) text += ' 而家揀咗呢個。';
+      if (suggestion.programmeId && !match) text += ' 如果清單冇呢個組合，可以去自訂頁撳「還原預設組合」。';
+      textEl.textContent = text;
+      if (match && appState.selectedProgrammeId !== match.id) {
+        btn.textContent = `改用「${match.name}」`;
+        btn.classList.remove('hidden');
+        btn.onclick = () => selectProgramme(match.id);
+      } else {
+        btn.classList.add('hidden');
+        btn.onclick = null;
+      }
+    }
+
+    function renderNeckLibrary() {
+      const body = document.getElementById('neck-library-body');
+      if (!body) return;
+      const cards = NECK_LIBRARY.map((ex, index) => `
+        <article class="rounded-2xl border border-slate-200 bg-slate-50 p-3">
+          <div class="flex items-start justify-between gap-2">
+            <div class="min-w-0">
+              <h3 class="text-sm font-extrabold text-slate-900">${escapeHtml(ex.name)}</h3>
+              <p class="text-[11px] text-slate-600 mt-1 leading-relaxed">${escapeHtml(ex.detail.dose)}</p>
+            </div>
+            <button type="button" onclick="openLibraryGuide(${index})" class="shrink-0 text-xs font-bold text-emerald-700 underline">睇說明</button>
+          </div>
+        </article>
+      `).join('');
+      const links = OVERVIEW_LINKS.map((link) => (
+        `<a class="font-bold text-sky-700 underline" href="${escapeHtml(link.href)}" target="_blank" rel="noopener noreferrer">${escapeHtml(link.label)}</a>`
+      )).join(' · ');
+      body.innerHTML = `
+        <p class="text-xs leading-relaxed text-slate-600">${escapeHtml(SAFETY_TEXT)}</p>
+        <p class="text-xs leading-relaxed text-slate-600">俯臥 Y 係之後先考慮嘅進階，而家呢個計劃唔做。俯臥 T 可以用嚟代替靠牆天使。彈力帶划船可選，預設唔放入主流程；冇帶就做肩胛後收。</p>
+        <div class="space-y-2">${cards}</div>
+        <p class="text-[11px] leading-relaxed text-slate-500">延伸閱讀來自吳易澄醫師網站（sportsmedicine.tw），只係外出睇更多示範，唔係本頁內容。 ${links}</p>
+      `;
     }
 
     function renderTodayView() {
@@ -956,28 +1591,33 @@
         remLabel.className = 'text-sm font-bold text-slate-600';
       }
 
+      renderWeekdayPlan();
+      renderNeckLibrary();
+      const safety = document.getElementById('neck-safety');
+      const safetyText = document.getElementById('neck-safety-text');
+      if (safety && safetyText) {
+        safetyText.textContent = SAFETY_TEXT;
+        safety.classList.toggle('hidden', !programmeUsesNeck(prog));
+      }
+
       const pillsContainer = document.getElementById('programme-pills');
       pillsContainer.innerHTML = appState.programmes.map(p => {
         const active = p.id === prog.id;
-        return `<button onclick="selectProgramme('${p.id}')" class="shrink-0 px-4 py-2 rounded-xl text-xs font-bold border transition ${
+        return `<button type="button" onclick="selectProgramme('${p.id}')" class="shrink-0 px-4 py-2 rounded-xl text-xs font-bold border transition ${
           active
             ? 'bg-emerald-600 text-white border-emerald-600 shadow-md shadow-emerald-600/20'
             : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'
-        }">${p.name}</button>`;
+        }">${escapeHtml(p.name)}</button>`;
       }).join('');
 
       document.getElementById('selected-prog-name').textContent = prog.name;
       document.getElementById('selected-prog-desc').textContent = prog.desc || '自訂專屬訓練組合';
 
       let totalSets = 0;
-      let totalEstSec = 3;
-      prog.exercises.forEach((ex, idx) => {
+      prog.exercises.forEach((ex) => {
         totalSets += ex.sets;
-        const activeSecPerSet = ex.type === 'time' ? ex.value : Math.round(ex.value * appState.repPaceSeconds);
-        totalEstSec += activeSecPerSet * ex.sets;
-        totalEstSec += ex.rest * Math.max(0, ex.sets - 1);
-        if (idx < prog.exercises.length - 1) totalEstSec += ex.rest;
       });
+      const totalEstSec = programmeEstimateSeconds(prog);
 
       const estMins = Math.max(1, Math.round(totalEstSec / 60));
       document.getElementById('summary-duration').textContent = `~${estMins} 分鐘`;
@@ -986,35 +1626,38 @@
 
       const listContainer = document.getElementById('today-exercise-list');
       listContainer.innerHTML = prog.exercises.map((ex, idx) => {
-        const unitText = ex.type === 'time' ? `${ex.value} 秒` : `${ex.value} 下`;
-        const isChinTuck = ex.anim === 'chintuck' || ex.name.toLowerCase().includes('chin tuck');
+        const doseLine = ex.detail && ex.detail.dose
+          ? `<div class="text-[11px] text-slate-500 leading-relaxed mt-0.5">${escapeHtml(ex.detail.dose)}</div>`
+          : '';
         return `
-          <div class="flex items-center justify-between bg-slate-50 border border-slate-200/90 rounded-2xl px-4 py-3">
-            <div class="flex items-center gap-3 min-w-0">
+          <div class="flex items-start justify-between gap-2 bg-slate-50 border border-slate-200/90 rounded-2xl px-4 py-3">
+            <div class="flex items-start gap-3 min-w-0">
               <div class="w-7 h-7 rounded-lg bg-white border border-slate-200 text-slate-700 font-black text-xs flex items-center justify-center shrink-0">
                 ${idx + 1}
               </div>
               <div class="min-w-0">
                 <div class="flex items-center gap-1.5">
-                  <span class="text-sm font-extrabold text-slate-900 truncate">${ex.name}</span>
+                  <span class="text-sm font-extrabold text-slate-900">${escapeHtml(ex.name)}</span>
                   ${ex.gifUrl ? '<span class="px-1.5 py-0.5 text-[10px] font-bold rounded bg-sky-100 text-sky-700">GIF</span>' : ''}
                 </div>
-                <div class="text-[11px] text-slate-500">
+                ${doseLine}
+                <div class="text-[11px] text-slate-500 mt-0.5">
                   組間休息 ${ex.rest} 秒
-                  ${isChinTuck ? '· <button type="button" onclick="openGuideModal()" class="text-emerald-600 font-bold underline">睇姿勢要點</button>' : ''}
+                  · <button type="button" onclick="openTodayExerciseGuide(${idx})" class="text-emerald-600 font-bold underline">睇說明</button>
                 </div>
               </div>
             </div>
-            <div class="text-right shrink-0 ml-2">
-              <span class="inline-block px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-800 font-extrabold text-xs tabular-nums">
-                ${unitText} × ${ex.sets} 組
+            <div class="text-right shrink-0 max-w-[46%]">
+              <span class="inline-block px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-800 font-extrabold text-xs tabular-nums leading-snug">
+                ${escapeHtml(formatDose(ex))}
               </span>
             </div>
           </div>
         `;
       }).join('');
 
-      document.getElementById('rep-pace-select').value = String(appState.repPaceSeconds.toFixed(1));
+      const paceSelect = document.getElementById('rep-pace-select');
+      if (paceSelect) paceSelect.value = String(Number(appState.repPaceSeconds).toFixed(1));
     }
 
     function selectProgramme(id) {
@@ -1039,13 +1682,13 @@
       document.getElementById('btn-delete-prog').classList.toggle('opacity-40', appState.programmes.length <= 1);
 
       const list = document.getElementById('custom-exercise-list');
+      renderPresetChips();
       if (prog.exercises.length === 0) {
         list.innerHTML = `<div class="text-center py-6 text-xs text-slate-400 bg-slate-50 rounded-2xl border border-dashed border-slate-300">此組合暫無動作，請喺下方加入新動作！</div>`;
         return;
       }
 
       list.innerHTML = prog.exercises.map((ex, idx) => {
-        const unitLabel = ex.type === 'time' ? `${ex.value} 秒` : `${ex.value} 下`;
         return `
           <div class="flex items-center justify-between bg-white border border-slate-200 rounded-2xl p-3.5 gap-2 shadow-sm">
             <div class="flex items-center gap-3 min-w-0">
@@ -1053,17 +1696,18 @@
                 <button onclick="moveExercise(${idx}, -1)" ${idx === 0 ? 'disabled' : ''} class="w-6 h-6 rounded bg-slate-100 border border-slate-200 text-slate-700 text-xs flex items-center justify-center disabled:opacity-25 hover:bg-slate-200">▲</button>
                 <button onclick="moveExercise(${idx}, 1)" ${idx === prog.exercises.length - 1 ? 'disabled' : ''} class="w-6 h-6 rounded bg-slate-100 border border-slate-200 text-slate-700 text-xs flex items-center justify-center disabled:opacity-25 hover:bg-slate-200">▼</button>
               </div>
-              <div class="truncate">
+              <div class="min-w-0">
                 <div class="flex items-center gap-1.5">
-                  <span class="text-sm font-extrabold text-slate-900 truncate">${ex.name}</span>
+                  <span class="text-sm font-extrabold text-slate-900">${escapeHtml(ex.name)}</span>
                   ${ex.gifUrl ? '<span class="px-1.5 py-0.5 text-[10px] font-bold rounded bg-sky-100 text-sky-700">GIF</span>' : ''}
                 </div>
-                <div class="text-xs text-emerald-600 font-bold tabular-nums">${unitLabel} × ${ex.sets} 組 <span class="text-slate-400 font-normal">· 休 ${ex.rest}秒</span></div>
+                <div class="text-xs text-emerald-600 font-bold tabular-nums">${escapeHtml(formatDose(ex))} <span class="text-slate-400 font-normal">· 休 ${ex.rest}秒</span></div>
               </div>
             </div>
-            <button onclick="removeExercise(${idx})" class="px-3 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs font-bold shrink-0">
-              移除
-            </button>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button type="button" onclick="openTodayExerciseGuide(${idx})" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold">說明</button>
+              <button onclick="removeExercise(${idx})" class="px-3 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs font-bold">移除</button>
+            </div>
           </div>
         `;
       }).join('');
@@ -1090,7 +1734,8 @@
             sets: 3,
             rest: 10,
             anim: 'chintuck',
-            gifUrl: '/assets/img/chin-tuck.gif',
+            gifUrl: 'assets/img/chin-tuck.gif',
+            compareUrl: 'assets/img/chin-tuck-compare.jpg',
             cue: '頭水平向後收，向前望，唔好低頭或仰頭'
           }
         ]
@@ -1103,7 +1748,13 @@
 
     function deleteCurrentProgramme() {
       if (appState.programmes.length <= 1) return;
-      appState.programmes = appState.programmes.filter(p => p.id !== appState.selectedProgrammeId);
+      const removedId = appState.selectedProgrammeId;
+      if (DEFAULT_PROGRAMMES.some((item) => item.id === removedId)) {
+        const known = new Set(appState.mergedDefaultIds || []);
+        known.add(removedId);
+        appState.mergedDefaultIds = Array.from(known);
+      }
+      appState.programmes = appState.programmes.filter(p => p.id !== removedId);
       appState.selectedProgrammeId = appState.programmes[0].id;
       saveState();
       renderCustomView();
@@ -1111,11 +1762,18 @@
     }
 
     function resetDefaultProgrammes() {
-      appState.programmes = JSON.parse(JSON.stringify(DEFAULT_PROGRAMMES));
-      appState.selectedProgrammeId = appState.programmes[0].id;
+      const previousId = appState.selectedProgrammeId;
+      const defaults = cloneData(DEFAULT_PROGRAMMES);
+      const defaultIds = new Set(defaults.map((item) => item.id));
+      const customs = appState.programmes.filter((item) => !defaultIds.has(item.id));
+      appState.programmes = defaults.concat(customs);
+      if (!appState.programmes.some((item) => item.id === previousId)) {
+        appState.selectedProgrammeId = appState.programmes[0].id;
+      }
+      appState.mergedDefaultIds = defaults.map((item) => item.id);
       saveState();
       renderCustomView();
-      showToast('🔄 已還原預設組合（含收下巴 Chin Tuck 3秒）');
+      showToast('已還原預設組合。你另外新增嘅組合同打卡紀錄仍然保留。');
     }
 
     function moveExercise(index, direction) {
@@ -1138,7 +1796,47 @@
 
     function updateNewExUnitLabel() {
       const type = document.getElementById('new-ex-type').value;
-      document.getElementById('new-ex-val-label').textContent = type === 'time' ? '時間 (秒)' : '次數 (下)';
+      const label = document.getElementById('new-ex-val-label');
+      if (type === 'time') label.textContent = '時間 (秒)';
+      else if (type === 'holds') label.textContent = '次數 (次)';
+      else label.textContent = '次數 (下)';
+      document.getElementById('new-ex-hold-wrap').classList.toggle('hidden', type !== 'holds');
+      if (!applyingPreset) {
+        pendingPresetExtra = null;
+        const note = document.getElementById('preset-dose-note');
+        if (note) note.textContent = '';
+      }
+    }
+
+    function renderPresetChips() {
+      const row = document.getElementById('preset-chip-row');
+      if (!row) return;
+      row.innerHTML = PRESETS.map((preset) => {
+        const cls = preset.neck
+          ? 'bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border-emerald-200 font-bold'
+          : 'bg-white border-slate-200 hover:bg-slate-100 text-slate-700 font-medium';
+        return `<button type="button" onclick="applyPreset('${preset.key}')" class="text-xs px-2.5 py-1 rounded-lg border ${cls}">${escapeHtml(preset.label)}</button>`;
+      }).join('');
+    }
+
+    function applyPreset(key) {
+      const preset = PRESETS.find((item) => item.key === key);
+      if (!preset) return;
+      applyingPreset = true;
+      if (preset.exercise) {
+        const ex = preset.exercise;
+        fillPresetExercise(ex.name, ex.type, ex.value, ex.sets, ex.rest, ex.anim, ex.gifUrl || '', ex.cue || '');
+        document.getElementById('new-ex-hold').value = ex.holdSeconds || 5;
+        pendingPresetExtra = ex;
+      } else {
+        fillPresetExercise(preset.name, preset.type, preset.value, preset.sets, preset.rest, preset.anim, preset.gifUrl || '', preset.cue || '');
+        document.getElementById('new-ex-hold').value = 5;
+        pendingPresetExtra = preset.extra || null;
+      }
+      updateNewExUnitLabel();
+      applyingPreset = false;
+      const note = document.getElementById('preset-dose-note');
+      if (note) note.textContent = preset.note || '';
     }
 
     function fillPresetExercise(name, type, val, sets, rest, anim, gifUrl = '', cue = '') {
@@ -1175,13 +1873,12 @@
       let gifUrl = document.getElementById('new-ex-gif-url').value.trim();
       const anim = document.getElementById('new-ex-anim').value || (type === 'time' ? 'chintuck' : 'jump');
 
-      if (!gifUrl && name.toLowerCase().includes('chin tuck')) {
-        gifUrl = '/assets/img/chin-tuck.gif';
+      if (!gifUrl && /chin tuck|收下巴/i.test(name)) {
+        gifUrl = 'assets/img/chin-tuck.gif';
       }
 
       if (!name) return;
-      const prog = getSelectedProgramme();
-      prog.exercises.push({
+      const exercise = {
         id: 'ex-' + Date.now(),
         name,
         type,
@@ -1189,15 +1886,38 @@
         sets,
         rest,
         anim,
-        gifUrl,
+        gifUrl: normalizeAssetPath(gifUrl),
         cue
-      });
+      };
+      if (type === 'holds') {
+        exercise.holdSeconds = Math.max(1, parseInt(document.getElementById('new-ex-hold').value, 10) || 5);
+        exercise.releaseSeconds = 2;
+      }
+      if (pendingPresetExtra) {
+        const src = pendingPresetExtra;
+        if (src.compareUrl) exercise.compareUrl = src.compareUrl;
+        if (src.detail) exercise.detail = cloneData(src.detail);
+        if (src.readMore) exercise.readMore = src.readMore;
+        if (src.track) exercise.track = src.track;
+        if (type === 'holds') {
+          if (src.repLabels) exercise.repLabels = cloneData(src.repLabels);
+          if (src.releaseCue) exercise.releaseCue = src.releaseCue;
+          if (src.setNoun) exercise.setNoun = src.setNoun;
+          if (src.releaseSeconds != null) exercise.releaseSeconds = src.releaseSeconds;
+        }
+        if (type === 'reps' && src.paceSeconds) exercise.paceSeconds = src.paceSeconds;
+      }
+      const prog = getSelectedProgramme();
+      prog.exercises.push(exercise);
+      pendingPresetExtra = null;
       saveState();
       renderCustomView();
       document.getElementById('new-ex-name').value = '';
       document.getElementById('new-ex-cue').value = '';
       document.getElementById('new-ex-gif-url').value = '';
       document.getElementById('new-ex-file').value = '';
+      const note = document.getElementById('preset-dose-note');
+      if (note) note.textContent = '';
       showToast(`✅ 已加入「${name}」`);
     }
 
@@ -1349,6 +2069,7 @@
     let workoutQueue = [];
     let currentStepIndex = 0;
     let isPaused = false;
+    let resumeAfterGuide = false;
     let timerInterval = null;
     let workoutStartTime = 0;
 
@@ -1356,6 +2077,11 @@
     let stepTotal = 0;
     let currentRepCount = 0;
     let repSubTickMs = 0;
+
+    function stepPreview(ex, setNumber) {
+      const noun = ex.setNoun || '組';
+      return `${ex.name} · 第 ${setNumber}/${ex.sets} ${noun}（${previewDose(ex)}）`;
+    }
 
     function buildWorkoutQueue(programme) {
       const queue = [];
@@ -1367,12 +2093,11 @@
         title: firstEx ? `準備：${firstEx.name}` : '準備就緒',
         subtitle: '擺好姿勢，3 秒後立即開始！',
         duration: 3,
-        nextPreview: firstEx
-          ? `${firstEx.name} · 第 1/${firstEx.sets} 組 (${firstEx.value}${firstEx.type === 'time' ? '秒' : '下'})`
-          : '完成',
+        nextPreview: firstEx ? stepPreview(firstEx, 1) : '完成',
         anim: firstEx ? firstEx.anim : 'jump',
         gifUrl: firstEx ? (firstEx.gifUrl || '') : '',
-        cue: firstEx ? (firstEx.cue || '') : ''
+        cue: firstEx ? (firstEx.cue || '') : '',
+        guideEx: firstEx ? cloneData(firstEx) : null
       });
 
       programme.exercises.forEach((ex, exIdx) => {
@@ -1380,35 +2105,43 @@
           const isLastSetOfExercise = (s === ex.sets);
           const isVeryLastStep = isLastSetOfExercise && (exIdx === programme.exercises.length - 1);
 
-          let nextText = '完成今日運動！🎉';
+          let nextText = '完成今日運動！';
           let nextGif = '';
           let nextAnim = 'jump';
+          let nextGuide = null;
           if (!isLastSetOfExercise) {
-            nextText = `${ex.name} · 第 ${s + 1}/${ex.sets} 組 (${ex.value}${ex.type === 'time' ? '秒' : '下'})`;
+            nextText = stepPreview(ex, s + 1);
             nextGif = ex.gifUrl || '';
             nextAnim = ex.anim || 'jump';
+            nextGuide = cloneData(ex);
           } else if (exIdx + 1 < programme.exercises.length) {
             const nextEx = programme.exercises[exIdx + 1];
-            nextText = `${nextEx.name} · 第 1/${nextEx.sets} 組 (${nextEx.value}${nextEx.type === 'time' ? '秒' : '下'})`;
+            nextText = stepPreview(nextEx, 1);
             nextGif = nextEx.gifUrl || '';
             nextAnim = nextEx.anim || 'jump';
+            nextGuide = cloneData(nextEx);
           }
 
-          // Work step
           queue.push({
             phase: 'work',
             exName: ex.name,
             exType: ex.type,
             targetValue: ex.value,
+            holdSeconds: ex.holdSeconds || 0,
+            releaseSeconds: ex.releaseSeconds != null ? ex.releaseSeconds : 2,
+            repLabels: ex.repLabels || null,
+            releaseCue: ex.releaseCue || '放鬆',
+            setNoun: ex.setNoun || '組',
+            paceSeconds: ex.paceSeconds || 0,
             setNum: s,
             totalSets: ex.sets,
             anim: ex.anim || 'jump',
             gifUrl: ex.gifUrl || '',
             cue: ex.cue || '',
-            nextPreview: nextText
+            nextPreview: nextText,
+            guideEx: cloneData(ex)
           });
 
-          // Rest step
           if (!isVeryLastStep) {
             queue.push({
               phase: 'rest',
@@ -1416,7 +2149,8 @@
               duration: ex.rest,
               nextPreview: nextText,
               anim: nextAnim,
-              gifUrl: nextGif
+              gifUrl: nextGif,
+              guideEx: nextGuide
             });
           }
         }
@@ -1443,7 +2177,7 @@
       document.getElementById('workout-stage').classList.remove('hidden');
       document.getElementById('completion-screen').classList.add('hidden');
       document.getElementById('quit-confirm-modal').classList.add('hidden');
-      document.getElementById('btn-pause-resume').innerHTML = '<span>⏸ 暫停</span>';
+      setWorkoutPaused(false);
 
       renderOverallProgressBars();
       enterStep(0);
@@ -1483,8 +2217,14 @@
       const nextText = document.getElementById('next-up-text');
       const activeControls = document.getElementById('active-controls');
       const restControls = document.getElementById('rest-controls');
+      const guideBtn = document.getElementById('btn-open-step-guide');
+      const skipLabel = document.getElementById('skip-label');
 
       nextText.textContent = step.nextPreview;
+      if (guideBtn) guideBtn.classList.toggle('hidden', !step.guideEx);
+      if (skipLabel) {
+        skipLabel.textContent = (step.phase === 'work' && step.exType === 'holds') ? '跳過成組 ⏭' : '跳過 ⏭';
+      }
 
       if (step.phase === 'prep') {
         badge.textContent = '準備就緒 · READY';
@@ -1533,8 +2273,13 @@
         badge.textContent = '進行中 · GO!';
         badge.className = 'px-4 py-1 rounded-full text-xs font-black tracking-wider uppercase mb-2 bg-emerald-100 text-emerald-800 border border-emerald-200';
         titleEl.textContent = step.exName;
-        const targetLabel = step.exType === 'time' ? `堅持 ${step.targetValue} 秒` : `目標 ${step.targetValue} 下`;
-        subEl.textContent = `第 ${step.setNum} / ${step.totalSets} 組 · ${targetLabel}`;
+        const noun = step.setNoun || '組';
+        if (step.exType === 'time') {
+          subEl.textContent = `第 ${step.setNum} / ${step.totalSets} ${noun} · 堅持 ${step.targetValue} 秒`;
+        } else if (step.exType !== 'holds') {
+          const paceBit = step.paceSeconds ? ` · 約 ${step.paceSeconds} 秒一趟` : '';
+          subEl.textContent = `第 ${step.setNum} / ${step.totalSets} ${noun} · 目標 ${step.targetValue} 下${paceBit}`;
+        }
         subEl.className = 'text-sm sm:text-base font-bold text-emerald-600 mt-0.5';
 
         demoBox.classList.remove('hidden');
@@ -1571,15 +2316,20 @@
               enterStep(currentStepIndex + 1);
             }
           }, 1000);
+        } else if (step.exType === 'holds') {
+          runHoldSet(step);
         } else {
           currentRepCount = 1;
           stepTotal = step.targetValue;
           numEl.textContent = currentRepCount;
-          unitEl.textContent = `/ ${stepTotal} 下 (自動計數中)`;
+          const paceSeconds = step.paceSeconds || appState.repPaceSeconds;
+          unitEl.textContent = step.paceSeconds
+            ? `/ ${stepTotal} 下（約 ${step.paceSeconds} 秒一趟）`
+            : `/ ${stepTotal} 下 (自動計數中)`;
           updateRingProgress(1 / stepTotal);
           playBeepTick();
 
-          const paceMs = appState.repPaceSeconds * 1000;
+          const paceMs = paceSeconds * 1000;
           repSubTickMs = 0;
 
           timerInterval = setInterval(() => {
@@ -1604,7 +2354,7 @@
         badge.textContent = '休息回氣 · REST';
         badge.className = 'px-4 py-1 rounded-full text-xs font-black tracking-wider uppercase mb-2 bg-sky-100 text-sky-800 border border-sky-200';
         titleEl.textContent = '組間休息';
-        subEl.textContent = '放鬆肩膀，準備下一組';
+        subEl.textContent = '放鬆一下，準備下一組';
         subEl.className = 'text-sm sm:text-base font-bold text-sky-600 mt-0.5';
 
         // Show next exercise preview GIF during rest if available
@@ -1650,9 +2400,74 @@
       ring.style.strokeDashoffset = offset;
     }
 
-    function togglePauseWorkout() {
-      isPaused = !isPaused;
+    function runHoldSet(step) {
+      const totalReps = step.targetValue;
+      const hold = step.holdSeconds || 5;
+      const release = step.releaseSeconds != null ? step.releaseSeconds : 2;
+      let repIndex = 1;
+      let phase = 'hold';
+      let remain = hold;
+      const numEl = document.getElementById('main-counter-number');
+      const unitEl = document.getElementById('main-counter-unit');
+      const subEl = document.getElementById('active-ex-subtitle');
+
+      function paint() {
+        const label = step.repLabels && step.repLabels[repIndex - 1] ? step.repLabels[repIndex - 1] : '';
+        const noun = step.setNoun || '組';
+        if (phase === 'hold') {
+          const labelBit = label ? `${label} · ` : '';
+          subEl.textContent = `第 ${step.setNum} / ${step.totalSets} ${noun} · ${labelBit}第 ${repIndex} / ${totalReps} 次`;
+          numEl.textContent = remain;
+          unitEl.textContent = '秒 · 停住';
+          updateRingProgress(remain / hold);
+        } else {
+          const nextLabel = step.repLabels && step.repLabels[repIndex] ? step.repLabels[repIndex] : '';
+          subEl.textContent = nextLabel ? `${step.releaseCue} · 下一項：${nextLabel}` : step.releaseCue;
+          numEl.textContent = remain;
+          unitEl.textContent = '秒 · 放鬆';
+          updateRingProgress(remain / Math.max(1, release));
+        }
+      }
+
+      paint();
+      timerInterval = setInterval(() => {
+        if (isPaused) return;
+        remain -= 1;
+        if (remain > 0) {
+          paint();
+          if (phase === 'hold' && (hold >= 10 ? remain <= 3 : remain === 1)) playBeepTick();
+          return;
+        }
+        if (phase === 'hold') {
+          if (repIndex >= totalReps) {
+            playPhaseTransition();
+            enterStep(currentStepIndex + 1);
+            return;
+          }
+          if (release > 0) {
+            phase = 'release';
+            remain = release;
+            paint();
+            return;
+          }
+        }
+        repIndex += 1;
+        phase = 'hold';
+        remain = hold;
+        playBeepTick();
+        paint();
+      }, 1000);
+    }
+
+    function openCurrentStepGuide() {
+      const step = workoutQueue[currentStepIndex];
+      if (step && step.guideEx) openExerciseGuide(step.guideEx);
+    }
+
+    function setWorkoutPaused(paused) {
+      isPaused = paused;
       const btn = document.getElementById('btn-pause-resume');
+      if (!btn) return;
       if (isPaused) {
         btn.innerHTML = '<span>▶ 繼續運動</span>';
         btn.classList.remove('bg-slate-900');
@@ -1662,6 +2477,10 @@
         btn.classList.add('bg-slate-900');
         btn.classList.remove('bg-emerald-600');
       }
+    }
+
+    function togglePauseWorkout() {
+      setWorkoutPaused(!isPaused);
     }
 
     function addRestSeconds(sec) {
@@ -1680,18 +2499,19 @@
     }
 
     function confirmQuitWorkout() {
-      isPaused = true;
+      setWorkoutPaused(true);
       document.getElementById('quit-confirm-modal').classList.remove('hidden');
     }
 
     function hideQuitModal() {
       document.getElementById('quit-confirm-modal').classList.add('hidden');
-      isPaused = false;
-      document.getElementById('btn-pause-resume').innerHTML = '<span>⏸ 暫停</span>';
+      setWorkoutPaused(false);
     }
 
     function forceQuitWorkout() {
       clearInterval(timerInterval);
+      resumeAfterGuide = false;
+      document.getElementById('guide-modal').classList.add('hidden');
       document.getElementById('quit-confirm-modal').classList.add('hidden');
       document.getElementById('workout-overlay').classList.add('hidden');
     }
@@ -1701,6 +2521,8 @@
        ========================================================================= */
     function finishWorkout() {
       clearInterval(timerInterval);
+      resumeAfterGuide = false;
+      document.getElementById('guide-modal').classList.add('hidden');
       playFanfare();
 
       const prog = getSelectedProgramme();
