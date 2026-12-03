@@ -3,6 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#10b981" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="DailyFit" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="assets/icons/icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="assets/icons/icon-192.png" />
   <title>每日動一動 DailyFit — 你的隨身運動倒數教練</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -396,14 +403,17 @@
         </div>
 
         <div class="flex gap-2">
-          <button onclick="requestNotificationPermission()" class="flex-1 py-2.5 px-3 rounded-xl bg-sky-50 border border-sky-200 text-sky-700 text-xs font-bold hover:bg-sky-100 transition">
+          <button type="button" onclick="requestNotificationPermission()" class="flex-1 py-2.5 px-3 rounded-xl bg-sky-50 border border-sky-200 text-sky-700 text-xs font-bold hover:bg-sky-100 transition">
             授權瀏覽器通知
           </button>
-          <button onclick="triggerTestReminder()" class="py-2.5 px-3.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold transition">
+          <button type="button" onclick="triggerTestReminder()" class="py-2.5 px-3.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold transition">
             測試提醒
           </button>
         </div>
-        <p id="notif-permission-status" class="text-[11px] text-slate-500">提示：保持網頁開啟或加入主畫面即可準時收到提醒。</p>
+        <button type="button" onclick="downloadCalendarReminder()" class="w-full py-2.5 px-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-extrabold hover:bg-emerald-100 transition flex items-center justify-center gap-1.5">
+          <span>📅 加入手機日曆提醒 (.ics)</span>
+        </button>
+        <p id="notif-permission-status" class="text-[11px] text-slate-500">提示：瀏覽器通知需保持網頁開啟；想手機鎖屏都準時響，建議撳「加入手機日曆提醒 (.ics)」。</p>
       </section>
 
       <!-- Recent History Log -->
@@ -412,6 +422,26 @@
         <div id="history-list" class="space-y-2 text-xs">
           <!-- Populated by JS -->
         </div>
+      </section>
+
+      <!-- Backup & Restore Card -->
+      <section class="bg-white border border-slate-200 rounded-3xl p-4 space-y-3 shadow-sm">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-lg">💾</div>
+          <div>
+            <h3 class="text-sm font-extrabold text-slate-900">資料備份與還原</h3>
+            <p class="text-[11px] text-slate-500">匯出打卡紀錄同自訂運動組合，換機或清快取都唔怕冇咗</p>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <button type="button" onclick="exportBackupJson()" class="py-2.5 px-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition">
+            ⬇ 匯出備份 (JSON)
+          </button>
+          <button type="button" onclick="triggerImportBackup()" class="py-2.5 px-3 rounded-xl bg-slate-100 border border-slate-300 hover:bg-slate-200 text-slate-800 text-xs font-bold transition">
+            ⬆ 匯入還原
+          </button>
+        </div>
+        <input id="backup-import-file" type="file" accept="application/json,.json" onchange="handleImportBackupFile(event)" class="hidden" />
       </section>
     </main>
   </div>
@@ -639,11 +669,21 @@
       }[ch]));
     }
 
+    const LEGACY_GIF_TO_WEBP = {
+      'assets/img/chin-tuck.gif': 'assets/img/chin-tuck.webp',
+      'assets/img/scapular-squeeze.gif': 'assets/img/scapular-squeeze.webp',
+      'assets/img/isometrics.gif': 'assets/img/isometrics.webp',
+      'assets/img/wall-angels.gif': 'assets/img/wall-angels.webp',
+      'assets/img/prone-t.gif': 'assets/img/prone-t.webp',
+      'assets/img/upper-trap-stretch.gif': 'assets/img/upper-trap-stretch.webp',
+      'assets/img/band-row.gif': 'assets/img/band-row.webp'
+    };
+
     function normalizeAssetPath(url) {
       if (typeof url !== 'string' || !url) return '';
       if (url.startsWith('data:') || url.startsWith('blob:') || /^https?:\/\//i.test(url)) return url;
-      if (url.startsWith('/assets/img/')) return url.slice(1);
-      return url;
+      const clean = url.startsWith('/assets/img/') ? url.slice(1) : url;
+      return LEGACY_GIF_TO_WEBP[clean] || clean;
     }
 
     function isAllowedReadMore(url) {
@@ -668,7 +708,7 @@
         setNoun: '組',
         anim: 'chintuck',
         track: 'neck',
-        gifUrl: 'assets/img/chin-tuck.gif',
+        gifUrl: 'assets/img/chin-tuck.webp',
         compareUrl: 'assets/img/chin-tuck-compare.jpg',
         readMore: 'https://sportsmedicine.tw/content/rehab/videos/chin-tuck/',
         cue: '望住前方，下巴水平向後收，好似淺嘅雙下巴。唔好低頭、仰頭或大力。',
@@ -694,7 +734,7 @@
         setNoun: '組',
         anim: 'scapular',
         track: 'neck',
-        gifUrl: 'assets/img/scapular-squeeze.gif',
+        gifUrl: 'assets/img/scapular-squeeze.webp',
         compareUrl: 'assets/img/scapular-compare.jpg',
         readMore: 'https://sportsmedicine.tw/content/rehab/videos/scapular-squeeze/',
         cue: '肩放鬆，兩邊肩胛骨向後、稍微向下夾。唔好聳肩，亦唔好過度弓腰。',
@@ -722,7 +762,7 @@
         setNoun: '輪',
         anim: 'isometric',
         track: 'neck',
-        gifUrl: 'assets/img/isometrics.gif',
+        gifUrl: 'assets/img/isometrics.webp',
         compareUrl: 'assets/img/isometrics-compare.jpg',
         readMore: 'https://sportsmedicine.tw/content/rehab/videos/neck-isometric/',
         cue: '頭保持唔郁，用手輕輕對抗，力度大約三至五成。暈、麻痺或手放射性痛就停。',
@@ -746,7 +786,7 @@
         rest: 40,
         anim: 'wall',
         track: 'neck',
-        gifUrl: 'assets/img/wall-angels.gif',
+        gifUrl: 'assets/img/wall-angels.webp',
         compareUrl: 'assets/img/wall-angels-compare.jpg',
         readMore: 'https://sportsmedicine.tw/content/rehab/videos/wall-angel/',
         cue: '背同頭輕貼牆，腰唔好刻意拱起。雙手沿牆慢慢向上，再循原路落返。唔好聳肩，亦唔使全程貼牆。',
@@ -770,7 +810,7 @@
         rest: 40,
         anim: 'prone',
         track: 'neck',
-        gifUrl: 'assets/img/prone-t.gif',
+        gifUrl: 'assets/img/prone-t.webp',
         compareUrl: 'assets/img/prone-t-compare.jpg',
         readMore: 'https://sportsmedicine.tw/content/rehab/videos/prone-t-raise/',
         cue: '趴住，雙手向兩側成 T 字，輕輕提起。肩胛向後向下，頭頸放鬆望地，唔好抬頭或甩手。',
@@ -798,7 +838,7 @@
         setNoun: '輪',
         anim: 'stretch',
         track: 'neck',
-        gifUrl: 'assets/img/upper-trap-stretch.gif',
+        gifUrl: 'assets/img/upper-trap-stretch.webp',
         compareUrl: 'assets/img/upper-trap-stretch-compare.jpg',
         readMore: 'https://sportsmedicine.tw/content/rehab/videos/upper-trap-stretch/',
         cue: '坐穩，一邊耳向同側肩輕輕側。另一邊肩保持向下，唔好用力扳。手痺或頭暈就停。',
@@ -822,7 +862,7 @@
         rest: 40,
         anim: 'row',
         track: 'neck',
-        gifUrl: 'assets/img/band-row.gif',
+        gifUrl: 'assets/img/band-row.webp',
         compareUrl: 'assets/img/band-row-compare.jpg',
         readMore: 'https://sportsmedicine.tw/content/rehab/videos/band-row/',
         cue: '先夾肩胛，再屈肘將手拉近身體，慢慢放返。唔好聳肩或大幅後仰。冇帶就改做肩胛後收。',
@@ -866,7 +906,7 @@
             sets: 3,
             rest: 10,
             anim: 'chintuck',
-            gifUrl: 'assets/img/chin-tuck.gif',
+            gifUrl: 'assets/img/chin-tuck.webp',
             compareUrl: 'assets/img/chin-tuck-compare.jpg',
             cue: '頭水平向後收，向前望，唔好低頭或仰頭'
           },
@@ -907,7 +947,7 @@
             sets: 4,
             rest: 8,
             anim: 'chintuck',
-            gifUrl: 'assets/img/chin-tuck.gif',
+            gifUrl: 'assets/img/chin-tuck.webp',
             compareUrl: 'assets/img/chin-tuck-compare.jpg',
             cue: '頭水平向後收，向前望，唔好低頭或仰頭'
           },
@@ -993,7 +1033,7 @@
         sets: 3,
         rest: 10,
         anim: 'chintuck',
-        gifUrl: 'assets/img/chin-tuck.gif',
+        gifUrl: 'assets/img/chin-tuck.webp',
         cue: '頭水平向後收，向前望，唔好低頭或仰頭',
         extra: { compareUrl: 'assets/img/chin-tuck-compare.jpg' }
       },
@@ -1614,7 +1654,7 @@
         if (compare) {
           parts.push(`<figure class="bg-white border border-slate-200 rounded-2xl p-2">
             <figcaption class="text-[11px] font-bold text-slate-500 mb-1">開始／結束對照</figcaption>
-            <img src="${escapeHtml(compare)}" alt="${escapeHtml((ex.name || '') + ' 對照')}" class="max-h-56 w-full object-contain" />
+            <img src="${escapeHtml(compare)}" alt="${escapeHtml((ex.name || '') + ' 對照')}" loading="lazy" class="max-h-56 w-full object-contain" />
           </figure>`);
         }
         parts.push('</div>');
@@ -2076,7 +2116,7 @@
             sets: 3,
             rest: 10,
             anim: 'chintuck',
-            gifUrl: 'assets/img/chin-tuck.gif',
+            gifUrl: 'assets/img/chin-tuck.webp',
             compareUrl: 'assets/img/chin-tuck-compare.jpg',
             cue: '頭水平向後收，向前望，唔好低頭或仰頭'
           }
@@ -2229,7 +2269,7 @@
       const anim = document.getElementById('new-ex-anim').value || (type === 'time' ? 'chintuck' : 'jump');
 
       if (!gifUrl && /chin tuck|收下巴/i.test(name)) {
-        gifUrl = 'assets/img/chin-tuck.gif';
+        gifUrl = 'assets/img/chin-tuck.webp';
       }
 
       if (!name) return;
@@ -2408,6 +2448,168 @@
           });
         } catch (e) {}
       }
+    }
+
+    function escapeIcsText(text) {
+      return String(text || '')
+        .replace(/\\/g, '\\\\')
+        .replace(/\r?\n/g, '\\n')
+        .replace(/,/g, '\\,')
+        .replace(/;/g, '\\;');
+    }
+
+    function buildDailyReminderIcs(timeStr, pageUrl = '') {
+      const m = /^(\d{2}):(\d{2})$/.exec(String(timeStr || '19:30'));
+      const hh = m ? Math.min(23, Math.max(0, parseInt(m[1], 10))) : 19;
+      const mm = m ? Math.min(59, Math.max(0, parseInt(m[2], 10))) : 30;
+      const now = new Date();
+      const start = new Date(now.getFullYear(), now.getMonth(), now.getDate(), hh, mm, 0);
+      if (start.getTime() < now.getTime() - 60000) {
+        start.setDate(start.getDate() + 1);
+      }
+      const end = new Date(start.getTime() + 15 * 60000);
+      const pad = (n) => String(n).padStart(2, '0');
+      const fmtLocal = (d) => `${d.getFullYear()}${pad(d.getMonth() + 1)}${pad(d.getDate())}T${pad(d.getHours())}${pad(d.getMinutes())}00`;
+      const fmtUtc = (d) => `${d.getUTCFullYear()}${pad(d.getUTCMonth() + 1)}${pad(d.getUTCDate())}T${pad(d.getUTCHours())}${pad(d.getUTCMinutes())}${pad(d.getUTCSeconds())}Z`;
+
+      const cleanUrl = /^https?:\/\//i.test(pageUrl || '') ? pageUrl : '';
+      const descParts = [
+        '每日動一動 DailyFit 運動提醒。',
+        '星期一、三、五：一三五頸肩背（約 15 分鐘）；星期二、四、六：每日頸肩（約 5–8 分鐘）；星期日建議休息。'
+      ];
+      if (cleanUrl) descParts.push(`開啟網頁：${cleanUrl}`);
+
+      const lines = [
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        'PRODID:-//DailyFit//HK Daily Reminder//ZH',
+        'CALSCALE:GREGORIAN',
+        'METHOD:PUBLISH',
+        'BEGIN:VEVENT',
+        `UID:dailyfit-reminder-${pad(hh)}${pad(mm)}@dailyfit.local`,
+        `DTSTAMP:${fmtUtc(now)}`,
+        `DTSTART:${fmtLocal(start)}`,
+        `DTEND:${fmtLocal(end)}`,
+        'RRULE:FREQ=DAILY',
+        `SUMMARY:${escapeIcsText('每日動一動 DailyFit ⚡')}`,
+        `DESCRIPTION:${escapeIcsText(descParts.join('\n'))}`,
+        ...(cleanUrl ? [`URL:${cleanUrl}`] : []),
+        'BEGIN:VALARM',
+        'TRIGGER:PT0M',
+        'ACTION:DISPLAY',
+        `DESCRIPTION:${escapeIcsText('DailyFit 運動時間到啦！')}`,
+        'END:VALARM',
+        'END:VEVENT',
+        'END:VCALENDAR',
+        ''
+      ];
+      return lines.join('\r\n');
+    }
+
+    function triggerBlobDownload(content, mimeType, filename) {
+      const blob = new Blob([content], { type: mimeType });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    function downloadCalendarReminder() {
+      const timeEl = document.getElementById('reminder-time-input');
+      const timeVal = (timeEl && timeEl.value) || appState.reminder.time || '19:30';
+      const pageUrl = (typeof window !== 'undefined' && window.location && window.location.href) ? window.location.href : '';
+      const ics = buildDailyReminderIcs(timeVal, pageUrl);
+      triggerBlobDownload(ics, 'text/calendar;charset=utf-8', 'dailyfit-reminder.ics');
+      showToast(`📅 已下載每日 ${timeVal} 日曆提醒檔 (.ics)，打開即可加入日曆`, 'emerald');
+    }
+
+    function exportBackupJson() {
+      const payload = {
+        app: 'DailyFit',
+        version: 1,
+        exportedAt: new Date().toISOString(),
+        data: appState
+      };
+      const filename = `dailyfit-backup-${getTodayDateStr()}.json`;
+      triggerBlobDownload(JSON.stringify(payload, null, 2), 'application/json;charset=utf-8', filename);
+      showToast(`💾 已匯出備份檔 ${filename}`);
+    }
+
+    function triggerImportBackup() {
+      const input = document.getElementById('backup-import-file');
+      if (input) input.click();
+    }
+
+    function validateAndApplyBackup(parsed) {
+      const rawData = (parsed && parsed.data && typeof parsed.data === 'object') ? parsed.data : parsed;
+      if (!rawData || !Array.isArray(rawData.programmes) || rawData.programmes.length === 0) {
+        return { ok: false, error: '備份檔格式唔正確或缺少運動組合資料' };
+      }
+      const validProgrammes = rawData.programmes.filter(
+        (p) => p && typeof p.id === 'string' && typeof p.name === 'string' && Array.isArray(p.exercises)
+      );
+      if (validProgrammes.length === 0) {
+        return { ok: false, error: '備份檔內冇有效嘅運動組合' };
+      }
+      const patchedProgrammes = validProgrammes.map((prog) => patchSavedProgramme(prog).programme);
+      const history = Array.isArray(rawData.history)
+        ? rawData.history.filter((h) => h && typeof h.date === 'string')
+        : [];
+      const selectedId = patchedProgrammes.some((p) => p.id === rawData.selectedProgrammeId)
+        ? rawData.selectedProgrammeId
+        : patchedProgrammes[0].id;
+
+      const prevState = cloneData(appState);
+      appState = {
+        ...appState,
+        programmes: patchedProgrammes,
+        selectedProgrammeId: selectedId,
+        soundEnabled: rawData.soundEnabled !== undefined ? Boolean(rawData.soundEnabled) : appState.soundEnabled,
+        voiceEnabled: rawData.voiceEnabled !== undefined ? Boolean(rawData.voiceEnabled) : appState.voiceEnabled,
+        repPaceSeconds: Number(rawData.repPaceSeconds) > 0 ? Number(rawData.repPaceSeconds) : appState.repPaceSeconds,
+        mergedDefaultIds: Array.isArray(rawData.mergedDefaultIds) ? rawData.mergedDefaultIds : appState.mergedDefaultIds,
+        reminder: {
+          ...appState.reminder,
+          ...(rawData.reminder && typeof rawData.reminder === 'object' ? rawData.reminder : {})
+        },
+        history
+      };
+      if (!saveState()) {
+        appState = prevState;
+        return { ok: false, error: '儲存空間不足，未能還原備份' };
+      }
+      editingExerciseIndex = null;
+      updateSoundIcons();
+      updateVoiceIcons();
+      renderTodayView();
+      renderStatsView();
+      return { ok: true, programmesCount: patchedProgrammes.length, historyCount: history.length };
+    }
+
+    function handleImportBackupFile(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        try {
+          const parsed = JSON.parse(String(e.target.result || ''));
+          const result = validateAndApplyBackup(parsed);
+          if (result.ok) {
+            showToast(`✅ 已還原 ${result.programmesCount} 個組合、${result.historyCount} 筆打卡紀錄`);
+          } else {
+            showToast(`⚠️ ${result.error}`, 'amber');
+          }
+        } catch (err) {
+          showToast('⚠️ 無法讀取備份檔，請確認係有效嘅 JSON 檔案', 'amber');
+        } finally {
+          event.target.value = '';
+        }
+      };
+      reader.readAsText(file);
     }
 
     setInterval(() => {
@@ -3137,6 +3339,9 @@
         window.speechSynthesis.getVoices();
       }
       renderTodayView();
+      if ('serviceWorker' in navigator && typeof location !== 'undefined' && /^https?:$/i.test(location.protocol)) {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      }
     });
   </script>
 </body>
