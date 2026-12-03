@@ -97,13 +97,17 @@
         </div>
       </div>
 
-      <div class="flex items-center gap-2">
+      <div class="flex items-center gap-1.5 sm:gap-2">
+        <!-- Voice Guidance Toggle -->
+        <button id="btn-voice-toggle" type="button" onclick="toggleVoice()" title="開關廣東話語音提示" class="p-2 sm:p-2.5 rounded-xl bg-slate-100 border border-slate-200 text-slate-500 hover:bg-slate-200 active:scale-95 transition">
+          <span id="voice-icon" class="text-base">🗣️</span>
+        </button>
         <!-- Sound Toggle -->
-        <button id="btn-sound-toggle" onclick="toggleSound()" title="開關音效" class="p-2.5 rounded-xl bg-slate-100 border border-slate-200 text-slate-700 hover:bg-slate-200 active:scale-95 transition">
+        <button id="btn-sound-toggle" type="button" onclick="toggleSound()" title="開關音效" class="p-2 sm:p-2.5 rounded-xl bg-slate-100 border border-slate-200 text-slate-700 hover:bg-slate-200 active:scale-95 transition">
           <span id="sound-icon" class="text-base">🔊</span>
         </button>
         <!-- Streak Badge -->
-        <div onclick="switchTab('stats')" class="cursor-pointer flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-700 font-bold text-xs shadow-sm active:scale-95 transition">
+        <div onclick="switchTab('stats')" class="cursor-pointer flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-700 font-bold text-xs shadow-sm active:scale-95 transition">
           <span>🔥</span>
           <span>連續 <span id="header-streak" class="tabular-nums text-sm font-black">0</span> 天</span>
         </div>
@@ -180,7 +184,7 @@
         </div>
 
         <!-- Pace Setting for plain rep-count exercises (jumps, squats). Hold doses ignore this. -->
-        <div class="bg-slate-50 border border-slate-200 rounded-2xl px-3.5 py-2.5 mb-4">
+        <div id="rep-pace-card" class="bg-slate-50 border border-slate-200 rounded-2xl px-3.5 py-2.5 mb-4">
           <div class="flex items-center justify-between gap-3">
             <div class="text-xs text-slate-700 font-semibold">
               計次動作節奏 <span class="text-slate-400 font-normal">(自動倒數速度)</span>
@@ -224,21 +228,35 @@
       <div class="flex items-center justify-between">
         <div>
           <h2 class="text-xl font-black text-slate-900">自訂運動組合</h2>
-          <p class="text-xs text-slate-500 mt-0.5">編輯動作次序、次數、秒數或示範 GIF</p>
+          <p class="text-xs text-slate-500 mt-0.5">切換組合，直接編輯動作次序、次數、秒數或示範 GIF</p>
         </div>
-        <button onclick="createNewProgramme()" class="px-3 py-2 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-bold hover:bg-emerald-100 transition">
+        <button type="button" onclick="createNewProgramme()" class="px-3 py-2 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-bold hover:bg-emerald-100 transition">
           + 新增組合
         </button>
       </div>
 
+      <!-- Programme Switcher Pills in Customizer -->
+      <div>
+        <div class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">選擇要編輯的組合</div>
+        <div id="custom-programme-pills" class="flex gap-2 overflow-x-auto pb-1">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
       <!-- Select Programme to Edit -->
       <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 space-y-3">
-        <label class="block text-xs font-bold text-slate-600">正在編輯的組合名稱</label>
-        <div class="flex gap-2">
-          <input id="edit-prog-name" type="text" oninput="renameCurrentProgramme(this.value)" class="flex-1 bg-white border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm font-bold text-slate-900 focus:outline-none focus:border-emerald-500" placeholder="輸入組合名稱..." />
-          <button id="btn-delete-prog" onclick="deleteCurrentProgramme()" class="px-3.5 py-2.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-600 text-xs font-bold hover:bg-rose-100 transition">
-            刪除
-          </button>
+        <div>
+          <label class="block text-xs font-bold text-slate-600 mb-1.5">正在編輯的組合名稱</label>
+          <div class="flex gap-2">
+            <input id="edit-prog-name" type="text" oninput="renameCurrentProgramme(this.value)" class="flex-1 bg-white border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm font-bold text-slate-900 focus:outline-none focus:border-emerald-500" placeholder="輸入組合名稱..." />
+            <button id="btn-delete-prog" type="button" onclick="deleteCurrentProgramme()" class="px-3.5 py-2.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-600 text-xs font-bold hover:bg-rose-100 transition">
+              刪除
+            </button>
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-600 mb-1">組合簡介 (選填)</label>
+          <input id="edit-prog-desc" type="text" oninput="updateCurrentProgrammeDesc(this.value)" class="w-full bg-white border border-slate-300 rounded-xl px-3.5 py-2 text-xs text-slate-800 focus:outline-none focus:border-emerald-500" placeholder="簡短備註呢個組合嘅用途或時間..." />
         </div>
       </div>
 
@@ -430,9 +448,14 @@
         <div id="active-step-indicator" class="text-xs font-bold text-slate-500 tabular-nums">
           步驟 1 / 8
         </div>
-        <button onclick="toggleSound()" class="p-2 rounded-xl bg-slate-100 border border-slate-200 text-slate-700 text-sm">
-          <span id="overlay-sound-icon">🔊</span>
-        </button>
+        <div class="flex items-center gap-1.5">
+          <button id="btn-overlay-voice-toggle" type="button" onclick="toggleVoice()" title="開關廣東話語音提示" class="p-2 rounded-xl bg-slate-100 border border-slate-200 text-slate-500 text-sm transition">
+            <span id="overlay-voice-icon">🗣️</span>
+          </button>
+          <button type="button" onclick="toggleSound()" title="開關音效" class="p-2 rounded-xl bg-slate-100 border border-slate-200 text-slate-700 text-sm transition">
+            <span id="overlay-sound-icon">🔊</span>
+          </button>
+        </div>
       </div>
 
       <!-- Overall Workout Segmented Progress Bar -->
@@ -495,22 +518,28 @@
     </div>
 
     <!-- BOTTOM CONTROLS (Active Workout) -->
-    <div id="active-controls" class="grid grid-cols-3 gap-3 pt-2 shrink-0">
-      <button id="btn-pause-resume" onclick="togglePauseWorkout()" class="col-span-2 py-3.5 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white font-extrabold text-base flex items-center justify-center gap-2 transition active:scale-[0.98]">
+    <div id="active-controls" class="grid grid-cols-4 gap-2 pt-2 shrink-0">
+      <button id="btn-prev-step" type="button" onclick="prevWorkoutStep()" class="py-3.5 rounded-2xl bg-slate-100 border border-slate-300 hover:bg-slate-200 disabled:opacity-40 text-slate-800 font-bold text-xs sm:text-sm flex items-center justify-center gap-1 transition active:scale-[0.98]">
+        <span>⏮ 上一步</span>
+      </button>
+      <button id="btn-pause-resume" type="button" onclick="togglePauseWorkout()" class="col-span-2 py-3.5 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white font-extrabold text-base flex items-center justify-center gap-2 transition active:scale-[0.98]">
         <span>⏸ 暫停</span>
       </button>
-      <button id="btn-skip-step" onclick="skipCurrentStep()" class="py-3.5 rounded-2xl bg-slate-100 border border-slate-300 hover:bg-slate-200 text-slate-800 font-bold text-sm flex items-center justify-center gap-1 transition active:scale-[0.98]">
+      <button id="btn-skip-step" type="button" onclick="skipCurrentStep()" class="py-3.5 rounded-2xl bg-slate-100 border border-slate-300 hover:bg-slate-200 text-slate-800 font-bold text-xs sm:text-sm flex items-center justify-center gap-1 transition active:scale-[0.98]">
         <span id="skip-label">跳過 ⏭</span>
       </button>
     </div>
 
     <!-- Extra Rest Controls (Shown only during Rest phase) -->
-    <div id="rest-controls" class="hidden grid grid-cols-2 gap-3 pt-2 shrink-0">
-      <button onclick="addRestSeconds(10)" class="py-3.5 rounded-2xl bg-slate-100 border border-slate-300 hover:bg-slate-200 text-sky-700 font-extrabold text-base transition active:scale-[0.98]">
-        +10 秒休息
+    <div id="rest-controls" class="hidden grid grid-cols-3 gap-2 pt-2 shrink-0">
+      <button id="btn-rest-pause-resume" type="button" onclick="togglePauseWorkout()" class="py-3.5 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white font-extrabold text-sm flex items-center justify-center gap-1 transition active:scale-[0.98]">
+        <span>⏸ 暫停</span>
       </button>
-      <button onclick="skipCurrentStep()" class="py-3.5 rounded-2xl bg-sky-600 hover:bg-sky-500 text-white font-black text-base transition active:scale-[0.98]">
-        跳過休息 ⏭
+      <button type="button" onclick="addRestSeconds(10)" class="py-3.5 rounded-2xl bg-slate-100 border border-slate-300 hover:bg-slate-200 text-sky-700 font-extrabold text-sm transition active:scale-[0.98]">
+        +10 秒
+      </button>
+      <button type="button" onclick="skipCurrentStep()" class="py-3.5 rounded-2xl bg-sky-600 hover:bg-sky-500 text-white font-black text-sm transition active:scale-[0.98]">
+        跳過 ⏭
       </button>
     </div>
 
@@ -1019,6 +1048,7 @@
       programmes: cloneData(DEFAULT_PROGRAMMES),
       selectedProgrammeId: 'prog-basic',
       soundEnabled: true,
+      voiceEnabled: false,
       repPaceSeconds: 2.0,
       mergedDefaultIds: DEFAULT_PROGRAMMES.map((item) => item.id),
       reminder: {
@@ -1185,6 +1215,11 @@
       return (prog.exercises || []).some((ex) => ex.track === 'neck');
     }
 
+    function programmeUsesGlobalRepPace(prog) {
+      if (!prog || !Array.isArray(prog.exercises)) return false;
+      return prog.exercises.some((ex) => ex && ex.type === 'reps' && !ex.paceSeconds);
+    }
+
     function isChinTuckExercise(ex) {
       if (!ex) return false;
       return ex.anim === 'chintuck' || /chin tuck|收下巴/i.test(ex.name || '');
@@ -1310,6 +1345,127 @@
       const icon = appState.soundEnabled ? '🔊' : '🔇';
       document.getElementById('sound-icon').textContent = icon;
       document.getElementById('overlay-sound-icon').textContent = icon;
+    }
+
+    /* Cantonese Voice Guidance (Web Speech API) */
+    function pickCantoneseVoice() {
+      if (!('speechSynthesis' in window) || typeof window.speechSynthesis.getVoices !== 'function') return null;
+      const voices = window.speechSynthesis.getVoices() || [];
+      return (
+        voices.find((v) => /^(zh[-_]?hk|yue)/i.test(v.lang || '')) ||
+        voices.find((v) => /^zh[-_]?tw/i.test(v.lang || '')) ||
+        voices.find((v) => /^zh/i.test(v.lang || '')) ||
+        null
+      );
+    }
+
+    function speechExerciseName(name) {
+      const raw = String(name || '').trim();
+      if (!raw) return '';
+      const zhOnly = raw.replace(/\s+[A-Za-z]{2,}[A-Za-z0-9\s-]*$/, '').trim();
+      return zhOnly || raw;
+    }
+
+    function stopSpeech() {
+      try {
+        if ('speechSynthesis' in window && typeof window.speechSynthesis.cancel === 'function') {
+          window.speechSynthesis.cancel();
+        }
+      } catch (e) {}
+    }
+
+    function speakCue(text) {
+      if (!appState.voiceEnabled || !text) return;
+      if (!('speechSynthesis' in window) || typeof window.SpeechSynthesisUtterance !== 'function') return;
+      try {
+        window.speechSynthesis.cancel();
+        const utter = new window.SpeechSynthesisUtterance(String(text));
+        const voice = pickCantoneseVoice();
+        if (voice) {
+          utter.voice = voice;
+          utter.lang = voice.lang;
+        } else {
+          utter.lang = 'zh-HK';
+        }
+        utter.rate = 1.05;
+        utter.volume = 1;
+        window.speechSynthesis.speak(utter);
+      } catch (e) {}
+    }
+
+    function updateVoiceIcons() {
+      const on = Boolean(appState.voiceEnabled);
+      const btns = [
+        document.getElementById('btn-voice-toggle'),
+        document.getElementById('btn-overlay-voice-toggle')
+      ];
+      btns.forEach((btn) => {
+        if (!btn) return;
+        btn.classList.toggle('bg-emerald-50', on);
+        btn.classList.toggle('border-emerald-300', on);
+        btn.classList.toggle('text-emerald-700', on);
+        btn.classList.toggle('bg-slate-100', !on);
+        btn.classList.toggle('border-slate-200', !on);
+        btn.classList.toggle('text-slate-500', !on);
+        btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+        btn.title = on ? '廣東話語音提示：開' : '廣東話語音提示：關';
+      });
+      const icons = [
+        document.getElementById('voice-icon'),
+        document.getElementById('overlay-voice-icon')
+      ];
+      icons.forEach((el) => {
+        if (el) el.textContent = on ? '🗣️' : '💬';
+      });
+    }
+
+    function toggleVoice() {
+      if (!('speechSynthesis' in window) || typeof window.SpeechSynthesisUtterance !== 'function') {
+        showToast('⚠️ 此瀏覽器不支援語音播報', 'amber');
+        return;
+      }
+      appState.voiceEnabled = !appState.voiceEnabled;
+      saveState();
+      updateVoiceIcons();
+      if (appState.voiceEnabled) {
+        speakCue('語音提示已開啟');
+        showToast('🗣️ 廣東話語音播報已開啟');
+      } else {
+        stopSpeech();
+        showToast('已關閉語音播報');
+      }
+    }
+
+    /* Screen Wake Lock (Keep screen awake during active workouts) */
+    let wakeLockSentinel = null;
+
+    async function acquireWakeLock() {
+      try {
+        if (!('wakeLock' in navigator) || !navigator.wakeLock || typeof navigator.wakeLock.request !== 'function') return;
+        if (wakeLockSentinel && !wakeLockSentinel.released) return;
+        const sentinel = await navigator.wakeLock.request('screen');
+        const overlay = document.getElementById('workout-overlay');
+        const completion = document.getElementById('completion-screen');
+        const workoutActive = overlay && !overlay.classList.contains('hidden') && (!completion || completion.classList.contains('hidden'));
+        if (!workoutActive) {
+          await sentinel.release();
+          return;
+        }
+        wakeLockSentinel = sentinel;
+        wakeLockSentinel.addEventListener('release', () => {
+          if (wakeLockSentinel === sentinel) wakeLockSentinel = null;
+        });
+      } catch (e) {}
+    }
+
+    async function releaseWakeLock() {
+      try {
+        if (wakeLockSentinel) {
+          const s = wakeLockSentinel;
+          wakeLockSentinel = null;
+          await s.release();
+        }
+      } catch (e) {}
     }
 
     /* =========================================================================
@@ -1679,10 +1835,13 @@
 
       const paceSelect = document.getElementById('rep-pace-select');
       if (paceSelect) paceSelect.value = String(Number(appState.repPaceSeconds).toFixed(1));
+      const paceCard = document.getElementById('rep-pace-card');
+      if (paceCard) paceCard.classList.toggle('hidden', !programmeUsesGlobalRepPace(prog));
     }
 
     function selectProgramme(id) {
       appState.selectedProgrammeId = id;
+      editingExerciseIndex = null;
       saveState();
       renderTodayView();
     }
@@ -1696,9 +1855,156 @@
     /* =========================================================================
        5. CUSTOMIZER VIEW
        ========================================================================= */
+    let editingExerciseIndex = null;
+
+    function selectProgrammeInCustom(id) {
+      appState.selectedProgrammeId = id;
+      editingExerciseIndex = null;
+      saveState();
+      renderCustomView();
+    }
+
+    function renderCustomProgrammePills(prog) {
+      const container = document.getElementById('custom-programme-pills');
+      if (!container) return;
+      container.innerHTML = appState.programmes.map((p) => {
+        const active = p.id === prog.id;
+        return `<button type="button" data-prog-pill="${escapeHtml(p.id)}" onclick="selectProgrammeInCustom('${escapeHtml(p.id)}')" class="shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold border transition ${
+          active
+            ? 'bg-emerald-600 text-white border-emerald-600 shadow-md shadow-emerald-600/20'
+            : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'
+        }">${escapeHtml(p.name)}</button>`;
+      }).join('');
+    }
+
+    function renderInlineExerciseEditor(ex, idx) {
+      const valLabel = ex.type === 'time' ? '時間 (秒)' : ex.type === 'holds' ? '次數 (次)' : '次數 (下)';
+      const holdFields = ex.type === 'holds' ? `
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="block text-[11px] text-slate-600 font-semibold mb-1">每次停留 (秒)</label>
+            <input id="edit-ex-hold" type="number" min="1" max="120" value="${Number(ex.holdSeconds) || 5}" class="w-full bg-white border border-slate-300 rounded-xl px-2.5 py-1.5 text-sm font-bold text-slate-900 tabular-nums focus:outline-none focus:border-emerald-500" />
+          </div>
+          <div>
+            <label class="block text-[11px] text-slate-600 font-semibold mb-1">次間放鬆 (秒)</label>
+            <input id="edit-ex-release" type="number" min="0" max="30" value="${ex.releaseSeconds != null ? Number(ex.releaseSeconds) : 2}" class="w-full bg-white border border-slate-300 rounded-xl px-2.5 py-1.5 text-sm font-bold text-slate-900 tabular-nums focus:outline-none focus:border-emerald-500" />
+          </div>
+        </div>
+      ` : '';
+      const paceField = (ex.type === 'reps' && ex.paceSeconds) ? `
+        <div>
+          <label class="block text-[11px] text-slate-600 font-semibold mb-1">每下節奏 (秒/趟)</label>
+          <input id="edit-ex-pace" type="number" min="1" max="30" step="0.5" value="${Number(ex.paceSeconds)}" class="w-full bg-white border border-slate-300 rounded-xl px-2.5 py-1.5 text-sm font-bold text-slate-900 tabular-nums focus:outline-none focus:border-emerald-500" />
+        </div>
+      ` : '';
+      return `
+        <div class="bg-emerald-50/50 border-2 border-emerald-400 rounded-2xl p-3.5 space-y-2.5 shadow-sm">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-extrabold text-emerald-800">✏️ 編輯動作 #${idx + 1}</span>
+            <button type="button" onclick="cancelEditExercise()" class="text-xs font-bold text-slate-500 hover:text-slate-800">取消</button>
+          </div>
+          <div>
+            <label class="block text-[11px] text-slate-600 font-semibold mb-1">動作名稱</label>
+            <input id="edit-ex-name" type="text" value="${escapeHtml(ex.name || '')}" class="w-full bg-white border border-slate-300 rounded-xl px-2.5 py-1.5 text-sm font-bold text-slate-900 focus:outline-none focus:border-emerald-500" />
+          </div>
+          <div class="grid grid-cols-3 gap-2">
+            <div>
+              <label class="block text-[11px] text-slate-600 font-semibold mb-1">${valLabel}</label>
+              <input id="edit-ex-val" type="number" min="1" max="300" value="${Number(ex.value) || 1}" class="w-full bg-white border border-slate-300 rounded-xl px-2.5 py-1.5 text-sm font-bold text-slate-900 tabular-nums focus:outline-none focus:border-emerald-500" />
+            </div>
+            <div>
+              <label class="block text-[11px] text-slate-600 font-semibold mb-1">組數 (組)</label>
+              <input id="edit-ex-sets" type="number" min="1" max="20" value="${Number(ex.sets) || 1}" class="w-full bg-white border border-slate-300 rounded-xl px-2.5 py-1.5 text-sm font-bold text-slate-900 tabular-nums focus:outline-none focus:border-emerald-500" />
+            </div>
+            <div>
+              <label class="block text-[11px] text-slate-600 font-semibold mb-1">組間休息 (秒)</label>
+              <input id="edit-ex-rest" type="number" min="3" max="180" value="${Number(ex.rest) || 10}" class="w-full bg-white border border-slate-300 rounded-xl px-2.5 py-1.5 text-sm font-bold text-slate-900 tabular-nums focus:outline-none focus:border-emerald-500" />
+            </div>
+          </div>
+          ${holdFields}
+          ${paceField}
+          <div>
+            <label class="block text-[11px] text-slate-600 font-semibold mb-1">動作提示 (選填)</label>
+            <input id="edit-ex-cue" type="text" value="${escapeHtml(ex.cue || '')}" class="w-full bg-white border border-slate-300 rounded-xl px-2.5 py-1.5 text-xs text-slate-800 focus:outline-none focus:border-emerald-500" />
+          </div>
+          <div class="grid grid-cols-2 gap-2 pt-1">
+            <button type="button" onclick="cancelEditExercise()" class="py-2 rounded-xl bg-white border border-slate-300 text-slate-700 text-xs font-bold hover:bg-slate-100">取消</button>
+            <button type="button" onclick="saveEditedExercise(${idx})" class="py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold">儲存修改</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function startEditExercise(idx) {
+      editingExerciseIndex = idx;
+      renderCustomView();
+    }
+
+    function cancelEditExercise() {
+      editingExerciseIndex = null;
+      renderCustomView();
+    }
+
+    function saveEditedExercise(idx) {
+      const prog = getSelectedProgramme();
+      const ex = prog.exercises[idx];
+      if (!ex) return;
+      const nameInput = document.getElementById('edit-ex-name');
+      const valInput = document.getElementById('edit-ex-val');
+      const setsInput = document.getElementById('edit-ex-sets');
+      const restInput = document.getElementById('edit-ex-rest');
+      const cueInput = document.getElementById('edit-ex-cue');
+
+      const name = (nameInput ? nameInput.value : '').trim();
+      if (!name) {
+        showToast('⚠️ 動作名稱唔可以留空', 'amber');
+        return;
+      }
+      const nextVal = Math.max(1, parseInt(valInput ? valInput.value : ex.value, 10) || ex.value);
+      const nextSets = Math.max(1, parseInt(setsInput ? setsInput.value : ex.sets, 10) || ex.sets);
+      const nextRest = Math.max(3, parseInt(restInput ? restInput.value : ex.rest, 10) || ex.rest);
+
+      ex.name = name;
+      ex.value = nextVal;
+      ex.sets = nextSets;
+      ex.rest = nextRest;
+      ex.cue = (cueInput ? cueInput.value : '').trim();
+
+      if (ex.type === 'holds') {
+        const holdInput = document.getElementById('edit-ex-hold');
+        const releaseInput = document.getElementById('edit-ex-release');
+        if (holdInput) ex.holdSeconds = Math.max(1, parseInt(holdInput.value, 10) || ex.holdSeconds || 5);
+        if (releaseInput) {
+          const parsedRel = parseInt(releaseInput.value, 10);
+          ex.releaseSeconds = Number.isNaN(parsedRel) ? 2 : Math.max(0, parsedRel);
+        }
+        if (Array.isArray(ex.repLabels) && nextVal !== ex.repLabels.length) {
+          delete ex.repLabels;
+        }
+      }
+      if (ex.type === 'reps') {
+        const paceInput = document.getElementById('edit-ex-pace');
+        if (paceInput) {
+          const parsedPace = parseFloat(paceInput.value);
+          if (!Number.isNaN(parsedPace) && parsedPace >= 1) ex.paceSeconds = parsedPace;
+        }
+      }
+
+      editingExerciseIndex = null;
+      saveState();
+      renderCustomView();
+      showToast(`✅ 已更新「${ex.name}」`);
+    }
+
     function renderCustomView() {
       const prog = getSelectedProgramme();
+      if (editingExerciseIndex != null && editingExerciseIndex >= prog.exercises.length) {
+        editingExerciseIndex = null;
+      }
+      renderCustomProgrammePills(prog);
       document.getElementById('edit-prog-name').value = prog.name;
+      const descEl = document.getElementById('edit-prog-desc');
+      if (descEl) descEl.value = prog.desc || '';
       document.getElementById('btn-delete-prog').disabled = appState.programmes.length <= 1;
       document.getElementById('btn-delete-prog').classList.toggle('opacity-40', appState.programmes.length <= 1);
 
@@ -1710,24 +2016,28 @@
       }
 
       list.innerHTML = prog.exercises.map((ex, idx) => {
+        if (editingExerciseIndex === idx) {
+          return renderInlineExerciseEditor(ex, idx);
+        }
         return `
           <div class="flex items-center justify-between bg-white border border-slate-200 rounded-2xl p-3.5 gap-2 shadow-sm">
             <div class="flex items-center gap-3 min-w-0">
               <div class="flex flex-col gap-1">
-                <button onclick="moveExercise(${idx}, -1)" ${idx === 0 ? 'disabled' : ''} class="w-6 h-6 rounded bg-slate-100 border border-slate-200 text-slate-700 text-xs flex items-center justify-center disabled:opacity-25 hover:bg-slate-200">▲</button>
-                <button onclick="moveExercise(${idx}, 1)" ${idx === prog.exercises.length - 1 ? 'disabled' : ''} class="w-6 h-6 rounded bg-slate-100 border border-slate-200 text-slate-700 text-xs flex items-center justify-center disabled:opacity-25 hover:bg-slate-200">▼</button>
+                <button type="button" onclick="moveExercise(${idx}, -1)" ${idx === 0 ? 'disabled' : ''} class="w-6 h-6 rounded bg-slate-100 border border-slate-200 text-slate-700 text-xs flex items-center justify-center disabled:opacity-25 hover:bg-slate-200">▲</button>
+                <button type="button" onclick="moveExercise(${idx}, 1)" ${idx === prog.exercises.length - 1 ? 'disabled' : ''} class="w-6 h-6 rounded bg-slate-100 border border-slate-200 text-slate-700 text-xs flex items-center justify-center disabled:opacity-25 hover:bg-slate-200">▼</button>
               </div>
               <div class="min-w-0">
                 <div class="flex items-center gap-1.5">
-                  <span class="text-sm font-extrabold text-slate-900">${escapeHtml(ex.name)}</span>
-                  ${ex.gifUrl ? '<span class="px-1.5 py-0.5 text-[10px] font-bold rounded bg-sky-100 text-sky-700">GIF</span>' : ''}
+                  <span class="text-sm font-extrabold text-slate-900 truncate">${escapeHtml(ex.name)}</span>
+                  ${ex.gifUrl ? '<span class="px-1.5 py-0.5 text-[10px] font-bold rounded bg-sky-100 text-sky-700 shrink-0">GIF</span>' : ''}
                 </div>
                 <div class="text-xs text-emerald-600 font-bold tabular-nums">${escapeHtml(formatDose(ex))} <span class="text-slate-400 font-normal">· 休 ${ex.rest}秒</span></div>
               </div>
             </div>
-            <div class="flex items-center gap-1.5 shrink-0">
-              <button type="button" onclick="openTodayExerciseGuide(${idx})" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold">說明</button>
-              <button onclick="removeExercise(${idx})" class="px-3 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs font-bold">移除</button>
+            <div class="flex items-center gap-1 shrink-0">
+              <button type="button" onclick="startEditExercise(${idx})" class="px-2.5 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-xs font-bold">編輯</button>
+              <button type="button" onclick="openTodayExerciseGuide(${idx})" class="px-2.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold">說明</button>
+              <button type="button" onclick="removeExercise(${idx})" class="px-2.5 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs font-bold">移除</button>
             </div>
           </div>
         `;
@@ -1737,6 +2047,17 @@
     function renameCurrentProgramme(newName) {
       const prog = getSelectedProgramme();
       prog.name = newName.trim() || '未命名組合';
+      saveState();
+      const container = document.getElementById('custom-programme-pills');
+      if (container) {
+        const pill = container.querySelector(`[data-prog-pill="${prog.id}"]`);
+        if (pill) pill.textContent = prog.name;
+      }
+    }
+
+    function updateCurrentProgrammeDesc(newDesc) {
+      const prog = getSelectedProgramme();
+      prog.desc = String(newDesc || '').trim();
       saveState();
     }
 
@@ -1762,6 +2083,7 @@
         ]
       });
       appState.selectedProgrammeId = newId;
+      editingExerciseIndex = null;
       saveState();
       renderCustomView();
       showToast('✨ 已建立新運動組合');
@@ -1777,6 +2099,7 @@
       }
       appState.programmes = appState.programmes.filter(p => p.id !== removedId);
       appState.selectedProgrammeId = appState.programmes[0].id;
+      editingExerciseIndex = null;
       saveState();
       renderCustomView();
       showToast('🗑️ 已刪除組合');
@@ -1792,6 +2115,7 @@
         appState.selectedProgrammeId = appState.programmes[0].id;
       }
       appState.mergedDefaultIds = defaults.map((item) => item.id);
+      editingExerciseIndex = null;
       saveState();
       renderCustomView();
       showToast('已還原預設組合。你另外新增嘅組合同打卡紀錄仍然保留。');
@@ -1804,6 +2128,7 @@
       const temp = prog.exercises[index];
       prog.exercises[index] = prog.exercises[target];
       prog.exercises[target] = temp;
+      editingExerciseIndex = null;
       saveState();
       renderCustomView();
     }
@@ -1811,6 +2136,7 @@
     function removeExercise(index) {
       const prog = getSelectedProgramme();
       prog.exercises.splice(index, 1);
+      editingExerciseIndex = null;
       saveState();
       renderCustomView();
     }
@@ -2149,17 +2475,22 @@
           let nextGif = '';
           let nextAnim = 'jump';
           let nextGuide = null;
+          let nextExName = '';
+          let nextExChanged = false;
           if (!isLastSetOfExercise) {
             nextText = stepPreview(ex, s + 1);
             nextGif = ex.gifUrl || '';
             nextAnim = ex.anim || 'jump';
             nextGuide = cloneData(ex);
+            nextExName = ex.name;
           } else if (exIdx + 1 < programme.exercises.length) {
             const nextEx = programme.exercises[exIdx + 1];
             nextText = stepPreview(nextEx, 1);
             nextGif = nextEx.gifUrl || '';
             nextAnim = nextEx.anim || 'jump';
             nextGuide = cloneData(nextEx);
+            nextExName = nextEx.name;
+            nextExChanged = true;
           }
 
           queue.push({
@@ -2188,6 +2519,8 @@
               title: '組間休息',
               duration: ex.rest,
               nextPreview: nextText,
+              nextExName,
+              nextExChanged,
               anim: nextAnim,
               gifUrl: nextGif,
               guideEx: nextGuide
@@ -2224,6 +2557,7 @@
       document.getElementById('completion-screen').classList.add('hidden');
       document.getElementById('quit-confirm-modal').classList.add('hidden');
       setWorkoutPaused(false);
+      acquireWakeLock();
 
       renderOverallProgressBars();
       enterStep(0);
@@ -2289,11 +2623,13 @@
       const restControls = document.getElementById('rest-controls');
       const guideBtn = document.getElementById('btn-open-step-guide');
       const skipLabel = document.getElementById('skip-label');
+      const prevBtn = document.getElementById('btn-prev-step');
 
       nextText.textContent = step.nextPreview;
       if (guideBtn) guideBtn.classList.toggle('hidden', !step.guideEx);
+      if (prevBtn) prevBtn.disabled = idx <= 0;
       if (skipLabel) {
-        skipLabel.textContent = (step.phase === 'work' && step.exType === 'holds') ? '跳過成組 ⏭' : '跳過 ⏭';
+        skipLabel.textContent = (step.phase === 'work' && step.exType === 'holds') ? '跳過組 ⏭' : '跳過 ⏭';
       }
 
       if (step.phase === 'prep') {
@@ -2325,6 +2661,8 @@
         unitEl.textContent = '秒後開始';
         updateRingProgress(1);
         playCountdownBeep(false);
+        const prepName = speechExerciseName(String(step.title || '').replace(/^準備：/, ''));
+        speakCue(prepName ? `準備，${prepName}` : '準備就緒');
 
         startWallClockCountdown(
           step.duration,
@@ -2373,6 +2711,7 @@
           numEl.textContent = stepRemaining;
           unitEl.textContent = '秒剩餘';
           updateRingProgress(1);
+          speakCue(`開始，${speechExerciseName(step.exName)}，${step.targetValue} 秒`);
 
           startWallClockCountdown(
             step.targetValue,
@@ -2398,6 +2737,7 @@
             : `/ ${stepTotal} 下 (自動計數中)`;
           updateRingProgress(1 / stepTotal);
           playBeepTick();
+          speakCue(`開始，${speechExerciseName(step.exName)}，${step.targetValue} 下`);
 
           const paceMs = Math.max(200, Math.round(paceSeconds * 1000));
           activeDeadlineAt = Date.now() + paceMs;
@@ -2451,6 +2791,8 @@
         numEl.textContent = stepRemaining;
         unitEl.textContent = '秒休息';
         updateRingProgress(1);
+        const nextBit = step.nextExChanged && step.nextExName ? `，下一個動作，${speechExerciseName(step.nextExName)}` : '';
+        speakCue(`休息 ${step.duration} 秒${nextBit}`);
 
         startWallClockCountdown(
           step.duration,
@@ -2507,6 +2849,9 @@
 
       activeDeadlineAt = Date.now() + hold * 1000;
       paint();
+      const firstLabel = step.repLabels && step.repLabels[0] ? `，${step.repLabels[0]}` : '';
+      speakCue(`開始，${speechExerciseName(step.exName)}${firstLabel}，停住 ${hold} 秒`);
+
       timerInterval = setInterval(() => {
         if (isPaused || activeDeadlineAt == null) return;
         const now = Date.now();
@@ -2550,8 +2895,12 @@
         lastShown = remain;
         if (transitionedTo === 'release') {
           playReleaseTone();
+          const nextLabel = step.repLabels && step.repLabels[repIndex] ? `，準備${step.repLabels[repIndex]}` : '';
+          speakCue(`${step.releaseCue || '放鬆'}${nextLabel}`);
         } else if (transitionedTo === 'hold') {
           playBeepTick();
+          const curLabel = step.repLabels && step.repLabels[repIndex - 1] ? `${step.repLabels[repIndex - 1]}，` : '';
+          speakCue(`${curLabel}停住`);
         }
         paint();
       }, 200);
@@ -2566,6 +2915,7 @@
       const next = Boolean(paused);
       if (next && !isPaused) {
         pauseStartedAt = Date.now();
+        stopSpeech();
       } else if (!next && isPaused) {
         if (pauseStartedAt != null) {
           const delta = Date.now() - pauseStartedAt;
@@ -2575,17 +2925,22 @@
         }
       }
       isPaused = next;
-      const btn = document.getElementById('btn-pause-resume');
-      if (!btn) return;
-      if (isPaused) {
-        btn.innerHTML = '<span>▶ 繼續運動</span>';
-        btn.classList.remove('bg-slate-900');
-        btn.classList.add('bg-emerald-600');
-      } else {
-        btn.innerHTML = '<span>⏸ 暫停</span>';
-        btn.classList.add('bg-slate-900');
-        btn.classList.remove('bg-emerald-600');
-      }
+      const pauseButtons = [
+        { el: document.getElementById('btn-pause-resume'), resumeLabel: '▶ 繼續運動', pauseLabel: '⏸ 暫停' },
+        { el: document.getElementById('btn-rest-pause-resume'), resumeLabel: '▶ 繼續', pauseLabel: '⏸ 暫停' }
+      ];
+      pauseButtons.forEach(({ el, resumeLabel, pauseLabel }) => {
+        if (!el) return;
+        if (isPaused) {
+          el.innerHTML = `<span>${resumeLabel}</span>`;
+          el.classList.remove('bg-slate-900');
+          el.classList.add('bg-emerald-600');
+        } else {
+          el.innerHTML = `<span>${pauseLabel}</span>`;
+          el.classList.add('bg-slate-900');
+          el.classList.remove('bg-emerald-600');
+        }
+      });
     }
 
     function togglePauseWorkout() {
@@ -2608,7 +2963,15 @@
       showToast(`已增加 ${sec} 秒休息時間`, 'sky');
     }
 
+    function prevWorkoutStep() {
+      if (currentStepIndex <= 0) return;
+      setWorkoutPaused(false);
+      playBeepTick();
+      enterStep(currentStepIndex - 1);
+    }
+
     function skipCurrentStep() {
+      setWorkoutPaused(false);
       playPhaseTransition();
       enterStep(currentStepIndex + 1);
     }
@@ -2638,6 +3001,8 @@
       pauseStartedAt = null;
       resumeAfterGuide = false;
       wasPausedBeforeQuit = false;
+      stopSpeech();
+      releaseWakeLock();
       document.getElementById('guide-modal').classList.add('hidden');
       document.getElementById('quit-confirm-modal').classList.add('hidden');
       document.getElementById('workout-overlay').classList.add('hidden');
@@ -2655,8 +3020,10 @@
       }
       resumeAfterGuide = false;
       wasPausedBeforeQuit = false;
+      releaseWakeLock();
       document.getElementById('guide-modal').classList.add('hidden');
       playFanfare();
+      speakCue('今日運動完成，做得好！');
 
       const prog = getSelectedProgramme();
       const activeMs = Math.max(0, Date.now() - workoutStartTime - pausedTotalMs);
@@ -2694,6 +3061,8 @@
         cancelAnimationFrame(confettiAnimId);
         confettiAnimId = null;
       }
+      stopSpeech();
+      releaseWakeLock();
       document.getElementById('workout-overlay').classList.add('hidden');
       document.getElementById('confetti-canvas').classList.add('hidden');
       renderTodayView();
@@ -2751,9 +3120,22 @@
     /* =========================================================================
        9. APP INITIALIZATION
        ========================================================================= */
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState !== 'visible') return;
+      const overlay = document.getElementById('workout-overlay');
+      const completion = document.getElementById('completion-screen');
+      if (overlay && !overlay.classList.contains('hidden') && completion && completion.classList.contains('hidden')) {
+        acquireWakeLock();
+      }
+    });
+
     window.addEventListener('DOMContentLoaded', () => {
       loadState();
       updateSoundIcons();
+      updateVoiceIcons();
+      if ('speechSynthesis' in window && typeof window.speechSynthesis.getVoices === 'function') {
+        window.speechSynthesis.getVoices();
+      }
       renderTodayView();
     });
   </script>
