@@ -264,6 +264,9 @@
     html.dark ::-webkit-scrollbar-thumb {
       background: #334155;
     }
+    html.dark .ring-offset-1 {
+      --tw-ring-offset-color: #131c2e !important;
+    }
     /* Keep SVG countdown ring track subtle in dark mode */
     html.dark #workout-stage svg circle[stroke="#e2e8f0"] {
       stroke: #1e293b !important;
@@ -561,6 +564,7 @@
           <div class="text-lg">🔥</div>
           <div id="stat-streak" class="text-2xl font-black text-amber-600 tabular-nums mt-0.5">0</div>
           <div class="text-[11px] text-amber-800/80 font-semibold">連續打卡 (天)</div>
+          <div class="text-[10px] text-amber-700/80 font-medium mt-0.5">🛡️ 週日免斷簽</div>
         </div>
         <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3.5 text-center">
           <div class="text-lg">✅</div>
@@ -585,6 +589,45 @@
         </div>
         <div id="weekly-chart" class="grid grid-cols-7 gap-2 items-end h-36 pt-4 px-1">
           <!-- Populated by JS -->
+        </div>
+      </section>
+
+      <!-- Monthly Check-in Calendar -->
+      <section class="bg-white border border-slate-200 rounded-3xl p-4 space-y-3 shadow-sm">
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <h3 class="text-sm font-extrabold text-slate-900">每月打卡月曆</h3>
+            <p id="calendar-month-summary" class="text-[11px] text-slate-500">本月完成 0 天</p>
+          </div>
+          <div class="flex items-center gap-1">
+            <button id="btn-cal-prev" type="button" onclick="shiftCalendarMonth(-1)" title="上個月" class="w-7 h-7 rounded-lg bg-slate-100 border border-slate-200 text-slate-700 hover:bg-slate-200 text-xs font-bold flex items-center justify-center transition">◀</button>
+            <button id="btn-cal-label" type="button" onclick="jumpCalendarToToday()" title="返去今個月" class="px-2.5 py-1 rounded-lg bg-slate-50 border border-slate-200 text-slate-800 text-xs font-extrabold tabular-nums hover:bg-slate-100 transition">2026年12月</button>
+            <button id="btn-cal-next" type="button" onclick="shiftCalendarMonth(1)" title="下個月" class="w-7 h-7 rounded-lg bg-slate-100 border border-slate-200 text-slate-700 hover:bg-slate-200 disabled:opacity-35 text-xs font-bold flex items-center justify-center transition">▶</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-7 gap-1.5 text-center text-[11px] font-bold">
+          <div class="text-sky-600">日</div>
+          <div class="text-slate-400">一</div>
+          <div class="text-slate-400">二</div>
+          <div class="text-slate-400">三</div>
+          <div class="text-slate-400">四</div>
+          <div class="text-slate-400">五</div>
+          <div class="text-slate-400">六</div>
+        </div>
+
+        <div id="monthly-calendar-grid" class="grid grid-cols-7 gap-1.5">
+          <!-- Populated by JS -->
+        </div>
+
+        <div id="calendar-day-detail" class="hidden rounded-2xl bg-slate-50 border border-slate-200 px-3 py-2 text-xs text-slate-700 leading-relaxed"></div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-1 text-[11px] text-slate-500">
+          <div class="flex items-center gap-3">
+            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded bg-emerald-500 inline-block"></span> 已打卡</span>
+            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded bg-sky-100 border border-sky-200 inline-block"></span> 週日休息免斷簽</span>
+          </div>
+          <span>撳日期可睇當日紀錄</span>
         </div>
       </section>
 
@@ -1498,42 +1541,64 @@
       return ex.anim === 'chintuck' || /chin tuck|收下巴/i.test(ex.name || '');
     }
 
-    function getTodayDateStr() {
-      const now = new Date();
-      const y = now.getFullYear();
-      const m = String(now.getMonth() + 1).padStart(2, '0');
-      const d = String(now.getDate()).padStart(2, '0');
-      return `${y}-${m}-${d}`;
-    }
-
-    function getDateOffsetStr(daysAgo) {
-      const d = new Date();
-      d.setDate(d.getDate() - daysAgo);
+    function formatLocalDateStr(d) {
       const y = d.getFullYear();
       const m = String(d.getMonth() + 1).padStart(2, '0');
       const day = String(d.getDate()).padStart(2, '0');
       return `${y}-${m}-${day}`;
     }
 
-    function calculateStreak() {
-      if (!appState.history || appState.history.length === 0) return 0;
-      const uniqueDates = new Set(appState.history.map(h => h.date));
-      const today = getTodayDateStr();
-      const yesterday = getDateOffsetStr(1);
+    function getDateObjOffset(daysAgo, baseDate) {
+      const d = baseDate ? new Date(baseDate.getTime()) : new Date();
+      d.setHours(12, 0, 0, 0);
+      d.setDate(d.getDate() - daysAgo);
+      return d;
+    }
 
-      let checkOffset = 0;
-      if (uniqueDates.has(today)) {
-        checkOffset = 0;
-      } else if (uniqueDates.has(yesterday)) {
-        checkOffset = 1;
-      } else {
-        return 0;
+    function getTodayDateStr() {
+      return formatLocalDateStr(new Date());
+    }
+
+    function getDateOffsetStr(daysAgo, baseDate) {
+      return formatLocalDateStr(getDateObjOffset(daysAgo, baseDate));
+    }
+
+    // Sunday rest-day protection: resting on Sunday bridges the streak without breaking it.
+    // Workouts completed on Sunday still count +1 toward the streak.
+    function calculateStreak(baseDate) {
+      if (!appState.history || appState.history.length === 0) return 0;
+      const uniqueDates = new Set(appState.history.map((h) => h.date));
+
+      let offset = 0;
+      let foundStart = false;
+      if (uniqueDates.has(getDateOffsetStr(0, baseDate))) {
+        offset = 0;
+        foundStart = true;
+      } else if (uniqueDates.has(getDateOffsetStr(1, baseDate))) {
+        offset = 1;
+        foundStart = true;
+      } else if (
+        getDateObjOffset(1, baseDate).getDay() === 0 &&
+        uniqueDates.has(getDateOffsetStr(2, baseDate))
+      ) {
+        offset = 2;
+        foundStart = true;
       }
+      if (!foundStart) return 0;
 
       let streak = 0;
-      while (uniqueDates.has(getDateOffsetStr(checkOffset))) {
-        streak++;
-        checkOffset++;
+      const MAX_LOOKBACK = 3650;
+      while (offset < MAX_LOOKBACK) {
+        const d = getDateObjOffset(offset, baseDate);
+        const ds = formatLocalDateStr(d);
+        if (uniqueDates.has(ds)) {
+          streak++;
+          offset++;
+        } else if (d.getDay() === 0) {
+          offset++;
+        } else {
+          break;
+        }
       }
       return streak;
     }
@@ -2014,7 +2079,7 @@
       if (day === 0) {
         return {
           programmeId: null,
-          text: '星期日建議休息。如果想郁，只做唔痛嘅輕輕轉頸就得，唔使開程式。'
+          text: '星期日建議休息（免斷連續打卡）。如果想郁，只做唔痛嘅輕輕轉頸就得，唔使開程式。'
         };
       }
       if (day === 1 || day === 3 || day === 5) {
@@ -2618,6 +2683,167 @@
     /* =========================================================================
        6. STATS & DAILY REMINDER VIEW
        ========================================================================= */
+    let calendarViewYear = null;
+    let calendarViewMonth = null;
+    let selectedCalendarDate = '';
+
+    function ensureCalendarMonthInit() {
+      const now = new Date();
+      if (calendarViewYear == null || calendarViewMonth == null) {
+        calendarViewYear = now.getFullYear();
+        calendarViewMonth = now.getMonth();
+      }
+    }
+
+    function shiftCalendarMonth(delta) {
+      ensureCalendarMonthInit();
+      const now = new Date();
+      const target = new Date(calendarViewYear, calendarViewMonth + delta, 1);
+      const maxMonth = new Date(now.getFullYear(), now.getMonth(), 1);
+      if (target.getTime() > maxMonth.getTime()) return;
+      calendarViewYear = target.getFullYear();
+      calendarViewMonth = target.getMonth();
+      selectedCalendarDate = '';
+      renderMonthlyCalendar();
+    }
+
+    function jumpCalendarToToday() {
+      const now = new Date();
+      calendarViewYear = now.getFullYear();
+      calendarViewMonth = now.getMonth();
+      selectedCalendarDate = getTodayDateStr();
+      renderMonthlyCalendar();
+    }
+
+    function selectCalendarDate(dateStr) {
+      selectedCalendarDate = (selectedCalendarDate === dateStr) ? '' : dateStr;
+      renderMonthlyCalendar();
+    }
+
+    function renderMonthlyCalendar() {
+      const grid = document.getElementById('monthly-calendar-grid');
+      if (!grid) return;
+      ensureCalendarMonthInit();
+
+      const now = new Date();
+      const todayStr = formatLocalDateStr(now);
+      const isCurrentMonth = (calendarViewYear === now.getFullYear() && calendarViewMonth === now.getMonth());
+      const year = calendarViewYear;
+      const month = calendarViewMonth;
+
+      const labelBtn = document.getElementById('btn-cal-label');
+      if (labelBtn) labelBtn.textContent = `${year}年${month + 1}月`;
+      const nextBtn = document.getElementById('btn-cal-next');
+      if (nextBtn) nextBtn.disabled = isCurrentMonth;
+
+      const monthPrefix = `${year}-${String(month + 1).padStart(2, '0')}-`;
+      const byDate = new Map();
+      (appState.history || []).forEach((h) => {
+        if (!h || typeof h.date !== 'string' || !h.date.startsWith(monthPrefix)) return;
+        if (!byDate.has(h.date)) byDate.set(h.date, []);
+        byDate.get(h.date).push(h);
+      });
+
+      const activeDaysCount = byDate.size;
+      const monthSetsTotal = [...byDate.values()].reduce(
+        (sum, list) => sum + list.reduce((s, item) => s + (Number(item.sets) || 0), 0),
+        0
+      );
+      const summaryEl = document.getElementById('calendar-month-summary');
+      if (summaryEl) {
+        summaryEl.textContent = activeDaysCount > 0
+          ? `本月完成 ${activeDaysCount} 天 · 共 ${monthSetsTotal} 組`
+          : '本月仲未有打卡紀錄';
+      }
+
+      const firstWeekday = new Date(year, month, 1).getDay();
+      const daysInMonth = new Date(year, month + 1, 0).getDate();
+      const cells = [];
+
+      for (let pad = 0; pad < firstWeekday; pad++) {
+        cells.push('<div class="h-10"></div>');
+      }
+
+      for (let day = 1; day <= daysInMonth; day++) {
+        const dObj = new Date(year, month, day, 12, 0, 0);
+        const dateStr = formatLocalDateStr(dObj);
+        const entries = byDate.get(dateStr) || [];
+        const doneCount = entries.length;
+        const isToday = dateStr === todayStr;
+        const isFuture = dateStr > todayStr;
+        const isSunday = dObj.getDay() === 0;
+        const isSelected = selectedCalendarDate === dateStr;
+
+        let cellCls = 'bg-slate-50 border-slate-200 text-slate-600 hover:bg-slate-100';
+        let subLabel = '';
+        if (doneCount >= 2) {
+          cellCls = 'bg-emerald-600 border-emerald-600 text-white shadow-sm';
+          subLabel = '✓✓';
+        } else if (doneCount === 1) {
+          cellCls = 'bg-emerald-500 border-emerald-500 text-white shadow-sm';
+          subLabel = '✓';
+        } else if (isFuture) {
+          cellCls = 'bg-transparent border-transparent text-slate-400 opacity-45';
+        } else if (isSunday) {
+          cellCls = 'bg-sky-50 border-sky-200 text-sky-700 hover:bg-sky-100';
+          subLabel = '休';
+        }
+
+        const todayRing = isToday ? 'ring-2 ring-emerald-500 ring-offset-1' : '';
+        const selectedRing = isSelected ? 'ring-2 ring-amber-500 ring-offset-1' : '';
+        const ringCls = isSelected ? selectedRing : todayRing;
+
+        if (isFuture) {
+          cells.push(`
+            <div class="h-10 rounded-xl border flex flex-col items-center justify-center leading-none tabular-nums ${cellCls}">
+              <span class="text-xs font-bold">${day}</span>
+            </div>
+          `);
+        } else {
+          cells.push(`
+            <button type="button" onclick="selectCalendarDate('${dateStr}')" class="h-10 rounded-xl border flex flex-col items-center justify-center leading-none tabular-nums transition active:scale-95 ${cellCls} ${ringCls}">
+              <span class="text-xs font-extrabold">${day}</span>
+              ${subLabel ? `<span class="text-[9px] font-bold mt-0.5 leading-none opacity-90">${subLabel}</span>` : ''}
+            </button>
+          `);
+        }
+      }
+
+      grid.innerHTML = cells.join('');
+
+      const detailEl = document.getElementById('calendar-day-detail');
+      if (!detailEl) return;
+      if (!selectedCalendarDate || !selectedCalendarDate.startsWith(monthPrefix)) {
+        detailEl.classList.add('hidden');
+        detailEl.innerHTML = '';
+        return;
+      }
+      const pickedEntries = byDate.get(selectedCalendarDate) || [];
+      const parts = selectedCalendarDate.split('-');
+      const prettyDate = `${parseInt(parts[1], 10)}月${parseInt(parts[2], 10)}日`;
+      const pickedDateObj = new Date(parseInt(parts[0], 10), parseInt(parts[1], 10) - 1, parseInt(parts[2], 10), 12, 0, 0);
+      const isPickedSunday = pickedDateObj.getDay() === 0;
+
+      detailEl.classList.remove('hidden');
+      if (pickedEntries.length > 0) {
+        const itemsHtml = pickedEntries.map((h) => {
+          const dur = Math.max(0, Number(h.durationSec) || 0);
+          const mins = Math.floor(dur / 60);
+          const secs = dur % 60;
+          const timeStr = `${mins}分${String(secs).padStart(2, '0')}秒`;
+          return `<div class="flex items-center justify-between gap-2">
+            <span class="font-bold text-slate-900 truncate">${escapeHtml(h.progName || '未命名組合')}</span>
+            <span class="shrink-0 text-emerald-600 font-bold tabular-nums">${Number(h.sets) || 0} 組 · ${timeStr}</span>
+          </div>`;
+        }).join('');
+        detailEl.innerHTML = `<div class="text-[11px] font-bold text-slate-500 mb-1">${prettyDate} 打卡紀錄</div><div class="space-y-1">${itemsHtml}</div>`;
+      } else if (isPickedSunday) {
+        detailEl.innerHTML = `<span class="font-bold text-sky-700">${prettyDate}（星期日休息日）</span>：休息唔會斷連續打卡 🛡️`;
+      } else {
+        detailEl.innerHTML = `<span class="font-bold text-slate-800">${prettyDate}</span>：當日未有打卡紀錄。`;
+      }
+    }
+
     function renderStatsView() {
       const streak = calculateStreak();
       const totalWorkouts = appState.history.length;
@@ -2635,9 +2861,8 @@
       let maxSets = 6;
 
       for (let i = 6; i >= 0; i--) {
-        const dStr = getDateOffsetStr(i);
-        const dateObj = new Date();
-        dateObj.setDate(dateObj.getDate() - i);
+        const dateObj = getDateObjOffset(i);
+        const dStr = formatLocalDateStr(dateObj);
         const setsDone = appState.history
           .filter(h => h.date === dStr)
           .reduce((sum, h) => sum + (h.sets || 1), 0);
@@ -2645,7 +2870,8 @@
         daysData.push({
           label: i === 0 ? '今日' : dayLabels[dateObj.getDay()],
           sets: setsDone,
-          isToday: i === 0
+          isToday: i === 0,
+          isSunday: dateObj.getDay() === 0
         });
       }
 
@@ -2653,17 +2879,23 @@
         const heightPct = d.sets === 0 ? 8 : Math.min(100, Math.round((d.sets / maxSets) * 100));
         const barColor = d.sets > 0
           ? 'bg-gradient-to-t from-emerald-600 to-emerald-400 shadow-sm shadow-emerald-500/20'
-          : 'bg-slate-200';
+          : d.isSunday
+            ? 'bg-sky-100 border border-sky-200'
+            : 'bg-slate-200';
+        const topLabel = d.sets > 0 ? `${d.sets}組` : (d.isSunday ? '休' : '');
+        const topColor = d.sets > 0 ? 'text-emerald-600' : (d.isSunday ? 'text-sky-600' : 'text-slate-400');
         return `
           <div class="flex flex-col items-center justify-end h-full gap-1.5">
-            <span class="text-[10px] font-bold tabular-nums h-3.5 leading-none ${d.sets > 0 ? 'text-emerald-600' : 'text-slate-400'}">${d.sets > 0 ? d.sets + '組' : ''}</span>
+            <span class="text-[10px] font-bold tabular-nums h-3.5 leading-none ${topColor}">${topLabel}</span>
             <div class="flex-1 w-full flex items-end justify-center">
               <div class="w-full max-w-[28px] rounded-t-lg transition-all duration-500 ${barColor}" style="height: ${heightPct}%"></div>
             </div>
-            <span class="text-[11px] font-bold ${d.isToday ? 'text-slate-900' : 'text-slate-400'}">${d.label}</span>
+            <span class="text-[11px] font-bold ${d.isToday ? 'text-slate-900' : (d.isSunday ? 'text-sky-600' : 'text-slate-400')}">${d.label}</span>
           </div>
         `;
       }).join('');
+
+      renderMonthlyCalendar();
 
       document.getElementById('reminder-enabled-toggle').checked = appState.reminder.enabled;
       document.getElementById('reminder-time-input').value = appState.reminder.time || '19:30';
