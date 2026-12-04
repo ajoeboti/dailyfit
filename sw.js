@@ -1,7 +1,8 @@
-const CACHE_NAME = 'dailyfit-cache-v3';
+const CACHE_NAME = 'dailyfit-cache-v4';
 const CORE_ASSETS = [
   './',
   './index.html',
+  './i18n.js',
   './manifest.json',
   './assets/icons/icon.svg',
   './assets/icons/icon-192.png',
