@@ -11,12 +11,29 @@
   <link rel="icon" href="assets/icons/icon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="assets/icons/icon-192.png" />
   <title>每日動一動 DailyFit — 你的隨身運動倒數教練</title>
+  <script>
+    (function () {
+      try {
+        var raw = localStorage.getItem('dailyfit_hk_data_v2_white');
+        var saved = raw ? JSON.parse(raw).theme : null;
+        var mode = (saved === 'dark' || saved === 'light' || saved === 'auto') ? saved : 'auto';
+        var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        var isDark = mode === 'dark' || (mode === 'auto' && prefersDark);
+        if (isDark) {
+          document.documentElement.classList.add('dark');
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.setAttribute('content', '#0b1120');
+        }
+      } catch (e) {}
+    })();
+  </script>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
   <script>
     tailwind.config = {
+      darkMode: 'class',
       theme: {
         extend: {
           fontFamily: {
@@ -37,6 +54,7 @@
       color: #0f172a;
       -webkit-tap-highlight-color: transparent;
       overflow-x: hidden;
+      transition: background-color 0.2s ease, color 0.2s ease;
     }
     .tabular-nums {
       font-variant-numeric: tabular-nums;
@@ -80,6 +98,191 @@
     .anim-squat { animation: squatAnim 1.6s ease-in-out infinite; }
     .anim-plank { animation: plankPulse 2s ease-in-out infinite; }
     .anim-chintuck { animation: chinTuckAnim 2.6s ease-in-out infinite; }
+
+    /* =========================================================
+       DARK MODE THEME (Comfortable Night Slate Palette)
+       ========================================================= */
+    html.dark {
+      color-scheme: dark;
+      background-color: #0b1120;
+    }
+    html.dark body,
+    html.dark #main-shell,
+    html.dark #workout-overlay {
+      background-color: #0b1120 !important;
+      color: #f1f5f9 !important;
+    }
+    html.dark .bg-white\/95 {
+      background-color: rgba(11, 17, 32, 0.92) !important;
+    }
+    html.dark .bg-white {
+      background-color: #131c2e !important;
+    }
+    html.dark .bg-slate-50 {
+      background-color: #1a2538 !important;
+    }
+    html.dark .bg-slate-100 {
+      background-color: #1e293b !important;
+    }
+    html.dark .bg-slate-200 {
+      background-color: #334155 !important;
+    }
+    html.dark .bg-slate-900 {
+      background-color: #334155 !important;
+    }
+    html.dark .bg-slate-900\/50,
+    html.dark .bg-slate-900\/60 {
+      background-color: rgba(2, 6, 23, 0.78) !important;
+    }
+    html.dark .bg-emerald-50,
+    html.dark .bg-emerald-50\/50 {
+      background-color: rgba(16, 185, 129, 0.14) !important;
+    }
+    html.dark .bg-emerald-100 {
+      background-color: rgba(16, 185, 129, 0.22) !important;
+    }
+    html.dark .bg-sky-50 {
+      background-color: rgba(14, 165, 233, 0.14) !important;
+    }
+    html.dark .bg-sky-100 {
+      background-color: rgba(14, 165, 233, 0.22) !important;
+    }
+    html.dark .bg-amber-50 {
+      background-color: rgba(245, 158, 11, 0.14) !important;
+    }
+    html.dark .bg-amber-100 {
+      background-color: rgba(245, 158, 11, 0.22) !important;
+    }
+    html.dark .bg-rose-50 {
+      background-color: rgba(244, 63, 94, 0.15) !important;
+    }
+    html.dark .bg-rose-100 {
+      background-color: rgba(244, 63, 94, 0.24) !important;
+    }
+    html.dark .border-slate-200,
+    html.dark .border-slate-200\/80,
+    html.dark .border-slate-200\/90 {
+      border-color: #263349 !important;
+    }
+    html.dark .border-slate-300 {
+      border-color: #334155 !important;
+    }
+    html.dark .border-emerald-200,
+    html.dark .border-emerald-300 {
+      border-color: rgba(16, 185, 129, 0.35) !important;
+    }
+    html.dark .border-sky-200 {
+      border-color: rgba(56, 189, 248, 0.35) !important;
+    }
+    html.dark .border-amber-200,
+    html.dark .border-amber-300 {
+      border-color: rgba(251, 191, 36, 0.35) !important;
+    }
+    html.dark .border-rose-200 {
+      border-color: rgba(251, 113, 133, 0.35) !important;
+    }
+    html.dark .text-slate-900 {
+      color: #f1f5f9 !important;
+    }
+    html.dark .text-slate-800 {
+      color: #e2e8f0 !important;
+    }
+    html.dark .text-slate-700 {
+      color: #cbd5e1 !important;
+    }
+    html.dark .text-slate-600,
+    html.dark .text-slate-500 {
+      color: #94a3b8 !important;
+    }
+    html.dark .text-slate-400 {
+      color: #64748b !important;
+    }
+    html.dark .text-emerald-600,
+    html.dark .text-emerald-700 {
+      color: #34d399 !important;
+    }
+    html.dark .text-emerald-800,
+    html.dark .text-emerald-900 {
+      color: #6ee7b7 !important;
+    }
+    html.dark .text-sky-600,
+    html.dark .text-sky-700 {
+      color: #38bdf8 !important;
+    }
+    html.dark .text-sky-800,
+    html.dark .text-sky-900,
+    html.dark .text-sky-950 {
+      color: #bae6fd !important;
+    }
+    html.dark .text-amber-600,
+    html.dark .text-amber-700 {
+      color: #fbbf24 !important;
+    }
+    html.dark .text-amber-800,
+    html.dark .text-amber-800\/80,
+    html.dark .text-amber-900 {
+      color: #fde68a !important;
+    }
+    html.dark .text-rose-600 {
+      color: #fb7185 !important;
+    }
+    html.dark .text-white {
+      color: #ffffff !important;
+    }
+    html.dark .shadow-slate-200\/60 {
+      --tw-shadow-color: rgba(0, 0, 0, 0.45);
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.45) !important;
+    }
+    html.dark .hover\:bg-slate-100:hover,
+    html.dark .hover\:bg-slate-200:hover {
+      background-color: #293548 !important;
+    }
+    html.dark .hover\:bg-slate-800:hover {
+      background-color: #475569 !important;
+    }
+    html.dark .hover\:bg-emerald-100:hover {
+      background-color: rgba(16, 185, 129, 0.24) !important;
+    }
+    html.dark .hover\:bg-sky-100:hover {
+      background-color: rgba(14, 165, 233, 0.24) !important;
+    }
+    html.dark .hover\:bg-rose-100:hover {
+      background-color: rgba(244, 63, 94, 0.24) !important;
+    }
+    html.dark .hover\:text-slate-700:hover,
+    html.dark .hover\:text-slate-800:hover,
+    html.dark .hover\:text-slate-900:hover {
+      color: #f1f5f9 !important;
+    }
+    html.dark input[type="file"]::file-selector-button {
+      background-color: rgba(16, 185, 129, 0.2) !important;
+      color: #6ee7b7 !important;
+    }
+    html.dark ::-webkit-scrollbar-track {
+      background: #0f172a;
+    }
+    html.dark ::-webkit-scrollbar-thumb {
+      background: #334155;
+    }
+    /* Keep SVG countdown ring track subtle in dark mode */
+    html.dark #workout-stage svg circle[stroke="#e2e8f0"] {
+      stroke: #1e293b !important;
+    }
+    /* Soft neutral frame for white-background exercise illustrations so they stay crisp & easy on eyes */
+    html.dark #exercise-demo-box,
+    html.dark #exercise-demo-box > div,
+    html.dark #guide-body figure {
+      background-color: #e2e8f0 !important;
+      border-color: #334155 !important;
+    }
+    html.dark #guide-body figure figcaption {
+      color: #334155 !important;
+    }
+    html.dark #exercise-demo-box img,
+    html.dark #guide-body figure img {
+      background-color: #ffffff !important;
+      filter: brightness(0.93) contrast(1.02);
+    }
   </style>
 </head>
 <body class="min-h-screen flex flex-col bg-white text-slate-900 selection:bg-emerald-500 selection:text-white">
@@ -104,19 +307,23 @@
         </div>
       </div>
 
-      <div class="flex items-center gap-1.5 sm:gap-2">
+      <div class="flex items-center gap-1.5">
+        <!-- Dark Mode Toggle -->
+        <button id="btn-theme-toggle" type="button" onclick="toggleTheme()" title="切換深色／淺色模式" class="p-2 rounded-xl bg-slate-100 border border-slate-200 text-slate-700 hover:bg-slate-200 active:scale-95 transition">
+          <span id="theme-icon" class="text-base">🌙</span>
+        </button>
         <!-- Voice Guidance Toggle -->
-        <button id="btn-voice-toggle" type="button" onclick="toggleVoice()" title="開關廣東話語音提示" class="p-2 sm:p-2.5 rounded-xl bg-slate-100 border border-slate-200 text-slate-500 hover:bg-slate-200 active:scale-95 transition">
+        <button id="btn-voice-toggle" type="button" onclick="toggleVoice()" title="開關廣東話語音提示" class="p-2 rounded-xl bg-slate-100 border border-slate-200 text-slate-500 hover:bg-slate-200 active:scale-95 transition">
           <span id="voice-icon" class="text-base">🗣️</span>
         </button>
         <!-- Sound Toggle -->
-        <button id="btn-sound-toggle" type="button" onclick="toggleSound()" title="開關音效" class="p-2 sm:p-2.5 rounded-xl bg-slate-100 border border-slate-200 text-slate-700 hover:bg-slate-200 active:scale-95 transition">
+        <button id="btn-sound-toggle" type="button" onclick="toggleSound()" title="開關音效" class="p-2 rounded-xl bg-slate-100 border border-slate-200 text-slate-700 hover:bg-slate-200 active:scale-95 transition">
           <span id="sound-icon" class="text-base">🔊</span>
         </button>
         <!-- Streak Badge -->
-        <div onclick="switchTab('stats')" class="cursor-pointer flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-700 font-bold text-xs shadow-sm active:scale-95 transition">
+        <div onclick="switchTab('stats')" class="cursor-pointer flex items-center gap-1 px-2.5 sm:px-3 py-1.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-700 font-bold text-xs shadow-sm active:scale-95 transition">
           <span>🔥</span>
-          <span>連續 <span id="header-streak" class="tabular-nums text-sm font-black">0</span> 天</span>
+          <span><span class="hidden sm:inline">連續 </span><span id="header-streak" class="tabular-nums text-sm font-black">0</span> 天</span>
         </div>
       </div>
     </header>
@@ -424,6 +631,28 @@
         </div>
       </section>
 
+      <!-- Appearance / Theme Card -->
+      <section class="bg-white border border-slate-200 rounded-3xl p-4 space-y-3 shadow-sm">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center text-lg">🌙</div>
+          <div>
+            <h3 class="text-sm font-extrabold text-slate-900">外觀主題</h3>
+            <p class="text-[11px] text-slate-500">夜晚做頸肩／伸展可切換護眼深色模式</p>
+          </div>
+        </div>
+        <div class="grid grid-cols-3 gap-2">
+          <button id="theme-opt-auto" type="button" onclick="setThemeMode('auto')" class="py-2 px-2.5 rounded-xl border text-xs font-bold transition">
+            📱 跟隨系統
+          </button>
+          <button id="theme-opt-light" type="button" onclick="setThemeMode('light')" class="py-2 px-2.5 rounded-xl border text-xs font-bold transition">
+            ☀️ 淺色
+          </button>
+          <button id="theme-opt-dark" type="button" onclick="setThemeMode('dark')" class="py-2 px-2.5 rounded-xl border text-xs font-bold transition">
+            🌙 深色
+          </button>
+        </div>
+      </section>
+
       <!-- Backup & Restore Card -->
       <section class="bg-white border border-slate-200 rounded-3xl p-4 space-y-3 shadow-sm">
         <div class="flex items-center gap-2.5">
@@ -465,7 +694,7 @@
   </nav>
 
   <!-- =========================================================
-       FULL-SCREEN ACTIVE WORKOUT OVERLAY (White Clean Theme)
+       FULL-SCREEN ACTIVE WORKOUT OVERLAY (White / Dark Theme)
        ========================================================= -->
   <div id="workout-overlay" class="hidden fixed inset-0 z-50 bg-white flex flex-col justify-between p-4 sm:p-5 max-w-lg mx-auto overflow-y-auto">
     
@@ -479,6 +708,9 @@
           步驟 1 / 8
         </div>
         <div class="flex items-center gap-1.5">
+          <button id="btn-overlay-theme-toggle" type="button" onclick="toggleTheme()" title="切換深色／淺色模式" class="p-2 rounded-xl bg-slate-100 border border-slate-200 text-slate-700 text-sm transition">
+            <span id="overlay-theme-icon">🌙</span>
+          </button>
           <button id="btn-overlay-voice-toggle" type="button" onclick="toggleVoice()" title="開關廣東話語音提示" class="p-2 rounded-xl bg-slate-100 border border-slate-200 text-slate-500 text-sm transition">
             <span id="overlay-voice-icon">🗣️</span>
           </button>
@@ -1089,6 +1321,7 @@
       selectedProgrammeId: 'prog-basic',
       soundEnabled: true,
       voiceEnabled: false,
+      theme: 'auto',
       repPaceSeconds: 2.0,
       mergedDefaultIds: DEFAULT_PROGRAMMES.map((item) => item.id),
       reminder: {
@@ -1506,6 +1739,69 @@
           await s.release();
         }
       } catch (e) {}
+    }
+
+    /* Dark Mode Theme Management ('auto' | 'light' | 'dark') */
+    function resolveIsDark(mode) {
+      const m = (mode === 'dark' || mode === 'light' || mode === 'auto') ? mode : 'auto';
+      if (m === 'dark') return true;
+      if (m === 'light') return false;
+      return Boolean(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+    }
+
+    function applyTheme() {
+      const mode = (appState.theme === 'dark' || appState.theme === 'light' || appState.theme === 'auto')
+        ? appState.theme
+        : 'auto';
+      appState.theme = mode;
+      const isDark = resolveIsDark(mode);
+      if (document.documentElement) {
+        document.documentElement.classList.toggle('dark', isDark);
+      }
+      const themeMeta = document.querySelector && document.querySelector('meta[name="theme-color"]');
+      if (themeMeta) {
+        themeMeta.setAttribute('content', isDark ? '#0b1120' : '#10b981');
+      }
+
+      const icon = isDark ? '☀️' : '🌙';
+      const title = isDark ? '切換至淺色模式' : '切換至深色模式';
+      ['theme-icon', 'overlay-theme-icon'].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = icon;
+      });
+      ['btn-theme-toggle', 'btn-overlay-theme-toggle'].forEach((id) => {
+        const btn = document.getElementById(id);
+        if (!btn) return;
+        btn.title = title;
+        btn.setAttribute('aria-pressed', isDark ? 'true' : 'false');
+      });
+
+      ['auto', 'light', 'dark'].forEach((opt) => {
+        const btn = document.getElementById(`theme-opt-${opt}`);
+        if (!btn) return;
+        const active = opt === mode;
+        btn.className = active
+          ? 'py-2 px-2.5 rounded-xl border text-xs font-extrabold transition bg-emerald-600 text-white border-emerald-600 shadow-sm'
+          : 'py-2 px-2.5 rounded-xl border text-xs font-bold transition bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100';
+      });
+    }
+
+    function setThemeMode(mode) {
+      if (mode !== 'auto' && mode !== 'light' && mode !== 'dark') return;
+      appState.theme = mode;
+      saveState();
+      applyTheme();
+      const labels = {
+        auto: '📱 主題已設為跟隨系統',
+        light: '☀️ 已切換淺色模式',
+        dark: '🌙 已切換深色模式'
+      };
+      showToast(labels[mode]);
+    }
+
+    function toggleTheme() {
+      const currentlyDark = resolveIsDark(appState.theme);
+      setThemeMode(currentlyDark ? 'light' : 'dark');
     }
 
     /* =========================================================================
@@ -2570,6 +2866,7 @@
         selectedProgrammeId: selectedId,
         soundEnabled: rawData.soundEnabled !== undefined ? Boolean(rawData.soundEnabled) : appState.soundEnabled,
         voiceEnabled: rawData.voiceEnabled !== undefined ? Boolean(rawData.voiceEnabled) : appState.voiceEnabled,
+        theme: (rawData.theme === 'auto' || rawData.theme === 'light' || rawData.theme === 'dark') ? rawData.theme : appState.theme,
         repPaceSeconds: Number(rawData.repPaceSeconds) > 0 ? Number(rawData.repPaceSeconds) : appState.repPaceSeconds,
         mergedDefaultIds: Array.isArray(rawData.mergedDefaultIds) ? rawData.mergedDefaultIds : appState.mergedDefaultIds,
         reminder: {
@@ -2585,6 +2882,7 @@
       editingExerciseIndex = null;
       updateSoundIcons();
       updateVoiceIcons();
+      applyTheme();
       renderTodayView();
       renderStatsView();
       return { ok: true, programmesCount: patchedProgrammes.length, historyCount: history.length };
@@ -3333,8 +3631,20 @@
 
     window.addEventListener('DOMContentLoaded', () => {
       loadState();
+      applyTheme();
       updateSoundIcons();
       updateVoiceIcons();
+      if (window.matchMedia) {
+        const mq = window.matchMedia('(prefers-color-scheme: dark)');
+        const onSystemThemeChange = () => {
+          if (appState.theme === 'auto') applyTheme();
+        };
+        if (typeof mq.addEventListener === 'function') {
+          mq.addEventListener('change', onSystemThemeChange);
+        } else if (typeof mq.addListener === 'function') {
+          mq.addListener(onSystemThemeChange);
+        }
+      }
       if ('speechSynthesis' in window && typeof window.speechSynthesis.getVoices === 'function') {
         window.speechSynthesis.getVoices();
       }
