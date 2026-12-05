@@ -901,7 +901,12 @@
       tooltipThemeToDark: '切換至深色模式',
       tooltipVoiceOn: '語音提示：開',
       tooltipVoiceOff: '語音提示：關',
-      tooltipSound: '開關音效'
+      tooltipSound: '開關音效',
+      coffeeCardTitle: '支持 DailyFit',
+      coffeeCardDesc: 'DailyFit 完全免費、無廣告、免登入。如果幫到你養成每日郁一郁嘅習慣，歡迎請我飲杯咖啡支持繼續維護！',
+      coffeeBtn: '☕ 請我飲杯咖啡 (Buy Me a Coffee)',
+      coffeeCompleteLink: '☕ 覺得好用？請我飲杯咖啡支持一下',
+      coffeeFooterLink: '☕ 請我飲杯咖啡'
     },
     'zh-TW': {
       pageTitle: '每日動一動 DailyFit — 你的隨身運動倒數教練',
@@ -1165,7 +1170,12 @@
       tooltipThemeToDark: '切換至深色模式',
       tooltipVoiceOn: '語音提示：開',
       tooltipVoiceOff: '語音提示：關',
-      tooltipSound: '開關音效'
+      tooltipSound: '開關音效',
+      coffeeCardTitle: '支持 DailyFit',
+      coffeeCardDesc: 'DailyFit 完全免費、無廣告、免登入。如果幫到你養成每日動一動的習慣，歡迎請我喝杯咖啡支持持續維護！',
+      coffeeBtn: '☕ 請我喝杯咖啡 (Buy Me a Coffee)',
+      coffeeCompleteLink: '☕ 覺得好用？請我喝杯咖啡支持一下',
+      coffeeFooterLink: '☕ 請我喝杯咖啡'
     },
     'zh-CN': {
       pageTitle: '每日动一动 DailyFit — 你的随身运动倒数教练',
@@ -1429,7 +1439,12 @@
       tooltipThemeToDark: '切换至深色模式',
       tooltipVoiceOn: '语音提示：开',
       tooltipVoiceOff: '语音提示：关',
-      tooltipSound: '开关音效'
+      tooltipSound: '开关音效',
+      coffeeCardTitle: '支持 DailyFit',
+      coffeeCardDesc: 'DailyFit 完全免费、无广告、免登录。如果帮到你养成每日动一动的习惯，欢迎请我喝杯咖啡支持持续维护！',
+      coffeeBtn: '☕ 请我喝杯咖啡 (Buy Me a Coffee)',
+      coffeeCompleteLink: '☕ 觉得好用？请我喝杯咖啡支持一下',
+      coffeeFooterLink: '☕ 请我喝杯咖啡'
     },
     en: {
       pageTitle: 'DailyFit — Your Pocket Guided Workout & Posture Timer',
@@ -1693,7 +1708,12 @@
       tooltipThemeToDark: 'Switch to Dark Mode',
       tooltipVoiceOn: 'Voice coaching: ON',
       tooltipVoiceOff: 'Voice coaching: OFF',
-      tooltipSound: 'Toggle sound'
+      tooltipSound: 'Toggle sound',
+      coffeeCardTitle: 'Support DailyFit',
+      coffeeCardDesc: 'DailyFit is 100% free, ad-free, and requires no login. If it helps you stay consistent, consider buying me a coffee to support ongoing updates!',
+      coffeeBtn: '☕ Buy Me a Coffee',
+      coffeeCompleteLink: '☕ Enjoying DailyFit? Buy me a coffee',
+      coffeeFooterLink: '☕ Buy me a coffee'
     }
   };
 

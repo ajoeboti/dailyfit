@@ -246,6 +246,9 @@
     html.dark .hover\:bg-sky-100:hover {
       background-color: rgba(14, 165, 233, 0.24) !important;
     }
+    html.dark .hover\:bg-amber-100:hover {
+      background-color: rgba(245, 158, 11, 0.24) !important;
+    }
     html.dark .hover\:bg-rose-100:hover {
       background-color: rgba(244, 63, 94, 0.24) !important;
     }
@@ -439,13 +442,18 @@
         </details>
       </section>
 
-      <!-- Compact Quick Language Switcher -->
-      <div id="today-lang-bar" class="flex items-center justify-center gap-1.5 pt-1 pb-2 text-xs">
+      <!-- Compact Quick Language Switcher & Support Link -->
+      <div id="today-lang-bar" class="flex flex-wrap items-center justify-center gap-1.5 pt-1 text-xs">
         <span class="text-slate-400">🌐</span>
         <button type="button" data-lang-quick="zh-HK" onclick="setLanguage('zh-HK')" class="px-2.5 py-1 rounded-lg border text-[11px] font-bold transition">廣東話</button>
         <button type="button" data-lang-quick="zh-TW" onclick="setLanguage('zh-TW')" class="px-2.5 py-1 rounded-lg border text-[11px] font-bold transition">繁體</button>
         <button type="button" data-lang-quick="zh-CN" onclick="setLanguage('zh-CN')" class="px-2.5 py-1 rounded-lg border text-[11px] font-bold transition">简体</button>
         <button type="button" data-lang-quick="en" onclick="setLanguage('en')" class="px-2.5 py-1 rounded-lg border text-[11px] font-bold transition">EN</button>
+      </div>
+      <div class="flex justify-center pb-2">
+        <a id="today-coffee-link" href="https://buymeacoffee.com/ajoeboti" target="_blank" rel="noopener noreferrer" data-i18n="coffeeFooterLink" class="inline-flex items-center gap-1 text-[11px] font-bold text-amber-700 hover:underline px-2.5 py-1 rounded-full bg-amber-50 border border-amber-200 hover:bg-amber-100 transition">
+          ☕ 請我飲杯咖啡
+        </a>
       </div>
     </main>
 
@@ -741,6 +749,20 @@
         </div>
         <input id="backup-import-file" type="file" accept="application/json,.json" onchange="handleImportBackupFile(event)" class="hidden" />
       </section>
+
+      <!-- Support / Buy Me a Coffee Card -->
+      <section class="bg-amber-50 border border-amber-200 rounded-3xl p-5 shadow-sm space-y-3">
+        <div class="flex items-start gap-2.5">
+          <span class="text-xl leading-none mt-0.5">☕</span>
+          <div>
+            <h3 class="text-sm font-extrabold text-amber-900" data-i18n="coffeeCardTitle">支持 DailyFit</h3>
+            <p class="text-[11px] text-amber-800/80 leading-relaxed mt-0.5" data-i18n="coffeeCardDesc">DailyFit 完全免費、無廣告、免登入。如果幫到你養成每日郁一郁嘅習慣，歡迎請我飲杯咖啡支持繼續維護！</p>
+          </div>
+        </div>
+        <a id="stats-coffee-btn" href="https://buymeacoffee.com/ajoeboti" target="_blank" rel="noopener noreferrer" data-i18n="coffeeBtn" class="w-full py-2.5 px-4 rounded-xl bg-amber-500 hover:bg-amber-400 active:scale-[0.98] text-white text-xs font-extrabold flex items-center justify-center gap-1.5 shadow-sm transition">
+          ☕ 請我飲杯咖啡 (Buy Me a Coffee)
+        </a>
+      </section>
     </main>
   </div>
 
@@ -905,6 +927,10 @@
       <button onclick="closeWorkoutOverlay()" data-i18n="btnBackHome" class="w-full py-4 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-600 text-white font-black text-lg shadow-lg shadow-emerald-600/25 active:scale-[0.98] transition">
         返回今日主頁
       </button>
+
+      <a id="complete-coffee-link" href="https://buymeacoffee.com/ajoeboti" target="_blank" rel="noopener noreferrer" data-i18n="coffeeCompleteLink" class="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-full bg-amber-50 border border-amber-200 hover:bg-amber-100 text-amber-800 text-xs font-bold transition">
+        ☕ 覺得好用？請我飲杯咖啡支持一下
+      </a>
     </div>
 
     <!-- Custom Quit Confirmation Modal -->
