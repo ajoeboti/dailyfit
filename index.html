@@ -11,6 +11,26 @@
   <link rel="icon" href="assets/icons/icon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="assets/icons/icon-192.png" />
   <title>每日動一動 DailyFit — 你的隨身運動倒數教練</title>
+  <meta name="description" content="免費、免登入、支援 4 語言與離線 PWA 的隨身居家運動與頸肩練習倒數計時器。內置 7 個精選組合與 28 個分類動作，附語音提示、震動回饋與每月打卡月曆。" />
+  <meta name="keywords" content="DailyFit, 每日動一動, 收下巴, Chin Tuck, 頸肩伸展, 辦公室伸展, 運動倒數計時器, 居家運動, posture timer, neck exercises, PWA" />
+  <link rel="canonical" href="https://ajoeboti.github.io/dailyfit/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="每日動一動 DailyFit" />
+  <meta property="og:title" content="每日動一動 DailyFit — 你的隨身運動倒數教練" />
+  <meta property="og:description" content="免費免登入、離線 PWA、4 語言支援！內置收下巴、頸肩背、久坐腰背開胸與睡前放鬆倒數引導，幫你每日 5–15 分鐘輕鬆打卡。" />
+  <meta property="og:url" content="https://ajoeboti.github.io/dailyfit/" />
+  <meta property="og:image" content="https://ajoeboti.github.io/dailyfit/assets/icons/og-card.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="每日動一動 DailyFit 隨身居家運動與頸肩倒數教練" />
+  <meta property="og:locale" content="zh_HK" />
+  <meta property="og:locale:alternate" content="zh_TW" />
+  <meta property="og:locale:alternate" content="zh_CN" />
+  <meta property="og:locale:alternate" content="en_US" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="每日動一動 DailyFit — Pocket Guided Posture & Workout Timer" />
+  <meta name="twitter:description" content="Free, no-login offline PWA workout & neck-posture countdown timer with 28 categorized exercises, 4 languages, voice coaching, and streak tracking." />
+  <meta name="twitter:image" content="https://ajoeboti.github.io/dailyfit/assets/icons/og-card.png" />
   <script>
     (function () {
       try {
@@ -475,6 +495,24 @@
         </div>
       </section>
 
+      <!-- Haptic / Vibration Feedback Card -->
+      <section class="bg-white border border-slate-200 rounded-3xl p-4 space-y-2 shadow-sm">
+        <div class="flex items-center justify-between gap-3">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <div class="w-9 h-9 rounded-xl bg-sky-100 text-sky-700 flex items-center justify-center text-lg shrink-0">📳</div>
+            <div class="min-w-0">
+              <h3 class="text-sm font-extrabold text-slate-900" data-i18n="hapticCardTitle">震動回饋</h3>
+              <p class="text-[11px] text-slate-500 leading-relaxed" data-i18n="hapticCardDesc">靜音做動作時，喺停留結束、換邊同倒數最後 3 秒輕微震動提示</p>
+            </div>
+          </div>
+          <label class="relative inline-flex items-center cursor-pointer shrink-0">
+            <input id="haptic-enabled-toggle" type="checkbox" checked onchange="toggleHaptic(this.checked)" class="sr-only peer">
+            <div class="w-11 h-6 bg-slate-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-emerald-500"></div>
+          </label>
+        </div>
+        <p id="haptic-unsupported-hint" class="hidden text-[11px] text-slate-400 leading-relaxed" data-i18n="hapticUnsupportedHint">（此裝置瀏覽器未支援網頁震動，Android Chrome / Edge 可正常使用）</p>
+      </section>
+
       <!-- Backup & Restore Card -->
       <section class="bg-white border border-slate-200 rounded-3xl p-4 space-y-3 shadow-sm">
         <div class="flex items-center gap-2.5">
@@ -669,9 +707,15 @@
         今日呢一段做完就得。如果仍然舒服，聽日同一時間可以再繼續。
       </div>
 
-      <button onclick="closeWorkoutOverlay()" data-i18n="btnBackHome" class="w-full py-4 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-600 text-white font-black text-lg shadow-lg shadow-emerald-600/25 active:scale-[0.98] transition">
-        返回今日主頁
-      </button>
+      <div class="w-full space-y-2.5">
+        <button id="btn-share-checkin" type="button" onclick="shareWorkoutCheckin()" data-i18n="btnShareCheckin" class="w-full py-3.5 rounded-2xl bg-sky-50 hover:bg-sky-100 border border-sky-200 text-sky-700 font-extrabold text-base flex items-center justify-center gap-2 active:scale-[0.98] transition">
+          📤 分享今日打卡
+        </button>
+
+        <button onclick="closeWorkoutOverlay()" data-i18n="btnBackHome" class="w-full py-4 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-600 text-white font-black text-lg shadow-lg shadow-emerald-600/25 active:scale-[0.98] transition">
+          返回今日主頁
+        </button>
+      </div>
 
       <a id="complete-coffee-link" href="https://buymeacoffee.com/ajoeboti" target="_blank" rel="noopener noreferrer" data-i18n="coffeeCompleteLink" class="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-full bg-amber-50 border border-amber-200 hover:bg-amber-100 text-amber-800 text-xs font-bold transition">
         ☕ 覺得好用？請我飲杯咖啡支持一下
@@ -1529,6 +1573,7 @@
       selectedProgrammeId: 'prog-basic',
       soundEnabled: true,
       voiceEnabled: false,
+      hapticEnabled: true,
       theme: 'auto',
       lang: null,
       repPaceSeconds: 2.0,
@@ -1807,29 +1852,58 @@
       } catch (e) {}
     }
 
+    function isHapticSupported() {
+      return typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function';
+    }
+
+    function triggerHaptic(pattern) {
+      if (!appState.hapticEnabled) return;
+      if (!isHapticSupported()) return;
+      try {
+        navigator.vibrate(pattern);
+      } catch (e) {}
+    }
+
+    function toggleHaptic(enabled) {
+      appState.hapticEnabled = Boolean(enabled);
+      saveState();
+      if (appState.hapticEnabled) {
+        triggerHaptic(45);
+        showToast(t('toastHapticOn'));
+      } else {
+        showToast(t('toastHapticOff'));
+      }
+    }
+
     function playBeepTick() {
+      triggerHaptic(25);
       playTone(580, 0.09, 'sine', 0.22);
     }
 
     function playReleaseTone() {
+      triggerHaptic([60, 40, 60]);
       playTone(440, 0.14, 'sine', 0.22);
       setTimeout(() => playTone(350, 0.16, 'sine', 0.18), 110);
     }
 
     function playCountdownBeep(isGo = false) {
       if (isGo) {
+        triggerHaptic(90);
         playTone(880, 0.28, 'triangle', 0.35);
       } else {
+        triggerHaptic(30);
         playTone(440, 0.14, 'sine', 0.25);
       }
     }
 
     function playPhaseTransition() {
+      triggerHaptic([80, 50, 120]);
       playTone(660, 0.12, 'triangle', 0.3);
       setTimeout(() => playTone(880, 0.18, 'triangle', 0.3), 130);
     }
 
     function playFanfare() {
+      triggerHaptic([80, 60, 80, 60, 160]);
       const notes = [523.25, 659.25, 783.99, 1046.50];
       notes.forEach((freq, idx) => {
         setTimeout(() => playTone(freq, 0.25, 'triangle', 0.3), idx * 120);
@@ -3245,6 +3319,11 @@
       document.getElementById('reminder-enabled-toggle').checked = appState.reminder.enabled;
       document.getElementById('reminder-time-input').value = appState.reminder.time || '19:30';
 
+      const hapticToggle = document.getElementById('haptic-enabled-toggle');
+      if (hapticToggle) hapticToggle.checked = appState.hapticEnabled !== false;
+      const hapticHint = document.getElementById('haptic-unsupported-hint');
+      if (hapticHint) hapticHint.classList.toggle('hidden', isHapticSupported());
+
       const statusEl = document.getElementById('notif-permission-status');
       if (statusEl) {
         if ('Notification' in window) {
@@ -3448,6 +3527,7 @@
         selectedProgrammeId: selectedId,
         soundEnabled: rawData.soundEnabled !== undefined ? Boolean(rawData.soundEnabled) : appState.soundEnabled,
         voiceEnabled: rawData.voiceEnabled !== undefined ? Boolean(rawData.voiceEnabled) : appState.voiceEnabled,
+        hapticEnabled: rawData.hapticEnabled !== undefined ? Boolean(rawData.hapticEnabled) : appState.hapticEnabled,
         theme: (rawData.theme === 'auto' || rawData.theme === 'light' || rawData.theme === 'dark') ? rawData.theme : appState.theme,
         lang: importedLang || appState.lang,
         repPaceSeconds: Number(rawData.repPaceSeconds) > 0 ? Number(rawData.repPaceSeconds) : appState.repPaceSeconds,
@@ -4150,8 +4230,10 @@
     }
 
     /* =========================================================================
-       8. COMPLETION SCREEN & CONFETTI CELEBRATION
+       8. COMPLETION SCREEN, CHECK-IN SHARE CARD & CONFETTI CELEBRATION
        ========================================================================= */
+    let lastCompletedSummary = null;
+
     function finishWorkout() {
       clearInterval(timerInterval);
       activeDeadlineAt = null;
@@ -4171,9 +4253,10 @@
       const activeMs = Math.max(0, Date.now() - workoutStartTime - pausedTotalMs);
       const durationSec = Math.max(1, Math.round(activeMs / 1000));
       const totalSets = prog.exercises.reduce((sum, ex) => sum + ex.sets, 0);
+      const todayStr = getTodayDateStr();
 
       appState.history.push({
-        date: getTodayDateStr(),
+        date: todayStr,
         progName: progDisplayName,
         durationSec,
         sets: totalSets
@@ -4183,6 +4266,16 @@
       const newStreak = calculateStreak();
       const mins = Math.floor(durationSec / 60);
       const secs = durationSec % 60;
+      const durationFmt = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+
+      lastCompletedSummary = {
+        progName: progDisplayName,
+        durationSec,
+        durationFmt,
+        sets: totalSets,
+        streak: newStreak,
+        date: todayStr
+      };
 
       document.getElementById('workout-top-bar').classList.add('hidden');
       document.getElementById('workout-stage').classList.add('hidden');
@@ -4191,11 +4284,254 @@
       document.getElementById('completion-screen').classList.remove('hidden');
 
       document.getElementById('complete-prog-title').textContent = t('completeProg', { name: progDisplayName });
-      document.getElementById('complete-duration').textContent = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+      document.getElementById('complete-duration').textContent = durationFmt;
       document.getElementById('complete-sets').textContent = t('valSetCount', { n: totalSets });
       document.getElementById('complete-streak').textContent = t('completeStreakVal', { n: newStreak });
 
       launchConfetti();
+    }
+
+    function getShareUrl() {
+      const base = 'https://ajoeboti.github.io/dailyfit/';
+      const lang = getLang();
+      return lang === 'zh-HK' ? base : `${base}?lang=${encodeURIComponent(lang)}`;
+    }
+
+    function getActiveCompletedSummary() {
+      if (lastCompletedSummary) return lastCompletedSummary;
+      const latest = appState.history && appState.history[appState.history.length - 1];
+      const dur = latest ? Math.max(1, Number(latest.durationSec) || 60) : 60;
+      const mins = Math.floor(dur / 60);
+      const secs = dur % 60;
+      return {
+        progName: (latest && latest.progName) || getLocalizedProgName(getSelectedProgramme()),
+        durationSec: dur,
+        durationFmt: `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`,
+        sets: (latest && Number(latest.sets)) || 0,
+        streak: calculateStreak(),
+        date: (latest && latest.date) || getTodayDateStr()
+      };
+    }
+
+    function buildCheckinShareText(summary) {
+      const s = summary || getActiveCompletedSummary();
+      return t('shareTextTemplate', {
+        prog: s.progName,
+        sets: s.sets,
+        dur: s.durationFmt,
+        streak: s.streak,
+        url: getShareUrl()
+      });
+    }
+
+    function drawCanvasRoundRect(ctx, x, y, w, h, r) {
+      const radius = Math.min(r, w / 2, h / 2);
+      ctx.beginPath();
+      ctx.moveTo(x + radius, y);
+      ctx.arcTo(x + w, y, x + w, y + h, radius);
+      ctx.arcTo(x + w, y + h, x, y + h, radius);
+      ctx.arcTo(x, y + h, x, y, radius);
+      ctx.arcTo(x, y, x + w, y, radius);
+      ctx.closePath();
+    }
+
+    function renderCheckinCardBlob(summary) {
+      return new Promise((resolve) => {
+        try {
+          const s = summary || getActiveCompletedSummary();
+          const canvas = document.createElement('canvas');
+          canvas.width = 1080;
+          canvas.height = 1080;
+          const ctx = canvas.getContext('2d');
+          if (!ctx) {
+            resolve(null);
+            return;
+          }
+          const isDark = resolveIsDark(appState.theme);
+          const fontStack = 'Inter, "Noto Sans TC", "PingFang HK", "Microsoft JhengHei", sans-serif';
+
+          // Background gradient
+          const grad = ctx.createLinearGradient(0, 0, 1080, 1080);
+          if (isDark) {
+            grad.addColorStop(0, '#0b1120');
+            grad.addColorStop(1, '#132238');
+          } else {
+            grad.addColorStop(0, '#ecfdf5');
+            grad.addColorStop(0.55, '#ffffff');
+            grad.addColorStop(1, '#f0f9ff');
+          }
+          ctx.fillStyle = grad;
+          ctx.fillRect(0, 0, 1080, 1080);
+
+          // Decorative accent top stripe
+          const topGrad = ctx.createLinearGradient(0, 0, 1080, 0);
+          topGrad.addColorStop(0, '#10b981');
+          topGrad.addColorStop(1, '#0ea5e9');
+          ctx.fillStyle = topGrad;
+          ctx.fillRect(0, 0, 1080, 18);
+
+          // Main card container
+          drawCanvasRoundRect(ctx, 76, 84, 928, 912, 48);
+          ctx.fillStyle = isDark ? '#131c2e' : '#ffffff';
+          ctx.fill();
+          ctx.lineWidth = 3;
+          ctx.strokeStyle = isDark ? '#263349' : '#e2e8f0';
+          ctx.stroke();
+
+          // Brand header
+          drawCanvasRoundRect(ctx, 130, 140, 74, 74, 20);
+          ctx.fillStyle = '#10b981';
+          ctx.fill();
+          ctx.fillStyle = '#ffffff';
+          ctx.font = `900 42px ${fontStack}`;
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText('⚡', 167, 178);
+
+          ctx.textAlign = 'left';
+          ctx.fillStyle = isDark ? '#f1f5f9' : '#0f172a';
+          ctx.font = `900 40px ${fontStack}`;
+          ctx.fillText(t('shareCardHeadline'), 224, 166);
+          ctx.fillStyle = isDark ? '#94a3b8' : '#64748b';
+          ctx.font = `600 24px ${fontStack}`;
+          ctx.fillText(s.date, 224, 206);
+
+          // Completed badge pill
+          drawCanvasRoundRect(ctx, 355, 276, 370, 56, 28);
+          ctx.fillStyle = isDark ? 'rgba(16,185,129,0.2)' : '#d1fae5';
+          ctx.fill();
+          ctx.textAlign = 'center';
+          ctx.fillStyle = isDark ? '#6ee7b7' : '#047857';
+          ctx.font = `800 28px ${fontStack}`;
+          ctx.fillText(`✅  ${t('shareCardBadge')}`, 540, 305);
+
+          // Programme Name (auto-fit font size)
+          const progText = String(s.progName || 'DailyFit');
+          let titleSize = progText.length > 18 ? 44 : 56;
+          ctx.font = `900 ${titleSize}px ${fontStack}`;
+          while (titleSize > 30 && ctx.measureText(progText).width > 820) {
+            titleSize -= 4;
+            ctx.font = `900 ${titleSize}px ${fontStack}`;
+          }
+          ctx.fillStyle = isDark ? '#f8fafc' : '#0f172a';
+          ctx.fillText(progText, 540, 412);
+
+          // 3 Stat Tiles
+          const tileY = 500;
+          const tileW = 256;
+          const tileH = 216;
+          const tiles = [
+            { x: 130, label: t('shareCardDuration'), val: s.durationFmt, color: isDark ? '#f1f5f9' : '#0f172a', bg: isDark ? '#1a2538' : '#f8fafc', bd: isDark ? '#263349' : '#e2e8f0' },
+            { x: 412, label: t('shareCardSets'), val: t('valSetCount', { n: s.sets }), color: isDark ? '#34d399' : '#059669', bg: isDark ? '#1a2538' : '#f8fafc', bd: isDark ? '#263349' : '#e2e8f0' },
+            { x: 694, label: t('shareCardStreak'), val: `${t('shareCardStreakVal', { n: s.streak })} 🔥`, color: isDark ? '#fbbf24' : '#d97706', bg: isDark ? 'rgba(245,158,11,0.14)' : '#fffbeb', bd: isDark ? 'rgba(251,191,36,0.35)' : '#fde68a' }
+          ];
+          tiles.forEach((tile) => {
+            drawCanvasRoundRect(ctx, tile.x, tileY, tileW, tileH, 30);
+            ctx.fillStyle = tile.bg;
+            ctx.fill();
+            ctx.lineWidth = 2;
+            ctx.strokeStyle = tile.bd;
+            ctx.stroke();
+
+            ctx.fillStyle = isDark ? '#94a3b8' : '#64748b';
+            ctx.font = `700 26px ${fontStack}`;
+            ctx.fillText(tile.label, tile.x + tileW / 2, tileY + 68);
+
+            ctx.fillStyle = tile.color;
+            ctx.font = `900 50px ${fontStack}`;
+            ctx.fillText(tile.val, tile.x + tileW / 2, tileY + 144);
+          });
+
+          // Footer CTA + URL
+          ctx.fillStyle = isDark ? '#94a3b8' : '#64748b';
+          ctx.font = `700 26px ${fontStack}`;
+          ctx.fillText(t('shareCardFooter'), 540, 814);
+
+          drawCanvasRoundRect(ctx, 270, 858, 540, 68, 34);
+          ctx.fillStyle = isDark ? 'rgba(14,165,233,0.16)' : '#f0f9ff';
+          ctx.fill();
+          ctx.fillStyle = isDark ? '#38bdf8' : '#0369a1';
+          ctx.font = `800 28px ${fontStack}`;
+          ctx.fillText('ajoeboti.github.io/dailyfit', 540, 893);
+
+          if (typeof canvas.toBlob === 'function') {
+            canvas.toBlob((blob) => resolve(blob || null), 'image/png');
+          } else {
+            resolve(null);
+          }
+        } catch (e) {
+          resolve(null);
+        }
+      });
+    }
+
+    async function shareWorkoutCheckin() {
+      const summary = getActiveCompletedSummary();
+      const shareText = buildCheckinShareText(summary);
+      const shareUrl = getShareUrl();
+      const filename = `dailyfit-checkin-${summary.date}.png`;
+      const blob = await renderCheckinCardBlob(summary);
+
+      // 1. Mobile native share sheet with PNG card image (Web Share Level 2)
+      if (blob && typeof navigator !== 'undefined' && typeof navigator.share === 'function' && typeof File === 'function') {
+        try {
+          const file = new File([blob], filename, { type: 'image/png' });
+          if (typeof navigator.canShare === 'function' && navigator.canShare({ files: [file] })) {
+            await navigator.share({
+              title: t('shareCardHeadline'),
+              text: shareText,
+              files: [file]
+            });
+            showToast(t('toastShareShared'));
+            return;
+          }
+        } catch (err) {
+          if (err && err.name === 'AbortError') return;
+        }
+      }
+
+      // 2. Mobile native share sheet with text + URL (Web Share Level 1)
+      if (typeof navigator !== 'undefined' && typeof navigator.share === 'function') {
+        try {
+          await navigator.share({
+            title: t('shareCardHeadline'),
+            text: shareText,
+            url: shareUrl
+          });
+          showToast(t('toastShareShared'));
+          return;
+        } catch (err) {
+          if (err && err.name === 'AbortError') return;
+        }
+      }
+
+      // 3. Desktop fallback: copy share text + download check-in PNG card
+      let copied = false;
+      if (typeof navigator !== 'undefined' && navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        try {
+          await navigator.clipboard.writeText(shareText);
+          copied = true;
+        } catch (e) {}
+      }
+
+      let downloaded = false;
+      if (blob) {
+        try {
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = filename;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          setTimeout(() => URL.revokeObjectURL(url), 1000);
+          downloaded = true;
+        } catch (e) {}
+      }
+
+      if (copied && downloaded) showToast(t('toastShareCopiedAndSaved'));
+      else if (copied) showToast(t('toastShareCopied'));
+      else if (downloaded) showToast(t('toastShareSaved'));
     }
 
     function closeWorkoutOverlay() {

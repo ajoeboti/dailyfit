@@ -1,4 +1,4 @@
-const CACHE_NAME = 'dailyfit-cache-v7';
+const CACHE_NAME = 'dailyfit-cache-v8';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -8,6 +8,7 @@ const CORE_ASSETS = [
   './assets/icons/icon.svg',
   './assets/icons/icon-192.png',
   './assets/icons/icon-512.png',
+  './assets/icons/og-card.png',
   './assets/img/chin-tuck.webp',
   './assets/img/chin-tuck-compare.jpg',
   './assets/img/scapular-squeeze.webp',
