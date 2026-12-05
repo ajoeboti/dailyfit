@@ -86,6 +86,14 @@
       'prog-neck-mwf': {
         name: '一三五頸肩背',
         desc: '星期一、三、五。每日兩個動作，再加頸等長收縮、靠牆天使同上斜方肌伸展。計時大約 15 分鐘，連擺位大約 15–20 分鐘。俯臥 T 可以代替靠牆天使；彈力帶划船可選，預設唔放喺主流程，冇帶就做肩胛後收。'
+      },
+      'prog-desk-back': {
+        name: '久坐腰背開胸',
+        desc: '專為長時間坐低設計：開胸伸展、貓牛式、臀橋同嬰兒式，放鬆繃緊腰背同寒背（約 6 分鐘）。'
+      },
+      'prog-bedtime-relax': {
+        name: '睡前溫和放鬆',
+        desc: '輕柔伸展加慢呼吸，幫身體放低全日繃緊，舒舒服服準備瞓覺（約 5 分鐘）。'
       }
     },
     'zh-TW': {
@@ -108,6 +116,14 @@
       'prog-neck-mwf': {
         name: '一三五頸肩背',
         desc: '週一、三、五。包含每日兩動作，再加上頸等長收縮、靠牆天使與上斜方肌伸展。計時約 15 分鐘，含擺位約 15–20 分鐘。俯臥 T 可替代靠牆天使；彈力帶划船為選做，預設不在主流程中。'
+      },
+      'prog-desk-back': {
+        name: '久坐腰背開胸',
+        desc: '專為久坐設計：胸肌開胸、貓牛式、臀橋與嬰兒式，舒緩緊繃腰背與圓肩（約 6 分鐘）。'
+      },
+      'prog-bedtime-relax': {
+        name: '睡前溫和放鬆',
+        desc: '輕柔伸展加上慢速呼吸，幫助身體釋放整天緊繃，準備安心入睡（約 5 分鐘）。'
       }
     },
     'zh-CN': {
@@ -130,6 +146,14 @@
       'prog-neck-mwf': {
         name: '一三五颈肩背',
         desc: '周一、三、五。包含每日两动作，再加上颈等长收缩、靠墙天使与上斜方肌伸展。计时约 15 分钟，含摆位约 15–20 分钟。俯卧 T 可替代靠墙天使；弹力带划船为选做，默认不在主流程中。'
+      },
+      'prog-desk-back': {
+        name: '久坐腰背开胸',
+        desc: '专为久坐设计：胸肌开胸、猫牛式、臀桥与婴儿式，舒缓紧绷腰背与圆肩（约 6 分钟）。'
+      },
+      'prog-bedtime-relax': {
+        name: '睡前温和放松',
+        desc: '轻柔伸展加上慢速呼吸，帮助身体释放整天紧绷，准备安心入睡（约 5 分钟）。'
       }
     },
     en: {
@@ -152,6 +176,14 @@
       'prog-neck-mwf': {
         name: 'Mon/Wed/Fri Neck & Upper Back',
         desc: 'Mon / Wed / Fri routine. Adds Neck Isometrics, Wall Angels, and Upper Trap Stretch (~15 min timer, ~15–20 min with setup). Prone T can replace Wall Angels; Band Row is optional.'
+      },
+      'prog-desk-back': {
+        name: 'Desk Back & Chest Reset',
+        desc: 'Built for long sitting: Doorway Chest Stretch, Cat-Cow, Glute Bridge, and Child’s Pose (~6 min).'
+      },
+      'prog-bedtime-relax': {
+        name: 'Bedtime Wind-Down',
+        desc: 'Gentle upper-body stretches and slow breathing to release daily tension before sleep (~5 min).'
       }
     }
   };
@@ -272,8 +304,231 @@
       plank: { presetLabel: '平板支撐 30 秒', name: '平板支撐', cue: '頭、背、臀成一直線，保持均勻呼吸' },
       squat: { presetLabel: '深蹲 12 下', name: '深蹲', cue: '膝蓋與腳尖同向，臀部向後坐' },
       bw_squat: { name: '徒手深蹲', cue: '膝蓋與腳尖同向，臀部向後坐' },
-      highknee: { name: '原地高抬腿', cue: '雙臂自然擺動，促進下肢循環' },
-      climber: { name: '登山者跑', cue: '' }
+      highknee: { presetLabel: '原地高抬腿 20 秒', presetNote: '快速熱身同促進下肢循環。', name: '原地高抬腿', cue: '雙臂自然擺動，膝頭輪流抬起' },
+      climber: { presetLabel: '登山者跑 16 下', presetNote: '核心加心肺燃脂動作。', name: '登山者跑', cue: '雙手撐穩地面，輪流提膝向胸口' },
+      chest_open: {
+        presetLabel: '胸肌門框伸展',
+        presetNote: '左右各停 20 秒算一輪，做 2 輪，放鬆寒背收緊嘅胸肌。',
+        name: '胸肌門框伸展 Doorway Chest Stretch',
+        cue: '前臂貼門框或牆角，身體輕輕向前傾至胸口有輕微拉開感，唔好聳肩或過度拗腰。',
+        releaseCue: '換邊',
+        setNoun: '輪',
+        repLabels: ['左邊', '右邊'],
+        detail: {
+          intro: '企喺門框或牆角旁，一邊前臂輕貼牆面（肘大約與肩同高），身體慢慢向前微傾。',
+          help: '伸展長時間用電腦或電話收緊嘅胸肌，改善寒背圓肩。',
+          caution: '拉扯感保持溫和，唔好令肩前關節覺得頂住痛或手痺。',
+          dose: '每邊停留約 20 秒，做 1–2 輪。',
+          note: '左右兩邊各倒數 20 秒，中間 3 秒換邊。'
+        }
+      },
+      wrist_stretch: {
+        presetLabel: '手腕前臂伸展',
+        presetNote: '左右各停 15 秒算一輪，適合打字、用滑鼠之後放鬆。',
+        name: '手腕前臂伸展 Wrist Stretch',
+        cue: '手臂向前伸直，另一隻手輕輕向內拉手指，感受前臂溫和拉伸。',
+        releaseCue: '換手',
+        setNoun: '輪',
+        repLabels: ['左手', '右手'],
+        detail: {
+          intro: '一隻手臂向前伸直掌心向外，另一隻手輕扶手指慢慢向身體方向拉，放鬆前臂屈肌。',
+          help: '紓緩長時間打字、用滑鼠或拎電話引致嘅前臂同手腕繃緊。',
+          caution: '力度要輕柔，如出現手指麻痺或刺痛即刻放鬆。',
+          dose: '每邊 15 秒，做 2 輪。',
+          note: '左右手各倒數 15 秒，中間有 2 秒換手。'
+        }
+      },
+      cat_cow: {
+        presetLabel: '貓牛式 Cat-Cow',
+        presetNote: '慢慢跟住呼吸活動整條脊椎，每組 8 次（約 6 秒一趟）。',
+        name: '貓牛式 Cat-Cow',
+        cue: '四足跪姿：吸氣微塌腰抬胸望前，呼氣慢慢拱背低頭，動作順滑唔使急。',
+        setNoun: '組',
+        detail: {
+          intro: '雙手撐喺肩膊正下方、膝頭喺盤骨正下方，配合呼吸交替拱背（貓式）同微塌背（牛式）。',
+          help: '溫和活動胸椎同腰椎關節，減少久坐後背部僵硬。',
+          caution: '腰部唔好過度下壓；如膝頭頂地唔舒服可墊軟墊。',
+          dose: '2 組，每組 8 次，每次大約 6 秒慢慢做。',
+          note: '每 6 秒為一趟完整拱背＋伸展循環。'
+        }
+      },
+      glute_bridge: {
+        presetLabel: '臀橋 Glute Bridge',
+        presetNote: '每次推起頂部停 3 秒，喚醒臀肌減輕下背代償。',
+        name: '臀橋 Glute Bridge',
+        cue: '屈膝平躺，腳跟發力夾臀推起盤骨至肩、臀、膝成直線，唔好頂高到拗腰。',
+        releaseCue: '慢慢落返',
+        setNoun: '組',
+        detail: {
+          intro: '仰臥屈膝、雙腳與盤骨同寬，呼氣收緊臀部將盤骨抬起停 3 秒，再慢慢放返落墊。',
+          help: '喚醒久坐變懶嘅臀肌，幫下背分擔日常支撐壓力。',
+          caution: '頸部保持放鬆，唔好用腰力硬頂；大腿後抽筋就稍微將腳掌移近臀部。',
+          dose: '2 組，每組 8–10 次，每次頂部停 3 秒。',
+          note: '每次倒數 3 秒夾緊停住，跟住 2 秒慢慢放下。'
+        }
+      },
+      child_pose: {
+        presetLabel: '嬰兒式 Child’s Pose',
+        presetNote: '停留 30 秒深呼吸，全面放鬆下背同肩膊。',
+        name: '嬰兒式 Child’s Pose',
+        cue: '臀部輕坐向腳跟，雙手向前延伸、額頭放輕鬆，用背脊感受深慢呼吸。',
+        setNoun: '組',
+        detail: {
+          intro: '跪坐喺墊上，膝頭微開、臀部向後坐向腳跟，上半身自然向前伏低並伸長雙手。',
+          help: '溫和拉長下背、背闊肌同放鬆肩頸壓力。',
+          caution: '膝頭或腳踝唔舒服可喺臀部同小腿之間墊毛巾或枕頭。',
+          dose: '2 組，每次停留 30 秒。',
+          note: '專心深吸慢呼，感受下背慢慢鬆開。'
+        }
+      },
+      thoracic_twist: {
+        presetLabel: '坐姿開胸扭轉',
+        presetNote: '左右各停 20 秒算一輪，活動僵硬上背。',
+        name: '坐姿開胸扭轉 Seated Twist',
+        cue: '坐直拉長脊椎，呼氣慢慢向右或左轉動胸口，雙肩放鬆唔好聳肩。',
+        releaseCue: '換邊',
+        setNoun: '輪',
+        repLabels: ['向左轉', '向右轉'],
+        detail: {
+          intro: '坐喺穩陣嘅椅上，雙腳平放地面，一邊手輕扶對側膝頭，隨呼氣溫和轉動上背。',
+          help: '改善久坐令胸椎僵硬嘅問題，連帶減輕肩頸同腰部負擔。',
+          caution: '先坐直再轉，唔好用雙手大力拗腰；有椎間盤痛症請保守範圍。',
+          dose: '每邊 20 秒，做 1–2 輪。',
+          note: '左右兩邊各倒數 20 秒，中間 3 秒回正換邊。'
+        }
+      },
+      hip_flexor: {
+        presetLabel: '髖屈肌伸展',
+        presetNote: '左右各停 25 秒算一輪，解救久坐收短嘅髖前側。',
+        name: '髖屈肌伸展 Hip Flexor Stretch',
+        cue: '單膝跪姿（膝下墊毛巾），輕輕收腹夾臀再把重心微向前推，感受後腳大腿前側拉長。',
+        releaseCue: '換邊',
+        setNoun: '輪',
+        repLabels: ['左腳在前', '右腳在前'],
+        detail: {
+          intro: '前後弓步跪姿，上身企直、輕收下腹，重心慢慢微移向前直到後腿鼠蹊前側有溫和拉伸。',
+          help: '放鬆長時間坐低而繃緊嘅髂腰肌，幫盤骨返到更自然位置。',
+          caution: '唔好拗腰向前頂；動作幅細少少、先收緊臀部效果更好。',
+          dose: '每邊 25 秒，做 1–2 輪。',
+          note: '左右兩邊各停 25 秒，中間 4 秒換腳。'
+        }
+      },
+      dead_bug: {
+        presetLabel: '死蟲式 Dead Bug',
+        presetNote: '安全護腰嘅深層核心訓練，每組 10 下慢慢交替。',
+        name: '死蟲式 Dead Bug',
+        cue: '平躺屈膝抬腳 90 度，下背輕貼地唔好離地，慢慢交替伸長對側手腳再收回。',
+        setNoun: '組',
+        detail: {
+          intro: '仰臥，雙手垂直舉高、雙腿屈膝抬起成 90 度；呼氣時慢慢放低左手同右腳，吸氣收回再換邊。',
+          help: '強化深層核心抗伸展能力，對保護下背特別友好。',
+          caution: '全程保持下背貼近地面；如果覺得腰拱起，減細手腳伸展幅度。',
+          dose: '2 組，每組 10 次（左右交替），每次約 4 秒。',
+          note: '慢做先有效，保持均勻呼氣唔好閉氣。'
+        }
+      },
+      bird_dog: {
+        presetLabel: '鳥狗式 Bird Dog',
+        presetNote: '四足穩定核心同背肌，每組 8 次、每次停 3 秒。',
+        name: '鳥狗式 Bird Dog',
+        cue: '四足跪姿收緊核心，慢慢伸直對側手腳至同身體成水平，盤骨保持平穩唔好歪。',
+        releaseCue: '換邊',
+        setNoun: '組',
+        detail: {
+          intro: '四足撐地，慢慢將右手同左腳平直延伸並停住 3 秒，保持背脊同盤骨唔晃動，收回後換邊。',
+          help: '同時鍛鍊核心穩定、臀肌同下背協調控制。',
+          caution: '手腳伸到同身體水平就夠，唔好抬得過高令腰部塌陷。',
+          dose: '2 組，每組 8 次（左右交替），每次停 3 秒。',
+          note: '每次倒數 3 秒穩住，跟住 2 秒收回換另一側。'
+        }
+      },
+      side_plank: {
+        presetLabel: '側平板 Side Plank',
+        presetNote: '左右各撐 20 秒算一輪，強化側腹核心穩定。',
+        name: '側平板 Side Plank',
+        cue: '手肘撐喺肩膊正下方，收緊側腹將臀部撐起成一直線；新手可屈膝簡化。',
+        releaseCue: '換邊',
+        setNoun: '輪',
+        repLabels: ['左側', '右側'],
+        detail: {
+          intro: '側臥以手肘撐地（肘喺肩膊正下方），收緊腰側同臀部將身體撐離地面保持一直線。',
+          help: '強化腹斜肌同側面盤骨穩定力，減少單邊腰背負擔。',
+          caution: '肩膊唔好塌落去；覺得太吃力可以下方膝頭著地做簡易版。',
+          dose: '每邊 20 秒，做 2 輪。',
+          note: '左右兩邊各撐 20 秒，中間 5 秒轉身換邊。'
+        }
+      },
+      jumping_jack: {
+        presetLabel: '開合跳 20 下',
+        presetNote: '經典全身熱身＋心肺燃脂動作。',
+        name: '開合跳 Jumping Jacks',
+        cue: '雙腳輕盈開合，雙手同時舉過頭拍合，保持均勻呼吸；膝頭微屈緩衝。',
+        setNoun: '組',
+        detail: {
+          intro: '企直開始，輕輕跳起將雙腳張開同時雙手舉高，再跳返合腳放低雙手。',
+          help: '快速提升心率、喚醒全身血液循環。',
+          caution: '前腳掌輕盈落地；樓下怕嘈或膝頭敏感可改用左右踏步無跳躍版。',
+          dose: '3 組，每組 20 下。',
+          note: '會按今日頁面設定嘅計次節奏自動倒數。'
+        }
+      },
+      pushup: {
+        presetLabel: '掌上壓 / 跪姿 10 下',
+        presetNote: '鍛鍊胸、肩同核心，新手可直接用跪姿或扶檯面做。',
+        name: '掌上壓 Push-Ups',
+        cue: '雙手略闊於肩，身體成直線慢慢落低再推起，手肘約 45 度唔好外八聳肩。',
+        setNoun: '組',
+        detail: {
+          intro: '雙手撐地（或跪膝／扶穩固桌面減輕難度），收緊核心慢慢屈肘下放胸口再推起。',
+          help: '建立上肢推力、胸肌同肩胛穩定力量。',
+          caution: '腰部唔好塌陷；如手腕唔舒服可握拳或扶高平面進行。',
+          dose: '2 組，每組 10 下，每次約 3 秒慢慢控制。',
+          note: '計時以約 3 秒一下慢速控制進行。'
+        }
+      },
+      lunge: {
+        presetLabel: '交替弓箭步 12 下',
+        presetNote: '單腳下肢肌力同平衡訓練，左右交替共 12 下。',
+        name: '交替弓箭步 Lunges',
+        cue: '向前或向後跨步屈膝下蹲，上身企直，前膝對準腳尖唔好內扣。',
+        setNoun: '組',
+        detail: {
+          intro: '企直，輪流向後（對膝頭更友善）或向前跨步屈膝至大約 90 度，再蹬返起企直。',
+          help: '強化大腿前側、臀肌同左右腳平衡穩定。',
+          caution: '膝頭有不適可縮細步幅或扶住椅背協助平衡。',
+          dose: '2 組，每組 12 下（左右交替），約 3 秒一下。',
+          note: '計時以約 3 秒一下穩步交替。'
+        }
+      },
+      box_breath: {
+        presetLabel: '4-4 慢呼吸放鬆',
+        presetNote: '6 個深呼吸循環（吸氣 4 秒＋慢慢呼氣 4 秒），減壓助眠。',
+        name: '慢呼吸放鬆 Slow Breathing',
+        cue: '放鬆肩膊同牙關：鼻慢慢深吸 4 秒令肚仔鼓起，再口或鼻慢慢呼氣 4 秒。',
+        releaseCue: '慢慢呼氣',
+        setNoun: '組',
+        detail: {
+          intro: '坐穩或平躺，一手放胸口、一手放肚仔，用 4 秒柔和吸氣，再用 4 秒慢慢吐氣放鬆。',
+          help: '啟動副交感神經，幫繃緊嘅肩頸同思緒降溫，特別啱工作間隙或睡前做。',
+          caution: '呼吸要自然柔和，唔好吸到頭暈或勉強憋氣。',
+          dose: '1 組，6 個循環（吸 4 秒＋呼 4 秒）。',
+          note: '倒數 4 秒吸氣停留，再倒數 4 秒慢慢呼氣。'
+        }
+      },
+      eye_relax: {
+        presetLabel: '20-20-20 護眼放鬆',
+        presetNote: '望遠景 20 秒＋輕輕眨眼，減輕長時間睇 mon 嘅眼部疲勞。',
+        name: '20-20-20 護眼放鬆 Eye Rest',
+        cue: '離開螢幕，望向至少 6 米（20 呎）外遠景 20 秒，自然多眨幾下眼、放鬆眉心。',
+        setNoun: '組',
+        detail: {
+          intro: '停低手頭工作，視線移向窗外或房間最遠處，放鬆眼周肌肉並自然眨眼。',
+          help: '紓緩長時間近距離睇電腦、手機造成嘅睫狀肌疲勞同眼乾。',
+          caution: '保持頭頸自然放鬆，唔好抬頭仰頸望遠。',
+          dose: '每用眼 20 分鐘做 1–2 次，每次 20 秒。',
+          note: '計時 20 秒期間雙眼望向遠方，聽到提示音即完成。'
+        }
+      }
     },
     'zh-TW': {
       chin: {
@@ -390,8 +645,231 @@
       plank: { presetLabel: '平板支撐 30 秒', name: '平板支撐', cue: '頭、背、臀成一直線，保持均勻呼吸' },
       squat: { presetLabel: '深蹲 12 下', name: '深蹲', cue: '膝蓋與腳尖同向，臀部往後坐' },
       bw_squat: { name: '徒手深蹲', cue: '膝蓋與腳尖同向，臀部往後坐' },
-      highknee: { name: '原地高抬腿', cue: '雙臂自然擺動，促進下肢循環' },
-      climber: { name: '登山者跑', cue: '' }
+      highknee: { presetLabel: '原地高抬腿 20 秒', presetNote: '快速熱身與促進下肢循環。', name: '原地高抬腿', cue: '雙臂自然擺動，膝蓋輪流抬起' },
+      climber: { presetLabel: '登山者跑 16 下', presetNote: '核心與心肺燃脂動作。', name: '登山者跑', cue: '雙手撐穩地面，輪流提膝向胸口' },
+      chest_open: {
+        presetLabel: '胸肌門框伸展',
+        presetNote: '左右各停 20 秒為一輪，做 2 輪，放鬆圓肩緊繃的胸肌。',
+        name: '胸肌門框伸展 Doorway Chest Stretch',
+        cue: '前臂輕貼門框或牆角，身體微微前傾至胸口溫和伸展，勿聳肩或過度挺腰。',
+        releaseCue: '換邊',
+        setNoun: '輪',
+        repLabels: ['左側', '右側'],
+        detail: {
+          intro: '站立於門框或牆角旁，單側前臂輕貼牆面（肘約與肩同高），身體慢慢向前微傾。',
+          help: '伸展久坐使用電腦或手機而緊縮的胸肌，改善圓肩駝背。',
+          caution: '伸展感保持溫和，若肩關節前側頂痛或手麻請立即減小幅度。',
+          dose: '每側停留約 20 秒，做 1–2 輪。',
+          note: '左右兩側各倒數 20 秒，中間有 3 秒換邊。'
+        }
+      },
+      wrist_stretch: {
+        presetLabel: '手腕前臂伸展',
+        presetNote: '左右各停 15 秒為一輪，適合打字、使用滑鼠後舒緩。',
+        name: '手腕前臂伸展 Wrist Stretch',
+        cue: '手臂向前伸直，另一隻手輕輕向內拉手指，感受前臂溫和拉伸。',
+        releaseCue: '換手',
+        setNoun: '輪',
+        repLabels: ['左手', '右手'],
+        detail: {
+          intro: '單手向前伸直掌心朝外，另一手輕扶手指緩緩往身體方向拉，放鬆前臂肌群。',
+          help: '舒緩長時間打字、用滑鼠或滑手機造成的前臂與手腕緊繃。',
+          caution: '力道保持輕柔，如有手指麻木或刺痛請立即停止。',
+          dose: '每側 15 秒，做 2 輪。',
+          note: '左右手各倒數 15 秒，中間有 2 秒換手。'
+        }
+      },
+      cat_cow: {
+        presetLabel: '貓牛式 Cat-Cow',
+        presetNote: '配合呼吸緩慢活動整條脊椎，每組 8 次（約 6 秒一趟）。',
+        name: '貓牛式 Cat-Cow',
+        cue: '四足跪姿：吸氣微沉腰抬胸看前，呼氣慢慢拱背低頭，動作柔順不求快。',
+        setNoun: '組',
+        detail: {
+          intro: '雙手撐在肩膀正下方、膝蓋在骨盆正下方，隨呼吸交替拱背（貓式）與微伸展（牛式）。',
+          help: '溫和活動胸椎與腰椎關節，減少久坐後的背部僵硬。',
+          caution: '腰部不要過度下壓；若膝蓋跪地不適可墊毛巾或軟墊。',
+          dose: '2 組，每組 8 次，每次約 6 秒慢速進行。',
+          note: '每 6 秒為一趟完整的拱背與伸展循環。'
+        }
+      },
+      glute_bridge: {
+        presetLabel: '臀橋 Glute Bridge',
+        presetNote: '每次推起頂部停 3 秒，喚醒臀肌減輕下背負擔。',
+        name: '臀橋 Glute Bridge',
+        cue: '屈膝平躺，腳跟發力夾臀推起骨盆至肩、臀、膝成一直線，勿頂高到拱腰。',
+        releaseCue: '慢慢放下',
+        setNoun: '組',
+        detail: {
+          intro: '仰臥屈膝、雙腳與骨盆同寬，呼氣收緊臀部將骨盆抬起停留 3 秒，再緩慢放回墊上。',
+          help: '喚醒久坐無力的臀肌，幫下背分擔日常支撐負荷。',
+          caution: '頸部放鬆勿聳肩，不要靠腰部硬頂；若大腿後側抽筋可把腳掌移近臀部。',
+          dose: '2 組，每組 8–10 次，每次頂部停 3 秒。',
+          note: '每次倒數 3 秒夾臀停留，接著 2 秒慢慢放下。'
+        }
+      },
+      child_pose: {
+        presetLabel: '嬰兒式 Child’s Pose',
+        presetNote: '停留 30 秒深呼吸，全面放鬆下背與肩膀。',
+        name: '嬰兒式 Child’s Pose',
+        cue: '臀部輕坐向腳跟，雙手向前延伸、額頭放鬆，用背部感受深慢呼吸。',
+        setNoun: '組',
+        detail: {
+          intro: '跪坐於墊上，膝蓋微開、臀部往後坐向腳跟，上半身自然向前伏低並伸長雙手。',
+          help: '溫和拉長下背與背闊肌，舒緩肩頸與腰背壓力。',
+          caution: '若膝蓋或腳踝不適，可在臀部與小腿之間墊毛巾或抱枕。',
+          dose: '2 組，每次停留 30 秒。',
+          note: '專注深吸慢吐，感受下背逐漸放鬆。'
+        }
+      },
+      thoracic_twist: {
+        presetLabel: '坐姿開胸扭轉',
+        presetNote: '左右各停 20 秒為一輪，活動僵硬上背。',
+        name: '坐姿開胸扭轉 Seated Twist',
+        cue: '坐直拉長脊椎，呼氣慢慢向左或右轉動胸口，雙肩放鬆勿聳肩。',
+        releaseCue: '換邊',
+        setNoun: '輪',
+        repLabels: ['向左轉', '向右轉'],
+        detail: {
+          intro: '坐穩於椅子上，雙腳平放地面，一手輕扶對側膝蓋，隨呼氣溫和轉動上背。',
+          help: '改善久坐造成的胸椎僵硬，同時減輕肩頸與腰部代償。',
+          caution: '先坐直再轉，勿用力硬扳腰部；若有椎間盤不適請維持保守幅度。',
+          dose: '每側 20 秒，做 1–2 輪。',
+          note: '左右兩側各倒數 20 秒，中間有 3 秒回正換邊。'
+        }
+      },
+      hip_flexor: {
+        presetLabel: '髖屈肌伸展',
+        presetNote: '左右各停 25 秒為一輪，放鬆久坐縮短的髖前側。',
+        name: '髖屈肌伸展 Hip Flexor Stretch',
+        cue: '單膝跪姿（膝下墊毛巾），輕收腹部並夾緊臀部後重心微前移，感受後腿前側拉長。',
+        releaseCue: '換邊',
+        setNoun: '輪',
+        repLabels: ['左腳在前', '右腳在前'],
+        detail: {
+          intro: '前後弓箭步跪姿，上身挺直、輕收下腹，重心慢慢前移直到後側髖部前側有溫和伸展。',
+          help: '放鬆久坐緊繃的髂腰肌，幫助骨盆回到較自然位置。',
+          caution: '不要拱腰往前硬頂；幅度小一點、先夾臀效果更佳。',
+          dose: '每側 25 秒，做 1–2 輪。',
+          note: '左右兩側各停 25 秒，中間有 4 秒換腳。'
+        }
+      },
+      dead_bug: {
+        presetLabel: '死蟲式 Dead Bug',
+        presetNote: '護腰的深層核心訓練，每組 10 次緩慢交替。',
+        name: '死蟲式 Dead Bug',
+        cue: '平躺屈膝抬腳 90 度，下背輕貼地勿離地，慢慢交替伸長對側手腳再收回。',
+        setNoun: '組',
+        detail: {
+          intro: '仰臥，雙手垂直舉高、雙腿屈膝抬起 90 度；呼氣時慢慢下放左手與右腳，吸氣收回再換邊。',
+          help: '強化深層核心抗伸展能力，對保護下背非常友善。',
+          caution: '全程保持下背貼地；若腰部浮起請縮小手腳下放幅度。',
+          dose: '2 組，每組 10 次（左右交替），每次約 4 秒。',
+          note: '慢速控制最有效，保持均勻呼氣不要憋氣。'
+        }
+      },
+      bird_dog: {
+        presetLabel: '鳥狗式 Bird Dog',
+        presetNote: '四足穩定核心與背肌，每組 8 次、每次停 3 秒。',
+        name: '鳥狗式 Bird Dog',
+        cue: '四足跪姿收緊核心，慢慢伸直對側手腳至與身體水平，骨盆保持平穩不歪斜。',
+        releaseCue: '換邊',
+        setNoun: '組',
+        detail: {
+          intro: '四足撐地，慢慢將右手與左腳平直延伸並停留 3 秒，保持背部與骨盆穩定，收回後換邊。',
+          help: '同時訓練核心穩定、臀肌與下背協調控制。',
+          caution: '手腳伸至與身體水平即可，勿抬過高造成腰部塌陷。',
+          dose: '2 組，每組 8 次（左右交替），每次停 3 秒。',
+          note: '每次倒數 3 秒穩住，接著 2 秒收回換另一側。'
+        }
+      },
+      side_plank: {
+        presetLabel: '側平板 Side Plank',
+        presetNote: '左右各撐 20 秒為一輪，強化側腹核心穩定。',
+        name: '側平板 Side Plank',
+        cue: '手肘撐在肩膀正下方，收緊側腹將臀部撐起成一直線；新手可屈膝簡化。',
+        releaseCue: '換邊',
+        setNoun: '輪',
+        repLabels: ['左側', '右側'],
+        detail: {
+          intro: '側臥以手肘撐地（肘在肩正下方），收緊腰側與臀部將身體撐離地面成一直線。',
+          help: '強化腹斜肌與側向骨盆穩定力，減少單側腰背代償。',
+          caution: '肩膀不要下塌；若太吃力可將下方膝蓋著地進行簡易版。',
+          dose: '每側 20 秒，做 2 輪。',
+          note: '左右兩側各撐 20 秒，中間有 5 秒轉身換邊。'
+        }
+      },
+      jumping_jack: {
+        presetLabel: '開合跳 20 下',
+        presetNote: '經典全身熱身與心肺燃脂動作。',
+        name: '開合跳 Jumping Jacks',
+        cue: '雙腳輕盈開合，雙手同時舉過頭拍合，保持均勻呼吸、膝蓋微彎緩衝。',
+        setNoun: '組',
+        detail: {
+          intro: '站直開始，輕跳張開雙腳同時高舉雙手，再跳回合腳並放下雙手。',
+          help: '快速提升心率、活絡全身血液循環。',
+          caution: '前腳掌輕盈落地；怕吵或膝蓋敏感可改為左右踏步無跳躍版。',
+          dose: '3 組，每組 20 下。',
+          note: '依今日頁面設定的計次節奏自動倒數。'
+        }
+      },
+      pushup: {
+        presetLabel: '伏地挺身 / 跪姿 10 下',
+        presetNote: '鍛鍊胸、肩與核心，新手可直接用跪姿或扶桌面做。',
+        name: '伏地挺身 Push-Ups',
+        cue: '雙手略寬於肩，身體成一直線慢慢下降再推起，手肘約 45 度勿外展聳肩。',
+        setNoun: '組',
+        detail: {
+          intro: '雙手撐地（或跪膝／扶穩固桌面降低難度），收緊核心慢慢屈肘下放胸口再推起。',
+          help: '建立上肢推力、胸肌與肩胛穩定力量。',
+          caution: '腰部不要下塌；若手腕不適可握拳或扶高處進行。',
+          dose: '2 組，每組 10 下，每次約 3 秒慢速控制。',
+          note: '計時以約 3 秒一下穩定節奏進行。'
+        }
+      },
+      lunge: {
+        presetLabel: '交替弓箭步 12 下',
+        presetNote: '單腳下肢肌力與平衡訓練，左右交替共 12 下。',
+        name: '交替弓箭步 Lunges',
+        cue: '向後或向前跨步屈膝下蹲，上身挺直，前膝對準腳尖勿內扣。',
+        setNoun: '組',
+        detail: {
+          intro: '站直，輪流向後（對膝蓋較友善）或向前跨步下蹲至約 90 度，再站回起始姿勢。',
+          help: '強化大腿前側、臀肌與左右腳平衡穩定。',
+          caution: '膝蓋不適時可縮小步幅，或輕扶椅背輔助平衡。',
+          dose: '2 組，每組 12 下（左右交替），約 3 秒一下。',
+          note: '計時以約 3 秒一下穩步交替。'
+        }
+      },
+      box_breath: {
+        presetLabel: '4-4 慢呼吸放鬆',
+        presetNote: '6 個深呼吸循環（吸氣 4 秒＋慢吐氣 4 秒），減壓助眠。',
+        name: '慢呼吸放鬆 Slow Breathing',
+        cue: '放鬆肩膀與下巴：用鼻子深吸 4 秒讓腹部微鼓，再緩緩吐氣 4 秒放鬆。',
+        releaseCue: '慢慢吐氣',
+        setNoun: '組',
+        detail: {
+          intro: '坐穩或平躺，一手放胸口、一手放腹部，用 4 秒柔和吸氣，再用 4 秒慢慢吐氣放鬆。',
+          help: '啟動副交感神經，幫助緊繃的肩頸與思緒降溫，適合工作間隙或睡前進行。',
+          caution: '呼吸保持自然柔和，不要吸到頭暈或勉強憋氣。',
+          dose: '1 組，6 個循環（吸 4 秒＋吐 4 秒）。',
+          note: '倒數 4 秒吸氣停留，再倒數 4 秒緩慢吐氣。'
+        }
+      },
+      eye_relax: {
+        presetLabel: '20-20-20 護眼放鬆',
+        presetNote: '望遠景 20 秒＋自然眨眼，減輕長時間看螢幕的眼部疲勞。',
+        name: '20-20-20 護眼放鬆 Eye Rest',
+        cue: '離開螢幕，望向至少 6 公尺（20 呎）外遠景 20 秒，自然多眨幾次眼、放鬆眉心。',
+        setNoun: '組',
+        detail: {
+          intro: '暫停手邊工作，視線移向窗外或室內最遠處，放鬆眼周肌肉並自然眨眼。',
+          help: '舒緩長時間近距離看電腦、手機造成的睫狀肌疲勞與眼乾。',
+          caution: '保持頭頸自然放鬆，不要仰頭聳肩看遠方。',
+          dose: '每用眼 20 分鐘做 1–2 次，每次 20 秒。',
+          note: '計時 20 秒期間眼睛望遠放鬆，聽到提示音即完成。'
+        }
+      }
     },
     'zh-CN': {
       chin: {
@@ -508,8 +986,231 @@
       plank: { presetLabel: '平板支撑 30 秒', name: '平板支撑', cue: '头、背、臀成一直线，保持均匀呼吸' },
       squat: { presetLabel: '深蹲 12 下', name: '深蹲', cue: '膝盖与脚尖同向，臀部向后坐' },
       bw_squat: { name: '徒手深蹲', cue: '膝盖与脚尖同向，臀部向后坐' },
-      highknee: { name: '原地高抬腿', cue: '双臂自然摆动，促进下肢循环' },
-      climber: { name: '登山者跑', cue: '' }
+      highknee: { presetLabel: '原地高抬腿 20 秒', presetNote: '快速热身并促进下肢循环。', name: '原地高抬腿', cue: '双臂自然摆动，膝盖轮流抬起' },
+      climber: { presetLabel: '登山者跑 16 下', presetNote: '核心与心肺燃脂动作。', name: '登山者跑', cue: '双手撑稳地面，轮流提膝向胸口' },
+      chest_open: {
+        presetLabel: '胸肌门框伸展',
+        presetNote: '左右各停 20 秒为一轮，做 2 轮，放松圆肩紧绷的胸肌。',
+        name: '胸肌门框伸展 Doorway Chest Stretch',
+        cue: '前臂轻贴门框或墙角，身体微微前倾至胸口温和伸展，勿耸肩或过度挺腰。',
+        releaseCue: '换边',
+        setNoun: '轮',
+        repLabels: ['左侧', '右侧'],
+        detail: {
+          intro: '站立于门框或墙角旁，单侧前臂轻贴墙面（肘约与肩同高），身体慢慢向前微倾。',
+          help: '伸展久坐使用电脑或手机而紧缩的胸肌，改善圆肩驼背。',
+          caution: '伸展感保持温和，若肩关节前侧顶痛或手麻请立即减小幅度。',
+          dose: '每侧停留约 20 秒，做 1–2 轮。',
+          note: '左右两侧各倒数 20 秒，中间有 3 秒换边。'
+        }
+      },
+      wrist_stretch: {
+        presetLabel: '手腕前臂伸展',
+        presetNote: '左右各停 15 秒为一轮，适合打字、使用鼠标后舒缓。',
+        name: '手腕前臂伸展 Wrist Stretch',
+        cue: '手臂向前伸直，另一只手轻轻向内拉手指，感受前臂温和拉伸。',
+        releaseCue: '换手',
+        setNoun: '轮',
+        repLabels: ['左手', '右手'],
+        detail: {
+          intro: '单手向前伸直掌心朝外，另一手轻扶手指缓缓往身体方向拉，放松前臂肌群。',
+          help: '舒缓长时间打字、用鼠标或刷手机造成的前臂与手腕紧绷。',
+          caution: '力度保持轻柔，如有手指麻木或刺痛请立即停止。',
+          dose: '每侧 15 秒，做 2 轮。',
+          note: '左右手各倒数 15 秒，中间有 2 秒换手。'
+        }
+      },
+      cat_cow: {
+        presetLabel: '猫牛式 Cat-Cow',
+        presetNote: '配合呼吸缓慢活动整条脊柱，每组 8 次（约 6 秒一趟）。',
+        name: '猫牛式 Cat-Cow',
+        cue: '四足跪姿：吸气微沉腰抬胸看前，呼气慢慢拱背低头，动作柔顺不求快。',
+        setNoun: '组',
+        detail: {
+          intro: '双手撑在肩膀正下方、膝盖在骨盆正下方，随呼吸交替拱背（猫式）与微伸展（牛式）。',
+          help: '温和活动胸椎与腰椎关节，减少久坐后的背部僵硬。',
+          caution: '腰部不要过度下压；若膝盖跪地不适可垫毛巾或软垫。',
+          dose: '2 组，每组 8 次，每次约 6 秒慢速进行。',
+          note: '每 6 秒为一趟完整的拱背与伸展循环。'
+        }
+      },
+      glute_bridge: {
+        presetLabel: '臀桥 Glute Bridge',
+        presetNote: '每次推起顶部停 3 秒，唤醒臀肌减轻下背负担。',
+        name: '臀桥 Glute Bridge',
+        cue: '屈膝平躺，脚跟发力夹臀推起骨盆至肩、臀、膝成一直线，勿顶高到弓腰。',
+        releaseCue: '慢慢放下',
+        setNoun: '组',
+        detail: {
+          intro: '仰卧屈膝、双脚与骨盆同宽，呼气收紧臀部将骨盆抬起停留 3 秒，再缓慢放回垫上。',
+          help: '唤醒久坐无力的臀肌，帮下背分担日常支撑负荷。',
+          caution: '颈部放松勿耸肩，不要靠腰部硬顶；若大腿后侧抽筋可把脚掌移近臀部。',
+          dose: '2 组，每组 8–10 次，每次顶部停 3 秒。',
+          note: '每次倒数 3 秒夹臀停留，接着 2 秒慢慢放下。'
+        }
+      },
+      child_pose: {
+        presetLabel: '婴儿式 Child’s Pose',
+        presetNote: '停留 30 秒深呼吸，全面放松下背与肩膀。',
+        name: '婴儿式 Child’s Pose',
+        cue: '臀部轻坐向脚跟，双手向前延伸、额头放松，用背部感受深慢呼吸。',
+        setNoun: '组',
+        detail: {
+          intro: '跪坐于垫上，膝盖微开、臀部向后坐向脚跟，上半身自然向前伏低并伸长双手。',
+          help: '温和拉长下背与背阔肌，舒缓肩颈与腰背压力。',
+          caution: '若膝盖或脚踝不适，可在臀部与小腿之间垫毛巾或抱枕。',
+          dose: '2 组，每次停留 30 秒。',
+          note: '专注深吸慢呼，感受下背逐渐放松。'
+        }
+      },
+      thoracic_twist: {
+        presetLabel: '坐姿开胸扭转',
+        presetNote: '左右各停 20 秒为一轮，活动僵硬上背。',
+        name: '坐姿开胸扭转 Seated Twist',
+        cue: '坐直拉长脊柱，呼气慢慢向左或右转动胸口，双肩放松勿耸肩。',
+        releaseCue: '换边',
+        setNoun: '轮',
+        repLabels: ['向左转', '向右转'],
+        detail: {
+          intro: '坐稳于椅子上，双脚平放地面，一手轻扶对侧膝盖，随呼气温和转动上背。',
+          help: '改善久坐造成的胸椎僵硬，同时减轻肩颈与腰部代偿。',
+          caution: '先坐直再转，勿用力硬扳腰部；若有椎间盘不适请维持保守幅度。',
+          dose: '每侧 20 秒，做 1–2 轮。',
+          note: '左右两侧各倒数 20 秒，中间有 3 秒回正换边。'
+        }
+      },
+      hip_flexor: {
+        presetLabel: '髋屈肌伸展',
+        presetNote: '左右各停 25 秒为一轮，放松久坐缩短的髋前侧。',
+        name: '髋屈肌伸展 Hip Flexor Stretch',
+        cue: '单膝跪姿（膝下垫毛巾），轻收腹部并夹紧臀部后重心微前移，感受后腿前侧拉长。',
+        releaseCue: '换边',
+        setNoun: '轮',
+        repLabels: ['左脚在前', '右脚在前'],
+        detail: {
+          intro: '前后弓步跪姿，上身挺直、轻收下腹，重心慢慢前移直到后侧髋部前侧有温和伸展。',
+          help: '放松久坐紧绷的髂腰肌，帮助骨盆回到较自然位置。',
+          caution: '不要弓腰往前硬顶；幅度小一点、先夹臀效果更佳。',
+          dose: '每侧 25 秒，做 1–2 轮。',
+          note: '左右两侧各停 25 秒，中间有 4 秒换脚。'
+        }
+      },
+      dead_bug: {
+        presetLabel: '死虫式 Dead Bug',
+        presetNote: '护腰的深层核心训练，每组 10 次缓慢交替。',
+        name: '死虫式 Dead Bug',
+        cue: '平躺屈膝抬脚 90 度，下背轻贴地勿离地，慢慢交替伸长对侧手脚再收回。',
+        setNoun: '组',
+        detail: {
+          intro: '仰卧，双手垂直举高、双腿屈膝抬起 90 度；呼气时慢慢下放左手与右脚，吸气收回再换边。',
+          help: '强化深层核心抗伸展能力，对保护下背非常友好。',
+          caution: '全程保持下背贴地；若腰部浮起请缩小手脚下放幅度。',
+          dose: '2 组，每组 10 次（左右交替），每次约 4 秒。',
+          note: '慢速控制最有效，保持均匀呼气不要憋气。'
+        }
+      },
+      bird_dog: {
+        presetLabel: '鸟狗式 Bird Dog',
+        presetNote: '四足稳定核心与背肌，每组 8 次、每次停 3 秒。',
+        name: '鸟狗式 Bird Dog',
+        cue: '四足跪姿收紧核心，慢慢伸直对侧手脚至与身体水平，骨盆保持平稳不歪斜。',
+        releaseCue: '换边',
+        setNoun: '组',
+        detail: {
+          intro: '四足撑地，慢慢将右手与左脚平直延伸并停留 3 秒，保持背部与骨盆稳定，收回后换边。',
+          help: '同时训练核心稳定、臀肌与下背协调控制。',
+          caution: '手脚伸至与身体水平即可，勿抬过高造成腰部塌陷。',
+          dose: '2 组，每组 8 次（左右交替），每次停 3 秒。',
+          note: '每次倒数 3 秒稳住，接着 2 秒收回换另一侧。'
+        }
+      },
+      side_plank: {
+        presetLabel: '侧平板 Side Plank',
+        presetNote: '左右各撑 20 秒为一轮，强化侧腹核心稳定。',
+        name: '侧平板 Side Plank',
+        cue: '手肘撑在肩膀正下方，收紧侧腹将臀部撑起成一直线；新手可屈膝简化。',
+        releaseCue: '换边',
+        setNoun: '轮',
+        repLabels: ['左侧', '右侧'],
+        detail: {
+          intro: '侧卧以手肘撑地（肘在肩正下方），收紧腰侧与臀部将身体撑离地面成一直线。',
+          help: '强化腹斜肌与侧向骨盆稳定力，减少单侧腰背代偿。',
+          caution: '肩膀不要下塌；若太吃力可将下方膝盖着地进行简易版。',
+          dose: '每侧 20 秒，做 2 轮。',
+          note: '左右两侧各撑 20 秒，中间有 5 秒转身换边。'
+        }
+      },
+      jumping_jack: {
+        presetLabel: '开合跳 20 下',
+        presetNote: '经典全身热身与心肺燃脂动作。',
+        name: '开合跳 Jumping Jacks',
+        cue: '双脚轻盈开合，双手同时举过头拍合，保持均匀呼吸、膝盖微弯缓冲。',
+        setNoun: '组',
+        detail: {
+          intro: '站直开始，轻跳张开双脚同时高举双手，再跳回合脚并放下双手。',
+          help: '快速提升心率、活络全身血液循环。',
+          caution: '前脚掌轻盈落地；怕吵或膝盖敏感可改为左右踏步无跳跃版。',
+          dose: '3 组，每组 20 下。',
+          note: '依今日页面设定的计次节奏自动倒数。'
+        }
+      },
+      pushup: {
+        presetLabel: '俯卧撑 / 跪姿 10 下',
+        presetNote: '锻炼胸、肩与核心，新手可直接用跪姿或扶桌面做。',
+        name: '俯卧撑 Push-Ups',
+        cue: '双手略宽于肩，身体成一直线慢慢下降再推起，手肘约 45 度勿外展耸肩。',
+        setNoun: '组',
+        detail: {
+          intro: '双手撑地（或跪膝／扶稳固桌面降低难度），收紧核心慢慢屈肘下放胸口再推起。',
+          help: '建立上肢推力、胸肌与肩胛稳定力量。',
+          caution: '腰部不要下塌；若手腕不适可握拳或扶高处进行。',
+          dose: '2 组，每组 10 下，每次约 3 秒慢速控制。',
+          note: '计时以约 3 秒一下稳定节奏进行。'
+        }
+      },
+      lunge: {
+        presetLabel: '交替弓步蹲 12 下',
+        presetNote: '单脚下肢肌力与平衡训练，左右交替共 12 下。',
+        name: '交替弓步蹲 Lunges',
+        cue: '向后或向前跨步屈膝下蹲，上身挺直，前膝对准脚尖勿内扣。',
+        setNoun: '组',
+        detail: {
+          intro: '站直，轮流向后（对膝盖更友好）或向前跨步下蹲至约 90 度，再站回起始姿势。',
+          help: '强化大腿前侧、臀肌与左右脚平衡稳定。',
+          caution: '膝盖不适时可缩小步幅，或轻扶椅背辅助平衡。',
+          dose: '2 组，每组 12 下（左右交替），约 3 秒一下。',
+          note: '计时以约 3 秒一下稳步交替。'
+        }
+      },
+      box_breath: {
+        presetLabel: '4-4 慢呼吸放松',
+        presetNote: '6 个深呼吸循环（吸气 4 秒＋慢呼气 4 秒），减压助眠。',
+        name: '慢呼吸放松 Slow Breathing',
+        cue: '放松肩膀与下巴：用鼻子深吸 4 秒让腹部微鼓，再缓缓呼气 4 秒放松。',
+        releaseCue: '慢慢呼气',
+        setNoun: '组',
+        detail: {
+          intro: '坐稳或平躺，一手放胸口、一手放腹部，用 4 秒柔和吸气，再用 4 秒慢慢呼气放松。',
+          help: '启动副交感神经，帮助紧绷的肩颈与思绪降温，适合工作间隙或睡前进行。',
+          caution: '呼吸保持自然柔和，不要吸到头晕或勉强憋气。',
+          dose: '1 组，6 个循环（吸 4 秒＋呼 4 秒）。',
+          note: '倒数 4 秒吸气停留，再倒数 4 秒缓慢呼气。'
+        }
+      },
+      eye_relax: {
+        presetLabel: '20-20-20 护眼放松',
+        presetNote: '望远景 20 秒＋自然眨眼，减轻长时间看屏幕的眼部疲劳。',
+        name: '20-20-20 护眼放松 Eye Rest',
+        cue: '离开屏幕，望向至少 6 米（20 尺）外远景 20 秒，自然多眨几次眼、放松眉心。',
+        setNoun: '组',
+        detail: {
+          intro: '暂停手头工作，视线移向窗外或室内最远处，放松眼周肌肉并自然眨眼。',
+          help: '舒缓长时间近距离看电脑、手机造成的睫状肌疲劳与眼干。',
+          caution: '保持头颈自然放松，不要仰头耸肩看远方。',
+          dose: '每用眼 20 分钟做 1–2 次，每次 20 秒。',
+          note: '计时 20 秒期间眼睛望远放松，听到提示音即完成。'
+        }
+      }
     },
     en: {
       chin: {
@@ -626,8 +1327,231 @@
       plank: { presetLabel: 'Plank 30s', name: 'Plank', cue: 'Keep head, back, and hips in one line; breathe steadily' },
       squat: { presetLabel: 'Squats ×12', name: 'Squats', cue: 'Keep knees aligned with toes and sit hips back' },
       bw_squat: { name: 'Bodyweight Squats', cue: 'Keep knees aligned with toes and sit hips back' },
-      highknee: { name: 'High Knees', cue: 'Swing arms naturally to boost circulation' },
-      climber: { name: 'Mountain Climbers', cue: '' }
+      highknee: { presetLabel: 'High Knees 20s', presetNote: 'Quick warm-up to boost lower-body circulation.', name: 'High Knees', cue: 'Swing arms naturally and lift knees alternately' },
+      climber: { presetLabel: 'Mountain Climbers ×16', presetNote: 'Core and cardio burner.', name: 'Mountain Climbers', cue: 'Brace hands on the floor and drive knees smoothly toward chest' },
+      chest_open: {
+        presetLabel: 'Doorway Chest Stretch',
+        presetNote: '20s per side = 1 round, 2 rounds to open tight chest muscles from sitting.',
+        name: 'Doorway Chest Stretch',
+        cue: 'Rest forearm on a doorway or wall corner and lean gently forward until you feel a mild chest stretch. Avoid shrugging or arching your lower back.',
+        releaseCue: 'Switch side',
+        setNoun: 'round',
+        repLabels: ['Left side', 'Right side'],
+        detail: {
+          intro: 'Stand beside a doorway or corner with one forearm against the frame (elbow near shoulder height), then gently lean forward.',
+          help: 'Opens tight chest muscles from desk and phone use to ease rounded shoulders.',
+          caution: 'Keep the stretch gentle; ease off if you feel front-shoulder pinching or hand numbness.',
+          dose: '20s per side, 1–2 rounds.',
+          note: 'Counts down 20s per side with a 3s pause to switch sides.'
+        }
+      },
+      wrist_stretch: {
+        presetLabel: 'Wrist & Forearm Stretch',
+        presetNote: '15s per hand = 1 round, great after typing or mouse work.',
+        name: 'Wrist & Forearm Stretch',
+        cue: 'Extend one arm forward with palm out and gently pull fingers back with the other hand for a mild forearm stretch.',
+        releaseCue: 'Switch hand',
+        setNoun: 'round',
+        repLabels: ['Left hand', 'Right hand'],
+        detail: {
+          intro: 'Extend one arm straight ahead with palm facing forward and gently guide fingers toward you with the opposite hand.',
+          help: 'Relieves forearm and wrist tension from prolonged typing, mousing, or phone use.',
+          caution: 'Keep pressure light; stop immediately if you feel tingling or sharp pain.',
+          dose: '15s per side, 2 rounds.',
+          note: 'Counts down 15s per hand with 2s to switch.'
+        }
+      },
+      cat_cow: {
+        presetLabel: 'Cat-Cow',
+        presetNote: 'Move slowly with your breath to mobilize your spine (8 reps, ~6s each).',
+        name: 'Cat-Cow',
+        cue: 'On hands and knees: inhale to gently lift chest and gaze forward, exhale to round your upper back smoothly.',
+        setNoun: 'set',
+        detail: {
+          intro: 'Start on hands and knees with wrists under shoulders and knees under hips. Alternate rounding your spine (Cat) and gently extending (Cow) with your breath.',
+          help: 'Gently mobilizes thoracic and lumbar joints to relieve stiffness from sitting.',
+          caution: 'Avoid collapsing into your lower back; place a folded towel under knees if needed.',
+          dose: '2 sets × 8 slow reps (~6s/rep).',
+          note: 'Each 6s count guides one full arch-and-extend cycle.'
+        }
+      },
+      glute_bridge: {
+        presetLabel: 'Glute Bridge',
+        presetNote: 'Hold 3s at the top each rep to wake up glutes and take load off your lower back.',
+        name: 'Glute Bridge',
+        cue: 'Lie on your back with knees bent; drive through heels and squeeze glutes to lift hips into a straight line without overarching your lower back.',
+        releaseCue: 'Lower slowly',
+        setNoun: 'set',
+        detail: {
+          intro: 'Lie supine with knees bent hip-width apart. Exhale, squeeze glutes to lift hips for a 3s hold, then lower slowly.',
+          help: 'Activates underused glutes from sitting and supports lower-back stability.',
+          caution: 'Keep your neck relaxed and avoid hyperextending your lower back; move heels slightly closer if hamstrings cramp.',
+          dose: '2 sets × 8–10 reps, 3s hold at top.',
+          note: 'Counts down 3s hold at the top + 2s controlled lowering.'
+        }
+      },
+      child_pose: {
+        presetLabel: 'Child’s Pose',
+        presetNote: '30s calm hold with deep breathing to release lower back and shoulders.',
+        name: 'Child’s Pose',
+        cue: 'Sit hips gently back toward heels, reach arms forward, relax your forehead, and breathe slowly into your back.',
+        setNoun: 'set',
+        detail: {
+          intro: 'Kneel on a mat with knees slightly apart, sit hips back toward heels, and fold your torso forward with arms extended.',
+          help: 'Gently lengthens the lower back and lats while calming shoulder tension.',
+          caution: 'Place a cushion or rolled towel between hips and calves if knees or ankles feel tight.',
+          dose: '2 sets × 30s hold.',
+          note: 'Focus on slow, deep breaths into your lower ribs.'
+        }
+      },
+      thoracic_twist: {
+        presetLabel: 'Seated Chest Twist',
+        presetNote: '20s per side = 1 round to mobilize a stiff upper back.',
+        name: 'Seated Chest Twist',
+        cue: 'Sit tall to lengthen your spine, then exhale and gently rotate your chest to one side with shoulders relaxed.',
+        releaseCue: 'Switch side',
+        setNoun: 'round',
+        repLabels: ['Twist left', 'Twist right'],
+        detail: {
+          intro: 'Sit tall on a sturdy chair with feet flat. Place one hand lightly on the opposite knee and gently rotate your upper back as you exhale.',
+          help: 'Restores thoracic mobility from desk posture and eases neck/lower-back compensation.',
+          caution: 'Sit tall before twisting and never crank your waist; stay conservative if you have disc symptoms.',
+          dose: '20s per side, 1–2 rounds.',
+          note: 'Counts down 20s per side with 3s to return to center and switch.'
+        }
+      },
+      hip_flexor: {
+        presetLabel: 'Hip Flexor Stretch',
+        presetNote: '25s per side = 1 round to release tight front hips from sitting.',
+        name: 'Hip Flexor Stretch',
+        cue: 'In a half-kneeling stance (pad under knee), lightly brace core and squeeze the back glute before shifting weight slightly forward.',
+        releaseCue: 'Switch side',
+        setNoun: 'round',
+        repLabels: ['Left leg forward', 'Right leg forward'],
+        detail: {
+          intro: 'Kneel in a split lunge with torso upright. Gently tuck your pelvis and shift slightly forward until you feel a mild stretch in the front of the back hip.',
+          help: 'Lengthens shortened hip flexors from prolonged sitting and supports neutral pelvic alignment.',
+          caution: 'Avoid overarching your lower back; a small shift with glute engagement works better than lunging deep.',
+          dose: '25s per side, 1–2 rounds.',
+          note: 'Counts down 25s per side with 4s to switch legs.'
+        }
+      },
+      dead_bug: {
+        presetLabel: 'Dead Bug',
+        presetNote: 'Back-friendly deep core stability exercise (10 slow alternating reps).',
+        name: 'Dead Bug',
+        cue: 'Lie on your back with knees bent at 90° and lower back gently pressed into the floor. Slowly extend opposite arm and leg, then return.',
+        setNoun: 'set',
+        detail: {
+          intro: 'Lie supine with arms straight up and knees bent 90° above hips. Exhale to lower left arm and right leg smoothly, inhale back to start, and alternate.',
+          help: 'Builds deep core anti-extension strength while keeping the lower back safe.',
+          caution: 'Keep your lower back flat on the mat; shorten the reach if your lower back arches.',
+          dose: '2 sets × 10 alternating reps (~4s/rep).',
+          note: 'Move slowly and exhale steadily—avoid holding your breath.'
+        }
+      },
+      bird_dog: {
+        presetLabel: 'Bird Dog',
+        presetNote: 'Quadruped core & back stability: 8 alternating reps with 3s hold each.',
+        name: 'Bird Dog',
+        cue: 'On hands and knees, brace your core and extend opposite arm and leg level with your torso while keeping hips square.',
+        releaseCue: 'Switch side',
+        setNoun: 'set',
+        detail: {
+          intro: 'From hands and knees, smoothly extend right arm and left leg parallel to the floor, hold 3s without wobbling, return, and switch.',
+          help: 'Trains core stability, glutes, and coordinated back control.',
+          caution: 'Keep limbs level with your body—lifting too high can arch your lower back.',
+          dose: '2 sets × 8 alternating reps, 3s hold each.',
+          note: 'Counts down 3s steady hold + 2s to return and switch.'
+        }
+      },
+      side_plank: {
+        presetLabel: 'Side Plank',
+        presetNote: '20s per side = 1 round to strengthen oblique and lateral core stability.',
+        name: 'Side Plank',
+        cue: 'Stack elbow directly under shoulder and lift hips into a straight line; bend the bottom knee for an easier variation.',
+        releaseCue: 'Switch side',
+        setNoun: 'round',
+        repLabels: ['Left side', 'Right side'],
+        detail: {
+          intro: 'Lie on your side propped on your forearm (elbow under shoulder), brace obliques and glutes, and lift hips into a clean line.',
+          help: 'Strengthens obliques and lateral hip stability to reduce uneven back strain.',
+          caution: 'Avoid sinking into your shoulder; drop the bottom knee to the floor if needed.',
+          dose: '20s per side, 2 rounds.',
+          note: 'Counts down 20s per side with 5s to roll over and switch.'
+        }
+      },
+      jumping_jack: {
+        presetLabel: 'Jumping Jacks ×20',
+        presetNote: 'Classic full-body warm-up and quick cardio.',
+        name: 'Jumping Jacks',
+        cue: 'Hop feet open while raising arms overhead, land softly with knees slightly bent, and breathe steadily.',
+        setNoun: 'set',
+        detail: {
+          intro: 'Start standing tall, lightly jump feet wide while raising arms overhead, then jump back to start.',
+          help: 'Quickly raises heart rate and boosts full-body circulation.',
+          caution: 'Land softly on the balls of your feet; use low-impact side steps if knees are sensitive or you need quiet.',
+          dose: '3 sets × 20 reps.',
+          note: 'Uses the global rep-count pace selected on the Today tab.'
+        }
+      },
+      pushup: {
+        presetLabel: 'Push-Ups (or Knees) ×10',
+        presetNote: 'Upper-body & core strength; beginners can do knee or desk-incline push-ups.',
+        name: 'Push-Ups',
+        cue: 'Place hands slightly wider than shoulders, keep body in a straight line, lower with elbows ~45°, and press back up.',
+        setNoun: 'set',
+        detail: {
+          intro: 'Support on hands and toes (or knees / a sturdy desk for incline). Brace core, lower chest under control, and push back up.',
+          help: 'Builds chest, shoulder, triceps, and scapular pressing stability.',
+          caution: 'Do not let hips sag; use fists or an elevated surface if wrists feel sore.',
+          dose: '2 sets × 10 controlled reps (~3s/rep).',
+          note: 'Paced at ~3s per rep for steady form.'
+        }
+      },
+      lunge: {
+        presetLabel: 'Alternating Lunges ×12',
+        presetNote: 'Single-leg lower-body strength and balance (12 alternating reps).',
+        name: 'Alternating Lunges',
+        cue: 'Step back or forward and bend both knees smoothly while keeping torso upright and front knee aligned over toes.',
+        setNoun: 'set',
+        detail: {
+          intro: 'Stand tall, step backward (gentler on knees) or forward to lower near 90°, then drive back up and switch legs.',
+          help: 'Strengthens quads, glutes, and single-leg balance.',
+          caution: 'Shorten your step or lightly hold a chair back if knees feel uncomfortable or balance is wobbly.',
+          dose: '2 sets × 12 alternating reps (~3s/rep).',
+          note: 'Paced at ~3s per rep alternating left and right.'
+        }
+      },
+      box_breath: {
+        presetLabel: '4-4 Slow Breathing',
+        presetNote: '6 calm breathing cycles (4s inhale + 4s slow exhale) to unwind or prepare for sleep.',
+        name: 'Slow Breathing',
+        cue: 'Relax shoulders and jaw: inhale smoothly through your nose for 4s into your belly, then exhale slowly for 4s.',
+        releaseCue: 'Exhale slowly',
+        setNoun: 'set',
+        detail: {
+          intro: 'Sit comfortably or lie down with one hand on your chest and one on your belly. Inhale gently for 4s, then exhale slowly for 4s.',
+          help: 'Activates the parasympathetic nervous system to calm tight shoulders and busy thoughts.',
+          caution: 'Keep breaths soft and natural—never force air or hold until dizzy.',
+          dose: '1 set × 6 cycles (4s inhale + 4s exhale).',
+          note: 'Counts down 4s inhale + 4s slow exhale per cycle.'
+        }
+      },
+      eye_relax: {
+        presetLabel: '20-20-20 Eye Rest',
+        presetNote: 'Look 20 ft away for 20s and blink naturally to ease screen eye strain.',
+        name: '20-20-20 Eye Rest',
+        cue: 'Look away from screens at an object at least 6 m (20 ft) away for 20s, blink gently, and relax your brow.',
+        setNoun: 'set',
+        detail: {
+          intro: 'Pause screen work, look out a window or across the room at a distant point, soften your eyes, and blink naturally.',
+          help: 'Relieves focusing-muscle fatigue and dry eyes from extended screen use.',
+          caution: 'Keep your neck relaxed and level—avoid tilting your chin up to look out.',
+          dose: '1–2 × 20s every 20 minutes of screen work.',
+          note: 'Simply gaze into the distance until the gentle completion tone sounds.'
+        }
+      }
     }
   };
 
@@ -906,7 +1830,17 @@
       coffeeCardDesc: 'DailyFit 完全免費、無廣告、免登入。如果幫到你養成每日郁一郁嘅習慣，歡迎請我飲杯咖啡支持繼續維護！',
       coffeeBtn: '☕ 請我飲杯咖啡 (Buy Me a Coffee)',
       coffeeCompleteLink: '☕ 覺得好用？請我飲杯咖啡支持一下',
-      coffeeFooterLink: '☕ 請我飲杯咖啡'
+      coffeeFooterLink: '☕ 請我飲杯咖啡',
+      progCatAll: '全部',
+      progCatNeck: '🧘 頸肩',
+      progCatStretch: '🌙 伸展放鬆',
+      progCatFitness: '⚡ 體能核心',
+      exCatAll: '全部',
+      exCatNeck: '🧘 頸肩背',
+      exCatBack: '🦴 腰背久坐',
+      exCatCore: '💪 核心穩定',
+      exCatCardio: '⚡ 體能燃脂',
+      exCatRelax: '🌙 放鬆護眼'
     },
     'zh-TW': {
       pageTitle: '每日動一動 DailyFit — 你的隨身運動倒數教練',
@@ -1175,7 +2109,17 @@
       coffeeCardDesc: 'DailyFit 完全免費、無廣告、免登入。如果幫到你養成每日動一動的習慣，歡迎請我喝杯咖啡支持持續維護！',
       coffeeBtn: '☕ 請我喝杯咖啡 (Buy Me a Coffee)',
       coffeeCompleteLink: '☕ 覺得好用？請我喝杯咖啡支持一下',
-      coffeeFooterLink: '☕ 請我喝杯咖啡'
+      coffeeFooterLink: '☕ 請我喝杯咖啡',
+      progCatAll: '全部',
+      progCatNeck: '🧘 頸肩',
+      progCatStretch: '🌙 伸展放鬆',
+      progCatFitness: '⚡ 體能核心',
+      exCatAll: '全部',
+      exCatNeck: '🧘 頸肩背',
+      exCatBack: '🦴 腰背久坐',
+      exCatCore: '💪 核心穩定',
+      exCatCardio: '⚡ 體能燃脂',
+      exCatRelax: '🌙 放鬆護眼'
     },
     'zh-CN': {
       pageTitle: '每日动一动 DailyFit — 你的随身运动倒数教练',
@@ -1444,7 +2388,17 @@
       coffeeCardDesc: 'DailyFit 完全免费、无广告、免登录。如果帮到你养成每日动一动的习惯，欢迎请我喝杯咖啡支持持续维护！',
       coffeeBtn: '☕ 请我喝杯咖啡 (Buy Me a Coffee)',
       coffeeCompleteLink: '☕ 觉得好用？请我喝杯咖啡支持一下',
-      coffeeFooterLink: '☕ 请我喝杯咖啡'
+      coffeeFooterLink: '☕ 请我喝杯咖啡',
+      progCatAll: '全部',
+      progCatNeck: '🧘 颈肩',
+      progCatStretch: '🌙 伸展放松',
+      progCatFitness: '⚡ 体能核心',
+      exCatAll: '全部',
+      exCatNeck: '🧘 颈肩背',
+      exCatBack: '🦴 腰背久坐',
+      exCatCore: '💪 核心稳定',
+      exCatCardio: '⚡ 体能燃脂',
+      exCatRelax: '🌙 放松护眼'
     },
     en: {
       pageTitle: 'DailyFit — Your Pocket Guided Workout & Posture Timer',
@@ -1713,7 +2667,17 @@
       coffeeCardDesc: 'DailyFit is 100% free, ad-free, and requires no login. If it helps you stay consistent, consider buying me a coffee to support ongoing updates!',
       coffeeBtn: '☕ Buy Me a Coffee',
       coffeeCompleteLink: '☕ Enjoying DailyFit? Buy me a coffee',
-      coffeeFooterLink: '☕ Buy me a coffee'
+      coffeeFooterLink: '☕ Buy me a coffee',
+      progCatAll: 'All',
+      progCatNeck: '🧘 Neck',
+      progCatStretch: '🌙 Stretch',
+      progCatFitness: '⚡ Fitness',
+      exCatAll: 'All',
+      exCatNeck: '🧘 Neck & Upper',
+      exCatBack: '🦴 Back & Hips',
+      exCatCore: '💪 Core',
+      exCatCardio: '⚡ Cardio & Legs',
+      exCatRelax: '🌙 Relax & Eyes'
     }
   };
 
