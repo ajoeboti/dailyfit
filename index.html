@@ -206,6 +206,20 @@
         </details>
       </section>
 
+      <!-- Dismissible Android PWA Install Banner (shown only when beforeinstallprompt is available) -->
+      <div id="pwa-install-banner" class="hidden rounded-2xl border border-emerald-200 bg-emerald-50 px-3.5 py-3 flex items-center justify-between gap-2.5">
+        <div class="min-w-0">
+          <div class="text-xs font-extrabold text-emerald-900" data-i18n="installBannerTitle">加到手機主畫面，像 App 一樣即開即用</div>
+          <div class="text-[11px] text-emerald-800 mt-0.5" data-i18n="installBannerDesc">全螢幕顯示、支援離線使用、免經商店下載</div>
+        </div>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button type="button" onclick="triggerPwaInstall()" data-i18n="btnInstallApp" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold shadow-sm transition">
+            📲 安裝
+          </button>
+          <button type="button" onclick="dismissInstallBanner()" aria-label="Close" class="w-7 h-7 rounded-lg bg-white hover:bg-slate-100 border border-emerald-200 text-slate-500 text-xs font-bold flex items-center justify-center transition">✕</button>
+        </div>
+      </div>
+
       <!-- Compact Quick Language Switcher & Support Link -->
       <div id="today-lang-bar" class="flex flex-wrap items-center justify-center gap-1.5 pt-1 text-xs">
         <span class="text-slate-400">🌐</span>
@@ -513,6 +527,21 @@
         <p id="haptic-unsupported-hint" class="hidden text-[11px] text-slate-400 leading-relaxed" data-i18n="hapticUnsupportedHint">（此裝置瀏覽器未支援網頁震動，Android Chrome / Edge 可正常使用）</p>
       </section>
 
+      <!-- Install as App (PWA) Card -->
+      <section id="pwa-install-card" class="bg-white border border-slate-200 rounded-3xl p-4 space-y-2.5 shadow-sm">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-lg shrink-0">📲</div>
+          <div class="min-w-0">
+            <h3 class="text-sm font-extrabold text-slate-900" data-i18n="installCardTitle">安裝到手機主畫面 (App)</h3>
+            <p class="text-[11px] text-slate-500 leading-relaxed" data-i18n="installCardDesc">加到桌面後支援全螢幕同完全離線使用，每日打開打卡更方便</p>
+          </div>
+        </div>
+        <button id="btn-stats-install-pwa" type="button" onclick="triggerPwaInstall()" data-i18n="btnInstallApp" class="hidden w-full py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 active:scale-[0.98] text-white text-xs font-extrabold shadow-sm transition">
+          📲 安裝
+        </button>
+        <p id="pwa-install-status-text" class="text-[11px] text-slate-600 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 leading-relaxed"></p>
+      </section>
+
       <!-- Backup & Restore Card -->
       <section class="bg-white border border-slate-200 rounded-3xl p-4 space-y-3 shadow-sm">
         <div class="flex items-center gap-2.5">
@@ -546,6 +575,12 @@
           ☕ 請我飲杯咖啡 (Buy Me a Coffee)
         </a>
       </section>
+
+      <div class="flex justify-center pt-1 pb-2">
+        <a href="privacy.html" data-i18n="privacyPolicyLink" class="text-[11px] font-semibold text-slate-400 hover:text-slate-600 underline transition">
+          🔒 私隱政策 (Privacy Policy)
+        </a>
+      </div>
     </main>
   </div>
 
@@ -705,6 +740,22 @@
 
       <div class="w-full bg-slate-50 border border-slate-200 rounded-2xl p-4 text-xs text-slate-600 leading-relaxed" data-i18n="completeNote">
         今日呢一段做完就得。如果仍然舒服，聽日同一時間可以再繼續。
+      </div>
+
+      <!-- Optional Post-Workout Feel / Comfort Check-in -->
+      <div id="feel-picker" class="w-full bg-white border border-slate-200 rounded-2xl p-3 space-y-2">
+        <div class="text-[11px] font-bold text-slate-500" data-i18n="feelPrompt">做完感覺點樣？（選填，會記喺月曆）</div>
+        <div class="grid grid-cols-3 gap-2">
+          <button id="feel-opt-good" type="button" onclick="setCompletedFeel('good')" data-i18n="feelGood" class="py-2 px-2 rounded-xl border text-xs font-bold transition bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100">
+            😌 舒服
+          </button>
+          <button id="feel-opt-ok" type="button" onclick="setCompletedFeel('ok')" data-i18n="feelOk" class="py-2 px-2 rounded-xl border text-xs font-bold transition bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100">
+            🙂 正常
+          </button>
+          <button id="feel-opt-tight" type="button" onclick="setCompletedFeel('tight')" data-i18n="feelTight" class="py-2 px-2 rounded-xl border text-xs font-bold transition bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100">
+            😣 有啲緊
+          </button>
+        </div>
       </div>
 
       <div class="w-full space-y-2.5">
@@ -3223,8 +3274,9 @@
           const secs = dur % 60;
           const timeStr = t('historyDuration', { m: mins, s: String(secs).padStart(2, '0') });
           const setsText = t('historySetsDone', { n: Number(h.sets) || 0 });
+          const feelBadge = getFeelBadgeHtml(h.feel);
           return `<div class="flex items-center justify-between gap-2">
-            <span class="font-bold text-slate-900 truncate">${escapeHtml(h.progName || t('unnamedProg'))}</span>
+            <span class="font-bold text-slate-900 truncate">${escapeHtml(h.progName || t('unnamedProg'))}${feelBadge}</span>
             <span class="shrink-0 text-emerald-600 font-bold tabular-nums">${escapeHtml(setsText)} · ${escapeHtml(timeStr)}</span>
           </div>`;
         }).join('');
@@ -3298,6 +3350,8 @@
       const hapticHint = document.getElementById('haptic-unsupported-hint');
       if (hapticHint) hapticHint.classList.toggle('hidden', isHapticSupported());
 
+      renderInstallUi();
+
       const statusEl = document.getElementById('notif-permission-status');
       if (statusEl) {
         if ('Notification' in window) {
@@ -3328,13 +3382,14 @@
           const secs = dur % 60;
           const timeStr = t('historyDuration', { m: mins, s: String(secs).padStart(2, '0') });
           const setsNum = Number(h.sets) || 0;
+          const feelBadge = getFeelBadgeHtml(h.feel);
           return `
             <div class="flex items-center justify-between bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5">
-              <div>
-                <div class="font-bold text-slate-900">${escapeHtml(h.progName || t('unnamedProg'))}</div>
+              <div class="min-w-0 pr-2">
+                <div class="font-bold text-slate-900 truncate">${escapeHtml(h.progName || t('unnamedProg'))}${feelBadge}</div>
                 <div class="text-[11px] text-slate-500">${escapeHtml(h.date || '')}</div>
               </div>
-              <div class="text-right">
+              <div class="text-right shrink-0">
                 <div class="font-bold text-emerald-600">${escapeHtml(t('historySetsDone', { n: setsNum }))}</div>
                 <div class="text-[11px] text-slate-500 tabular-nums">${escapeHtml(timeStr)}</div>
               </div>
@@ -4207,6 +4262,48 @@
        8. COMPLETION SCREEN, CHECK-IN SHARE CARD & CONFETTI CELEBRATION
        ========================================================================= */
     let lastCompletedSummary = null;
+    let lastCompletedHistoryIdx = -1;
+
+    const FEEL_EMOJI_MAP = { good: '😌', ok: '🙂', tight: '😣' };
+
+    function getFeelLabel(feel) {
+      if (feel === 'good') return t('feelGood');
+      if (feel === 'ok') return t('feelOk');
+      if (feel === 'tight') return t('feelTight');
+      return '';
+    }
+
+    function getFeelBadgeHtml(feel) {
+      const emoji = FEEL_EMOJI_MAP[feel];
+      if (!emoji) return '';
+      const label = getFeelLabel(feel);
+      return ` <span class="ml-1" title="${escapeHtml(label)}" aria-label="${escapeHtml(label)}">${emoji}</span>`;
+    }
+
+    function renderFeelPicker(selectedFeel) {
+      ['good', 'ok', 'tight'].forEach((code) => {
+        const btn = document.getElementById(`feel-opt-${code}`);
+        if (!btn) return;
+        const active = code === selectedFeel;
+        btn.className = active
+          ? 'py-2 px-2 rounded-xl border text-xs font-extrabold transition bg-emerald-600 text-white border-emerald-600 shadow-sm'
+          : 'py-2 px-2 rounded-xl border text-xs font-bold transition bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100';
+        btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+      });
+    }
+
+    function setCompletedFeel(feel) {
+      if (!FEEL_EMOJI_MAP[feel]) return;
+      const idx = (lastCompletedHistoryIdx >= 0 && lastCompletedHistoryIdx < appState.history.length)
+        ? lastCompletedHistoryIdx
+        : appState.history.length - 1;
+      if (idx < 0 || !appState.history[idx]) return;
+      appState.history[idx].feel = feel;
+      saveState();
+      triggerHaptic(30);
+      renderFeelPicker(feel);
+      showToast(t('toastFeelSaved', { label: getFeelLabel(feel) }));
+    }
 
     function finishWorkout() {
       clearInterval(timerInterval);
@@ -4235,6 +4332,7 @@
         durationSec,
         sets: totalSets
       });
+      lastCompletedHistoryIdx = appState.history.length - 1;
       saveState();
 
       const newStreak = calculateStreak();
@@ -4261,6 +4359,7 @@
       document.getElementById('complete-duration').textContent = durationFmt;
       document.getElementById('complete-sets').textContent = t('valSetCount', { n: totalSets });
       document.getElementById('complete-streak').textContent = t('completeStreakVal', { n: newStreak });
+      renderFeelPicker(null);
 
       launchConfetti();
     }
@@ -4570,8 +4669,96 @@
     }
 
     /* =========================================================================
-       9. APP INITIALIZATION
+       9. PWA INSTALL GUIDANCE & APP INITIALIZATION
        ========================================================================= */
+    let deferredInstallPrompt = null;
+    let installBannerDismissed = false;
+
+    function isStandalonePwa() {
+      try {
+        if (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) return true;
+        if (typeof navigator !== 'undefined' && navigator.standalone === true) return true;
+      } catch (e) {}
+      return false;
+    }
+
+    function isIosDevice() {
+      try {
+        const ua = (typeof navigator !== 'undefined' && navigator.userAgent) || '';
+        if (/iPad|iPhone|iPod/i.test(ua)) return true;
+        if (typeof navigator !== 'undefined' && navigator.platform === 'MacIntel' && (navigator.maxTouchPoints || 0) > 1) return true;
+      } catch (e) {}
+      return false;
+    }
+
+    function renderInstallUi() {
+      const banner = document.getElementById('pwa-install-banner');
+      const statsBtn = document.getElementById('btn-stats-install-pwa');
+      const statusEl = document.getElementById('pwa-install-status-text');
+      const installed = isStandalonePwa();
+      const canPrompt = Boolean(deferredInstallPrompt) && !installed;
+
+      if (banner) {
+        banner.classList.toggle('hidden', !canPrompt || installBannerDismissed);
+      }
+      if (statsBtn) {
+        statsBtn.classList.toggle('hidden', !canPrompt);
+      }
+      if (statusEl) {
+        if (installed) {
+          statusEl.textContent = t('installInstalledBadge');
+          statusEl.className = 'text-[11px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-xl px-3 py-2 leading-relaxed';
+          statusEl.classList.remove('hidden');
+        } else if (canPrompt) {
+          statusEl.textContent = '';
+          statusEl.classList.add('hidden');
+        } else if (isIosDevice()) {
+          statusEl.textContent = t('installIosGuide');
+          statusEl.className = 'text-[11px] text-slate-600 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 leading-relaxed';
+          statusEl.classList.remove('hidden');
+        } else {
+          statusEl.textContent = t('installGenericGuide');
+          statusEl.className = 'text-[11px] text-slate-600 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 leading-relaxed';
+          statusEl.classList.remove('hidden');
+        }
+      }
+    }
+
+    function dismissInstallBanner() {
+      installBannerDismissed = true;
+      renderInstallUi();
+    }
+
+    async function triggerPwaInstall() {
+      if (!deferredInstallPrompt) {
+        renderInstallUi();
+        return;
+      }
+      const promptEvt = deferredInstallPrompt;
+      deferredInstallPrompt = null;
+      try {
+        await promptEvt.prompt();
+        const choice = await promptEvt.userChoice;
+        if (choice && choice.outcome === 'accepted') {
+          installBannerDismissed = true;
+        }
+      } catch (e) {}
+      renderInstallUi();
+    }
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+      if (e && typeof e.preventDefault === 'function') e.preventDefault();
+      deferredInstallPrompt = e;
+      renderInstallUi();
+    });
+
+    window.addEventListener('appinstalled', () => {
+      deferredInstallPrompt = null;
+      installBannerDismissed = true;
+      renderInstallUi();
+      showToast(t('toastAppInstalled'), 'emerald');
+    });
+
     document.addEventListener('visibilitychange', () => {
       if (document.visibilityState !== 'visible') return;
       const overlay = document.getElementById('workout-overlay');
@@ -4605,6 +4792,7 @@
         window.speechSynthesis.getVoices();
       }
       renderTodayView();
+      renderInstallUi();
       if ('serviceWorker' in navigator && typeof location !== 'undefined' && /^https?:$/i.test(location.protocol)) {
         navigator.serviceWorker.register('./sw.js').catch(() => {});
       }

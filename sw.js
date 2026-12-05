@@ -1,13 +1,15 @@
-const CACHE_NAME = 'dailyfit-cache-v9';
+const CACHE_NAME = 'dailyfit-cache-v10';
 const CORE_ASSETS = [
   './',
   './index.html',
+  './privacy.html',
   './i18n.js',
   './assets/styles.css',
   './manifest.json',
   './assets/icons/icon.svg',
   './assets/icons/icon-192.png',
   './assets/icons/icon-512.png',
+  './assets/icons/icon-maskable-512.png',
   './assets/icons/og-card.png',
   './assets/img/chin-tuck.webp',
   './assets/img/chin-tuck-compare.jpg',

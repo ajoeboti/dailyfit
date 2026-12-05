@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#10b981" />
+  <title>私隱政策 Privacy Policy — 每日動一動 DailyFit</title>
+  <meta name="description" content="每日動一動 DailyFit 私隱政策：零收集個人資料、免登入、全部運動紀錄僅儲存於本機裝置。" />
+  <link rel="icon" href="assets/icons/icon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="assets/styles.css" />
+  <script>
+    (function () {
+      try {
+        var raw = localStorage.getItem('dailyfit_hk_data_v2_white');
+        var saved = raw ? JSON.parse(raw).theme : null;
+        var mode = (saved === 'dark' || saved === 'light' || saved === 'auto') ? saved : 'auto';
+        var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        if (mode === 'dark' || (mode === 'auto' && prefersDark)) {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body class="min-h-screen bg-white text-slate-900">
+  <main class="max-w-lg mx-auto px-5 py-8 space-y-6">
+    <div class="flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-600 flex items-center justify-center text-white text-lg font-black shadow-sm">⚡</div>
+        <div>
+          <h1 class="text-lg font-black text-slate-900">DailyFit 私隱政策 / Privacy Policy</h1>
+          <p class="text-[11px] text-slate-500">最後更新 Last updated: 2026-12-05</p>
+        </div>
+      </div>
+      <a href="./" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-200 text-xs font-bold text-slate-700 transition">← 返回 App</a>
+    </div>
+
+    <section class="bg-emerald-50 border border-emerald-200 rounded-2xl p-4 space-y-1.5">
+      <h2 class="text-sm font-extrabold text-emerald-900">一句總結 / TL;DR</h2>
+      <p class="text-xs leading-relaxed text-emerald-800">
+        每日動一動 DailyFit <strong>唔會收集、上傳、追蹤或出售任何個人資料</strong>。你嘅打卡紀錄、自訂運動組合與偏好設定全部只儲存喺你自己裝置嘅瀏覽器本機空間（<code>localStorage</code>）。
+      </p>
+      <p class="text-xs leading-relaxed text-emerald-800">
+        <strong>DailyFit does not collect, transmit, track, or sell any personal data.</strong> All workout check-ins, custom programmes, and preferences stay strictly on your own device via local browser storage (<code>localStorage</code>).
+      </p>
+    </section>
+
+    <section class="bg-slate-50 border border-slate-200 rounded-2xl p-4 space-y-3 text-xs leading-relaxed text-slate-700">
+      <div>
+        <h2 class="text-sm font-extrabold text-slate-900 mb-1">1. 資料儲存與刪除 / Local Data &amp; Deletion</h2>
+        <p>所有資料（包含打卡日期、自訂動作、上傳嘅本機圖片、語言、主題與提醒設定）均只保存於你嘅裝置內，唔會傳送到任何伺服器。你可以隨時喺 App 內匯出 JSON 備份，或透過清除瀏覽器網站資料／解除安裝 App 徹底刪除所有本機資料。</p>
+        <p class="mt-1 text-slate-500">All data (check-in history, custom exercises, local images, language, theme, and reminder settings) is stored solely on your device and never sent to any server. You can export a JSON backup anytime or erase all data by clearing site storage or uninstalling the app.</p>
+      </div>
+
+      <div>
+        <h2 class="text-sm font-extrabold text-slate-900 mb-1">2. 裝置權限 / Device Capabilities</h2>
+        <p>本應用僅於你主動操作時使用標準瀏覽器功能：語音合成（Web Speech API）、螢幕防鎖屏（Wake Lock）、震動回饋（Vibration API）、以及可選嘅瀏覽器通知與檔案分享。所有權限均可隨時喺設定或系統中關閉。</p>
+        <p class="mt-1 text-slate-500">Standard browser APIs (Web Speech, Screen Wake Lock, Vibration, optional Notifications, and Web Share) are used strictly on-device when triggered by you and can be toggled off anytime.</p>
+      </div>
+
+      <div>
+        <h2 class="text-sm font-extrabold text-slate-900 mb-1">3. 外部連結 / External Links</h2>
+        <p>本應用提供自願性嘅 Buy Me a Coffee 贊助連結（<code>buymeacoffee.com/ajoeboti</code>）。點擊後將離開本應用並受第三方網站嘅私隱條款約束。</p>
+        <p class="mt-1 text-slate-500">Optional support links to Buy Me a Coffee (<code>buymeacoffee.com/ajoeboti</code>) open an external website governed by its own privacy policy.</p>
+      </div>
+
+      <div>
+        <h2 class="text-sm font-extrabold text-slate-900 mb-1">4. 健康免責聲明 / Health Disclaimer</h2>
+        <p>DailyFit 提供嘅動作與計時僅作一般居家運動參考，並非醫療診斷或個人化物理治療建議。如有麻痺、放射痛、無力或頭暈，請立即停止並求醫。</p>
+        <p class="mt-1 text-slate-500">DailyFit is for general home exercise reference only and is not medical advice or diagnosis. Stop and consult a clinician if you feel numbness, radiating pain, weakness, or dizziness.</p>
+      </div>
+
+      <div>
+        <h2 class="text-sm font-extrabold text-slate-900 mb-1">5. 聯絡方式 / Contact</h2>
+        <p>如有任何關於私隱或應用嘅問題，請透過 GitHub 專案頁聯絡：<a class="font-bold text-sky-700 underline" href="https://github.com/ajoeboti/dailyfit" target="_blank" rel="noopener noreferrer">github.com/ajoeboti/dailyfit</a></p>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
