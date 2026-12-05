@@ -106,6 +106,9 @@
             <span data-i18n="btnEditCustom">✏️ 自訂 / 修改</span>
           </button>
         </div>
+        <div id="programme-category-filter" class="flex gap-1.5 overflow-x-auto pb-2">
+          <!-- Populated by JS -->
+        </div>
         <div id="programme-pills" class="flex gap-2 overflow-x-auto pb-1">
           <!-- Populated by JS -->
         </div>
@@ -252,9 +255,10 @@
           <span class="text-emerald-600">➕</span> <span data-i18n="addExTitle">加入新動作到此組合</span>
         </h3>
 
-        <!-- Quick Presets Chips -->
+        <!-- Quick Presets Chips (Categorized) -->
         <div>
           <div class="text-[11px] text-slate-500 mb-1.5" data-i18n="quickPresetsLabel">快速點選常見動作：</div>
+          <div id="preset-category-tabs" class="flex gap-1.5 overflow-x-auto pb-2"></div>
           <div id="preset-chip-row" class="flex flex-wrap gap-1.5"></div>
           <p id="preset-dose-note" class="text-[11px] text-slate-500 mt-1.5 leading-relaxed"></p>
         </div>
@@ -740,7 +744,15 @@
       'mwf-scap': 'scap',
       'mwf-iso': 'iso',
       'mwf-wall': 'wall',
-      'mwf-trap': 'trap'
+      'mwf-trap': 'trap',
+      'desk-chest': 'chest_open',
+      'desk-catcow': 'cat_cow',
+      'desk-bridge': 'glute_bridge',
+      'desk-child': 'child_pose',
+      'bed-trap': 'trap',
+      'bed-twist': 'thoracic_twist',
+      'bed-child': 'child_pose',
+      'bed-breath': 'box_breath'
     };
 
     function normalizeLangCode(raw) {
@@ -1191,15 +1203,70 @@
       return found;
     }
 
-    function instantiateExercise(template, id, rest) {
+    function instantiateExercise(template, id, rest, overrides) {
       const ex = cloneData(template);
       if (template && template.key) ex.i18nKey = template.key;
       delete ex.key;
+      delete ex.category;
       delete ex.presetLabel;
       delete ex.presetNote;
       ex.id = id;
       if (rest != null) ex.rest = rest;
+      if (overrides && typeof overrides === 'object') Object.assign(ex, overrides);
       return ex;
+    }
+
+    function makeExtraTemplate(key, spec) {
+      const base = (I18N.EXERCISES && I18N.EXERCISES['zh-HK'] && I18N.EXERCISES['zh-HK'][key]) || {};
+      const out = {
+        key,
+        i18nKey: key,
+        category: spec.category,
+        presetLabel: base.presetLabel || base.name || key,
+        presetNote: base.presetNote || '',
+        name: base.name || key,
+        type: spec.type,
+        value: spec.value,
+        sets: spec.sets,
+        rest: spec.rest,
+        anim: spec.anim,
+        gifUrl: spec.gifUrl || '',
+        cue: base.cue || ''
+      };
+      if (spec.holdSeconds != null) out.holdSeconds = spec.holdSeconds;
+      if (spec.releaseSeconds != null) out.releaseSeconds = spec.releaseSeconds;
+      if (spec.paceSeconds != null) out.paceSeconds = spec.paceSeconds;
+      if (base.releaseCue) out.releaseCue = base.releaseCue;
+      if (base.setNoun) out.setNoun = base.setNoun;
+      if (Array.isArray(base.repLabels)) out.repLabels = base.repLabels.slice();
+      if (base.detail) out.detail = cloneData(base.detail);
+      return out;
+    }
+
+    const EXTRA_LIBRARY = [
+      makeExtraTemplate('chest_open', { category: 'neck', type: 'holds', value: 2, holdSeconds: 20, releaseSeconds: 3, sets: 2, rest: 20, anim: 'stretch' }),
+      makeExtraTemplate('wrist_stretch', { category: 'neck', type: 'holds', value: 2, holdSeconds: 15, releaseSeconds: 2, sets: 2, rest: 15, anim: 'stretch' }),
+      makeExtraTemplate('cat_cow', { category: 'back', type: 'reps', value: 8, paceSeconds: 6, sets: 2, rest: 20, anim: 'back' }),
+      makeExtraTemplate('glute_bridge', { category: 'back', type: 'holds', value: 8, holdSeconds: 3, releaseSeconds: 2, sets: 2, rest: 25, anim: 'back' }),
+      makeExtraTemplate('child_pose', { category: 'back', type: 'time', value: 30, sets: 2, rest: 15, anim: 'stretch' }),
+      makeExtraTemplate('thoracic_twist', { category: 'back', type: 'holds', value: 2, holdSeconds: 20, releaseSeconds: 3, sets: 2, rest: 20, anim: 'stretch' }),
+      makeExtraTemplate('hip_flexor', { category: 'back', type: 'holds', value: 2, holdSeconds: 25, releaseSeconds: 4, sets: 2, rest: 20, anim: 'stretch' }),
+      makeExtraTemplate('dead_bug', { category: 'core', type: 'reps', value: 10, paceSeconds: 4, sets: 2, rest: 25, anim: 'core' }),
+      makeExtraTemplate('bird_dog', { category: 'core', type: 'holds', value: 8, holdSeconds: 3, releaseSeconds: 2, sets: 2, rest: 25, anim: 'core' }),
+      makeExtraTemplate('side_plank', { category: 'core', type: 'holds', value: 2, holdSeconds: 20, releaseSeconds: 5, sets: 2, rest: 25, anim: 'core' }),
+      makeExtraTemplate('jumping_jack', { category: 'cardio', type: 'reps', value: 20, sets: 3, rest: 20, anim: 'jump' }),
+      makeExtraTemplate('highknee', { category: 'cardio', type: 'time', value: 20, sets: 2, rest: 15, anim: 'jump' }),
+      makeExtraTemplate('climber', { category: 'cardio', type: 'reps', value: 16, sets: 3, rest: 20, anim: 'jump' }),
+      makeExtraTemplate('pushup', { category: 'cardio', type: 'reps', value: 10, paceSeconds: 3, sets: 2, rest: 30, anim: 'pushup' }),
+      makeExtraTemplate('lunge', { category: 'cardio', type: 'reps', value: 12, paceSeconds: 3, sets: 2, rest: 25, anim: 'pushup' }),
+      makeExtraTemplate('box_breath', { category: 'relax', type: 'holds', value: 6, holdSeconds: 4, releaseSeconds: 4, sets: 1, rest: 15, anim: 'breath' }),
+      makeExtraTemplate('eye_relax', { category: 'relax', type: 'time', value: 20, sets: 2, rest: 10, anim: 'breath' })
+    ];
+
+    function extraTemplate(key) {
+      const found = EXTRA_LIBRARY.find((item) => item.key === key);
+      if (!found) throw new Error('Unknown extra exercise: ' + key);
+      return found;
     }
 
     const DEFAULT_PROGRAMMES = [
@@ -1317,8 +1384,59 @@
           instantiateExercise(neckTemplate('wall'), 'mwf-wall', 40),
           instantiateExercise(neckTemplate('trap'), 'mwf-trap', 40)
         ]
+      },
+      {
+        id: 'prog-desk-back',
+        name: '久坐腰背開胸',
+        desc: '專為長時間坐低設計：開胸伸展、貓牛式、臀橋同嬰兒式，放鬆繃緊腰背同寒背（約 6 分鐘）。',
+        exercises: [
+          instantiateExercise(extraTemplate('chest_open'), 'desk-chest', 20, { sets: 1 }),
+          instantiateExercise(extraTemplate('cat_cow'), 'desk-catcow', 20, { sets: 2 }),
+          instantiateExercise(extraTemplate('glute_bridge'), 'desk-bridge', 25, { sets: 2 }),
+          instantiateExercise(extraTemplate('child_pose'), 'desk-child', 15, { sets: 2 })
+        ]
+      },
+      {
+        id: 'prog-bedtime-relax',
+        name: '睡前溫和放鬆',
+        desc: '輕柔伸展加慢呼吸，幫身體放低全日繃緊，舒舒服服準備瞓覺（約 5 分鐘）。',
+        exercises: [
+          instantiateExercise(neckTemplate('trap'), 'bed-trap', 20, { sets: 1 }),
+          instantiateExercise(extraTemplate('thoracic_twist'), 'bed-twist', 20, { sets: 1 }),
+          instantiateExercise(extraTemplate('child_pose'), 'bed-child', 15, { sets: 2 }),
+          instantiateExercise(extraTemplate('box_breath'), 'bed-breath', 15, { sets: 1 })
+        ]
       }
     ];
+
+    const PROG_CATEGORY_BY_ID = {
+      'prog-neck-daily': 'neck',
+      'prog-neck-mwf': 'neck',
+      'prog-office': 'neck',
+      'prog-desk-back': 'stretch',
+      'prog-bedtime-relax': 'stretch',
+      'prog-basic': 'fitness',
+      'prog-core': 'fitness'
+    };
+
+    const TODAY_PROG_CATEGORIES = [
+      { id: 'all', labelKey: 'progCatAll' },
+      { id: 'neck', labelKey: 'progCatNeck' },
+      { id: 'stretch', labelKey: 'progCatStretch' },
+      { id: 'fitness', labelKey: 'progCatFitness' }
+    ];
+
+    const PRESET_CATEGORIES = [
+      { id: 'neck', labelKey: 'exCatNeck' },
+      { id: 'back', labelKey: 'exCatBack' },
+      { id: 'core', labelKey: 'exCatCore' },
+      { id: 'cardio', labelKey: 'exCatCardio' },
+      { id: 'relax', labelKey: 'exCatRelax' },
+      { id: 'all', labelKey: 'exCatAll' }
+    ];
+
+    let activeTodayProgCategory = 'all';
+    let activePresetCategory = 'neck';
 
     const LEGACY_DESC = {
       'prog-basic': {
@@ -1331,9 +1449,17 @@
       }
     };
 
-    const PRESETS = [
+    const PRESETS = NECK_LIBRARY.map((ex) => ({
+      key: ex.key,
+      category: 'neck',
+      label: ex.presetLabel,
+      neck: true,
+      note: ex.presetNote,
+      exercise: ex
+    })).concat([
       {
         key: 'chin3',
+        category: 'neck',
         label: '收下巴 3 秒',
         neck: false,
         note: '呢個係舊組合嘅短版本：每次停 3 秒。每日頸肩計劃係每次停 5 秒、每組 10 次。',
@@ -1348,20 +1474,8 @@
         extra: { compareUrl: 'assets/img/chin-tuck-compare.jpg' }
       },
       {
-        key: 'jump',
-        label: '跳高 10 下',
-        neck: false,
-        name: '跳高',
-        type: 'reps',
-        value: 10,
-        sets: 3,
-        rest: 15,
-        anim: 'jump',
-        gifUrl: '',
-        cue: ''
-      },
-      {
         key: 'plank',
+        category: 'core',
         label: '平板支撐 30 秒',
         neck: false,
         name: '平板支撐',
@@ -1375,6 +1489,7 @@
       },
       {
         key: 'squat',
+        category: 'cardio',
         label: '深蹲 12 下',
         neck: false,
         name: '深蹲',
@@ -1385,11 +1500,26 @@
         anim: 'squat',
         gifUrl: '',
         cue: ''
+      },
+      {
+        key: 'jump',
+        category: 'cardio',
+        label: '跳高 10 下',
+        neck: false,
+        name: '跳高',
+        type: 'reps',
+        value: 10,
+        sets: 3,
+        rest: 15,
+        anim: 'jump',
+        gifUrl: '',
+        cue: ''
       }
-    ].concat(NECK_LIBRARY.map((ex) => ({
+    ]).concat(EXTRA_LIBRARY.map((ex) => ({
       key: ex.key,
+      category: ex.category,
       label: ex.presetLabel,
-      neck: true,
+      neck: ex.category === 'neck',
       note: ex.presetNote,
       exercise: ex
     })));
@@ -1962,6 +2092,57 @@
           <path d="M32 38 L42 52" />
         </svg>`;
       }
+      if (animType === 'stretch') {
+        return `<svg class="w-20 h-20 text-sky-600" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+          <g class="anim-stretch">
+            <circle cx="32" cy="16" r="5" fill="currentColor" stroke="none"/>
+            <path d="M32 22 L32 42" />
+            <path d="M32 26 L18 18" />
+            <path d="M32 26 L46 18" />
+          </g>
+          <path d="M22 48 L32 42 L42 48" />
+          <line x1="16" y1="54" x2="48" y2="54" stroke-width="2.5" opacity="0.35"/>
+        </svg>`;
+      }
+      if (animType === 'back') {
+        return `<svg class="w-20 h-20 text-emerald-600" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+          <g class="anim-back">
+            <circle cx="48" cy="28" r="4.5" fill="currentColor" stroke="none"/>
+            <path d="M18 36 Q32 22 44 32" />
+          </g>
+          <path d="M18 36 L18 50" />
+          <path d="M44 32 L44 50" />
+          <line x1="12" y1="52" x2="52" y2="52" stroke-width="2.5" opacity="0.35"/>
+        </svg>`;
+      }
+      if (animType === 'core') {
+        return `<svg class="w-20 h-20 text-emerald-600" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+          <g class="anim-core">
+            <circle cx="18" cy="36" r="4.5" fill="currentColor" stroke="none"/>
+            <path d="M24 38 L42 38" />
+            <path d="M28 38 L22 22" />
+            <path d="M42 38 L52 24" />
+          </g>
+          <line x1="12" y1="48" x2="52" y2="48" stroke-width="2.5" opacity="0.35"/>
+        </svg>`;
+      }
+      if (animType === 'pushup') {
+        return `<svg class="w-20 h-20 text-emerald-600" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+          <g class="anim-pushup">
+            <circle cx="48" cy="24" r="4.5" fill="currentColor" stroke="none"/>
+            <path d="M14 40 L44 28" />
+            <path d="M42 30 L42 46" />
+          </g>
+          <line x1="10" y1="48" x2="54" y2="48" stroke-width="2.5" opacity="0.35"/>
+        </svg>`;
+      }
+      if (animType === 'breath') {
+        return `<svg class="w-20 h-20 text-sky-600" viewBox="0 0 64 64" fill="none">
+          <circle cx="32" cy="32" r="24" stroke="currentColor" stroke-width="2" stroke-dasharray="4 4" opacity="0.35"/>
+          <circle class="anim-breath" cx="32" cy="32" r="18" fill="currentColor" opacity="0.22"/>
+          <circle class="anim-breath" cx="32" cy="32" r="10" stroke="currentColor" stroke-width="3"/>
+        </svg>`;
+      }
       return `<div class="px-3 py-6 text-center text-xs font-bold text-slate-500">${escapeHtml(t('fallbackDemoFail'))}</div>`;
     }
 
@@ -2248,8 +2429,25 @@
         safety.classList.toggle('hidden', !programmeUsesNeck(prog));
       }
 
+      const filterContainer = document.getElementById('programme-category-filter');
+      if (filterContainer) {
+        filterContainer.innerHTML = TODAY_PROG_CATEGORIES.map((cat) => {
+          const active = cat.id === activeTodayProgCategory;
+          return `<button type="button" onclick="setTodayProgrammeCategory('${cat.id}')" class="shrink-0 px-2.5 py-1 rounded-full text-[11px] font-bold border transition ${
+            active
+              ? 'bg-slate-900 text-white border-slate-900'
+              : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-100'
+          }">${escapeHtml(t(cat.labelKey))}</button>`;
+        }).join('');
+      }
+
+      const visibleProgs = activeTodayProgCategory === 'all'
+        ? appState.programmes
+        : appState.programmes.filter((p) => getProgrammeCategory(p) === activeTodayProgCategory);
+      const pillsList = visibleProgs.length > 0 ? visibleProgs : appState.programmes;
+
       const pillsContainer = document.getElementById('programme-pills');
-      pillsContainer.innerHTML = appState.programmes.map(p => {
+      pillsContainer.innerHTML = pillsList.map(p => {
         const active = p.id === prog.id;
         return `<button type="button" onclick="selectProgramme('${escapeHtml(p.id)}')" class="shrink-0 px-4 py-2 rounded-xl text-xs font-bold border transition ${
           active
@@ -2311,7 +2509,32 @@
       if (paceCard) paceCard.classList.toggle('hidden', !programmeUsesGlobalRepPace(prog));
     }
 
+    function getProgrammeCategory(prog) {
+      if (!prog) return 'fitness';
+      if (PROG_CATEGORY_BY_ID[prog.id]) return PROG_CATEGORY_BY_ID[prog.id];
+      if (programmeUsesNeck(prog)) return 'neck';
+      const hasStretch = (prog.exercises || []).some((ex) => ex && (ex.anim === 'stretch' || ex.anim === 'breath' || ex.anim === 'back'));
+      return hasStretch ? 'stretch' : 'fitness';
+    }
+
+    function setTodayProgrammeCategory(catId) {
+      activeTodayProgCategory = catId || 'all';
+      if (activeTodayProgCategory !== 'all') {
+        const matches = appState.programmes.filter((p) => getProgrammeCategory(p) === activeTodayProgCategory);
+        if (matches.length > 0 && !matches.some((p) => p.id === appState.selectedProgrammeId)) {
+          appState.selectedProgrammeId = matches[0].id;
+          editingExerciseIndex = null;
+          saveState();
+        }
+      }
+      renderTodayView();
+    }
+
     function selectProgramme(id) {
+      const target = appState.programmes.find((p) => p.id === id);
+      if (target && activeTodayProgCategory !== 'all' && getProgrammeCategory(target) !== activeTodayProgCategory) {
+        activeTodayProgCategory = 'all';
+      }
       appState.selectedProgrammeId = id;
       editingExerciseIndex = null;
       saveState();
@@ -2634,17 +2857,45 @@
       }
     }
 
+    function selectPresetCategory(catId) {
+      activePresetCategory = catId || 'neck';
+      renderPresetChips();
+    }
+
     function renderPresetChips() {
+      const tabsEl = document.getElementById('preset-category-tabs');
       const row = document.getElementById('preset-chip-row');
       if (!row) return;
       const lang = getLang();
-      row.innerHTML = PRESETS.map((preset) => {
+
+      if (tabsEl) {
+        tabsEl.innerHTML = PRESET_CATEGORIES.map((cat) => {
+          const count = cat.id === 'all'
+            ? PRESETS.length
+            : PRESETS.filter((p) => p.category === cat.id).length;
+          const active = cat.id === activePresetCategory;
+          return `<button type="button" onclick="selectPresetCategory('${cat.id}')" class="shrink-0 px-2.5 py-1 rounded-full text-[11px] font-bold border transition ${
+            active
+              ? 'bg-emerald-600 text-white border-emerald-600 shadow-sm'
+              : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-100'
+          }">${escapeHtml(t(cat.labelKey))} <span class="opacity-75">(${count})</span></button>`;
+        }).join('');
+      }
+
+      const filtered = activePresetCategory === 'all'
+        ? PRESETS
+        : PRESETS.filter((p) => p.category === activePresetCategory);
+
+      row.innerHTML = filtered.map((preset) => {
         const loc = I18N.EXERCISES[lang] && I18N.EXERCISES[lang][preset.key];
         const chipLabel = (loc && loc.presetLabel) || preset.label;
-        const cls = preset.neck
-          ? 'bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border-emerald-200 font-bold'
-          : 'bg-white border-slate-200 hover:bg-slate-100 text-slate-700 font-medium';
-        return `<button type="button" onclick="applyPreset('${preset.key}')" class="text-xs px-2.5 py-1 rounded-lg border ${cls}">${escapeHtml(chipLabel)}</button>`;
+        let cls = 'bg-white border-slate-200 hover:bg-slate-100 text-slate-700 font-medium';
+        if (preset.category === 'neck') {
+          cls = 'bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border-emerald-200 font-bold';
+        } else if (preset.category === 'back' || preset.category === 'relax') {
+          cls = 'bg-sky-50 hover:bg-sky-100 text-sky-800 border-sky-200 font-semibold';
+        }
+        return `<button type="button" onclick="applyPreset('${preset.key}')" class="text-xs px-2.5 py-1 rounded-lg border transition ${cls}">${escapeHtml(chipLabel)}</button>`;
       }).join('');
     }
 
