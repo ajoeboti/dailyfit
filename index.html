@@ -198,7 +198,7 @@
         <p class="text-xs leading-relaxed text-slate-600" data-i18n="homeDisclaimerShort">居家練習參考，唔係診斷，亦唔係個人化醫療建議。</p>
         <details id="neck-library" class="group">
           <summary class="cursor-pointer text-sm font-extrabold text-slate-900 list-none flex items-center justify-between gap-3">
-            <span data-i18n="neckLibSummary">頸肩背動作說明、可替換動作同延伸閱讀</span>
+            <span data-i18n="neckLibSummary">頸肩背動作說明同可替換動作</span>
             <span class="text-slate-400 text-xs font-bold group-open:hidden" data-i18n="expand">展開</span>
             <span class="text-slate-400 text-xs font-bold hidden group-open:inline" data-i18n="collapse">收起</span>
           </summary>
@@ -766,7 +766,6 @@
       SUPPORTED_LANGS: ['zh-HK'],
       LOCALES: { 'zh-HK': { code: 'zh-HK', label: '廣東話', shortLabel: '廣東話', htmlLang: 'zh-HK', defaultSpeechLang: 'zh-HK', speechPatterns: [/^zh[-_]?hk/i, /^yue/i, /^zh/i] } },
       SAFETY_TEXT: {},
-      OVERVIEW_LINKS: {},
       PROGRAMMES: {},
       EXERCISES: {},
       UI: {}
@@ -851,11 +850,6 @@
     function getSafetyText() {
       const lang = getLang();
       return (I18N.SAFETY_TEXT && (I18N.SAFETY_TEXT[lang] || I18N.SAFETY_TEXT['zh-HK'])) || '';
-    }
-
-    function getOverviewLinks() {
-      const lang = getLang();
-      return (I18N.OVERVIEW_LINKS && (I18N.OVERVIEW_LINKS[lang] || I18N.OVERVIEW_LINKS['zh-HK'])) || [];
     }
 
     function isBuiltinProgFieldValue(progId, field, value) {
@@ -1018,7 +1012,6 @@
     }
 
     const SAFETY_TEXT = I18N.SAFETY_TEXT['zh-HK'] || '';
-    const OVERVIEW_LINKS = I18N.OVERVIEW_LINKS['zh-HK'] || [];
 
     function cloneData(obj) {
       return JSON.parse(JSON.stringify(obj));
@@ -1051,10 +1044,6 @@
       return LEGACY_GIF_TO_WEBP[clean] || clean;
     }
 
-    function isAllowedReadMore(url) {
-      return typeof url === 'string' && url.startsWith('https://sportsmedicine.tw/');
-    }
-
     // Neck plan. `holds` means each rep is its own countdown of holdSeconds,
     // with a short release between reps, then the longer `rest` between sets.
     // Plain `reps` keep the old pace counter. A per-exercise paceSeconds overrides it.
@@ -1075,7 +1064,6 @@
         track: 'neck',
         gifUrl: 'assets/img/chin-tuck.webp',
         compareUrl: 'assets/img/chin-tuck-compare.jpg',
-        readMore: 'https://sportsmedicine.tw/content/rehab/videos/chin-tuck/',
         cue: '望住前方，下巴水平向後收，好似淺嘅雙下巴。唔好低頭、仰頭或大力。',
         detail: {
           intro: '坐或企直，望住前方，下巴水平向後收，好似做一個好淺嘅雙下巴，停幾秒再放鬆。',
@@ -1101,7 +1089,6 @@
         track: 'neck',
         gifUrl: 'assets/img/scapular-squeeze.webp',
         compareUrl: 'assets/img/scapular-compare.jpg',
-        readMore: 'https://sportsmedicine.tw/content/rehab/videos/scapular-squeeze/',
         cue: '肩放鬆，兩邊肩胛骨向後、稍微向下夾。唔好聳肩，亦唔好過度弓腰。',
         detail: {
           intro: '肩放鬆，將兩邊肩胛骨向後、稍微向下夾，停住再放鬆。',
@@ -1129,7 +1116,6 @@
         track: 'neck',
         gifUrl: 'assets/img/isometrics.webp',
         compareUrl: 'assets/img/isometrics-compare.jpg',
-        readMore: 'https://sportsmedicine.tw/content/rehab/videos/neck-isometric/',
         cue: '頭保持唔郁，用手輕輕對抗，力度大約三至五成。暈、麻痺或手放射性痛就停。',
         detail: {
           intro: '頭保持唔郁，用手輕輕喺前額、後腦、左太陽穴、右太陽穴對抗，力度大約三至五成。',
@@ -1153,7 +1139,6 @@
         track: 'neck',
         gifUrl: 'assets/img/wall-angels.webp',
         compareUrl: 'assets/img/wall-angels-compare.jpg',
-        readMore: 'https://sportsmedicine.tw/content/rehab/videos/wall-angel/',
         cue: '背同頭輕貼牆，腰唔好刻意拱起。雙手沿牆慢慢向上，再循原路落返。唔好聳肩，亦唔使全程貼牆。',
         detail: {
           intro: '背同頭輕貼牆，腰唔好刻意拱起；雙手沿牆慢慢向上，再循原路落返。',
@@ -1177,7 +1162,6 @@
         track: 'neck',
         gifUrl: 'assets/img/prone-t.webp',
         compareUrl: 'assets/img/prone-t-compare.jpg',
-        readMore: 'https://sportsmedicine.tw/content/rehab/videos/prone-t-raise/',
         cue: '趴住，雙手向兩側成 T 字，輕輕提起。肩胛向後向下，頭頸放鬆望地，唔好抬頭或甩手。',
         detail: {
           intro: '趴住，雙手向兩側打開成 T 字，輕輕提起雙臂，肩胛向後向下，頭頸放鬆望地。',
@@ -1205,7 +1189,6 @@
         track: 'neck',
         gifUrl: 'assets/img/upper-trap-stretch.webp',
         compareUrl: 'assets/img/upper-trap-stretch-compare.jpg',
-        readMore: 'https://sportsmedicine.tw/content/rehab/videos/upper-trap-stretch/',
         cue: '坐穩，一邊耳向同側肩輕輕側。另一邊肩保持向下，唔好用力扳。手痺或頭暈就停。',
         detail: {
           intro: '坐穩，一邊耳向同側肩輕輕側過去，另一邊肩保持向下；可用手輕輕放喺頭側協助，唔好用力扳。',
@@ -1229,7 +1212,6 @@
         track: 'neck',
         gifUrl: 'assets/img/band-row.webp',
         compareUrl: 'assets/img/band-row-compare.jpg',
-        readMore: 'https://sportsmedicine.tw/content/rehab/videos/band-row/',
         cue: '先夾肩胛，再屈肘將手拉近身體，慢慢放返。唔好聳肩或大幅後仰。冇帶就改做肩胛後收。',
         detail: {
           intro: '握住固定喺前面嘅彈力帶，先夾肩胛，再屈肘將手拉近身體，慢慢放返。',
@@ -2336,9 +2318,6 @@
       if (isChinTuckExercise(locEx) && !detail.intro) {
         parts.push(guideBlock(t('guideChinExtraTitle'), t('guideChinExtraText')));
       }
-      if (isAllowedReadMore(locEx.readMore)) {
-        parts.push(`<p class="text-xs"><a class="font-bold text-sky-700 underline" href="${escapeHtml(locEx.readMore)}" target="_blank" rel="noopener noreferrer">${escapeHtml(t('guideReadMore'))}</a></p>`);
-      }
       parts.push(`<p class="text-[11px] leading-relaxed text-slate-500">${escapeHtml(getSafetyText())}</p>`);
       return parts.join('');
     }
@@ -2450,14 +2429,10 @@
         </article>
       `;
       }).join('');
-      const links = getOverviewLinks().map((link) => (
-        `<a class="font-bold text-sky-700 underline" href="${escapeHtml(link.href)}" target="_blank" rel="noopener noreferrer">${escapeHtml(link.label)}</a>`
-      )).join(' · ');
       body.innerHTML = `
         <p class="text-xs leading-relaxed text-slate-600">${escapeHtml(getSafetyText())}</p>
         <p class="text-xs leading-relaxed text-slate-600">${escapeHtml(t('neckLibNote'))}</p>
         <div class="space-y-2">${cards}</div>
-        <p class="text-[11px] leading-relaxed text-slate-500">${escapeHtml(t('neckLibExternal'))} ${links}</p>
       `;
     }
 
@@ -3064,7 +3039,6 @@
         if (src.i18nKey || src.key) exercise.i18nKey = src.i18nKey || src.key;
         if (src.compareUrl) exercise.compareUrl = src.compareUrl;
         if (src.detail) exercise.detail = cloneData(src.detail);
-        if (src.readMore) exercise.readMore = src.readMore;
         if (src.track) exercise.track = src.track;
         if (type === 'holds') {
           if (src.repLabels) exercise.repLabels = cloneData(src.repLabels);

@@ -46,25 +46,6 @@
     en: 'These routines are for general home exercise reference only—not a medical diagnosis or personalized medical advice, and not a substitute for physical therapy or a physician. Follow your clinician’s prescription if you have one. Discomfort during exercise should stay at or below 3/10 and settle within ~2 hours; otherwise reduce volume or stop. Stop and seek medical care if you experience numbness, radiating arm pain, weakness, or dizziness. These exercises do not promise changes to cervical curvature on X-ray.'
   };
 
-  const OVERVIEW_LINKS = {
-    'zh-HK': [
-      { href: 'https://sportsmedicine.tw/content/rehab/', label: '居家復健總覽' },
-      { href: 'https://sportsmedicine.tw/content/rehab/neck-pain/', label: '頸痛相關說明' }
-    ],
-    'zh-TW': [
-      { href: 'https://sportsmedicine.tw/content/rehab/', label: '居家復健總覽' },
-      { href: 'https://sportsmedicine.tw/content/rehab/neck-pain/', label: '頸痛相關說明' }
-    ],
-    'zh-CN': [
-      { href: 'https://sportsmedicine.tw/content/rehab/', label: '居家复健总览' },
-      { href: 'https://sportsmedicine.tw/content/rehab/neck-pain/', label: '颈痛相关说明' }
-    ],
-    en: [
-      { href: 'https://sportsmedicine.tw/content/rehab/', label: 'Home Rehab Overview (Chinese)' },
-      { href: 'https://sportsmedicine.tw/content/rehab/neck-pain/', label: 'Neck Pain Guide (Chinese)' }
-    ]
-  };
-
   const PROGRAMMES = {
     'zh-HK': {
       'prog-basic': {
@@ -1596,11 +1577,10 @@
       beforePracticeTitle: '練習之前',
       btnStartWorkout: 'START 開始運動',
       homeDisclaimerShort: '居家練習參考，唔係診斷，亦唔係個人化醫療建議。',
-      neckLibSummary: '頸肩背動作說明、可替換動作同延伸閱讀',
+      neckLibSummary: '頸肩背動作說明同可替換動作',
       expand: '展開',
       collapse: '收起',
       neckLibNote: '俯臥 Y 係之後先考慮嘅進階，而家呢個計劃唔做。俯臥 T 可以用嚟代替靠牆天使。彈力帶划船可選，預設唔放入主流程；冇帶就做肩胛後收。',
-      neckLibExternal: '延伸閱讀來自吳易澄醫師網站（sportsmedicine.tw），只係外出睇更多示範，唔係本頁內容。',
       // Customizer
       customTitle: '自訂運動組合',
       customSubtitle: '切換組合，直接編輯動作次序、次數、秒數或示範 GIF',
@@ -1747,7 +1727,6 @@
       guideCue: '提示',
       guideChinExtraTitle: '提醒',
       guideChinExtraText: '呢個係練習頭部位置同控制，唔保證改變頸椎弧度。',
-      guideReadMore: '延伸閱讀：吳易澄醫師示範',
       btnGotIt: '明白',
       fallbackDemoFail: '示範暫時載入唔到',
       // Dose format
@@ -1900,11 +1879,10 @@
       beforePracticeTitle: '練習之前',
       btnStartWorkout: 'START 開始運動',
       homeDisclaimerShort: '居家練習參考，並非診斷，也非個人化醫療建議。',
-      neckLibSummary: '頸肩背動作說明、可替換動作與延伸閱讀',
+      neckLibSummary: '頸肩背動作說明與可替換動作',
       expand: '展開',
       collapse: '收起',
       neckLibNote: '俯臥 Y 屬於後續進階動作，目前計畫暫不列入。俯臥 T 可用來替代靠牆天使。彈力帶划船為選做，預設不放入主流程；沒有彈力帶可改做肩胛後收。',
-      neckLibExternal: '延伸閱讀來自吳易澄醫師網站（sportsmedicine.tw），僅為外部參考示範，非本頁內容。',
       customTitle: '自訂運動組合',
       customSubtitle: '切換組合，直接編輯動作次序、次數、秒數或示範圖',
       btnNewProg: '+ 新增組合',
@@ -2047,7 +2025,6 @@
       guideCue: '提示',
       guideChinExtraTitle: '提醒',
       guideChinExtraText: '這是練習頭部位置與控制，不保證改變頸椎弧度。',
-      guideReadMore: '延伸閱讀：吳易澄醫師示範',
       btnGotIt: '明白',
       fallbackDemoFail: '示範暫時無法載入',
       doseSides: '每側 {hold} 秒 × {sets} {noun}',
@@ -2197,11 +2174,10 @@
       beforePracticeTitle: '练习之前',
       btnStartWorkout: 'START 开始运动',
       homeDisclaimerShort: '居家练习参考，并非诊断，也非个性化医疗建议。',
-      neckLibSummary: '颈肩背动作说明、可替换动作与延伸阅读',
+      neckLibSummary: '颈肩背动作说明与可替换动作',
       expand: '展开',
       collapse: '收起',
       neckLibNote: '俯卧 Y 属于后续进阶动作，目前计划暂不列入。俯卧 T 可用来替代靠墙天使。弹力带划船为选做，默认不放入主流程；没有弹力带可改做肩胛后收。',
-      neckLibExternal: '延伸阅读来自吴易澄医师网站（sportsmedicine.tw），仅为外部参考示范，非本页内容。',
       customTitle: '自定义运动组合',
       customSubtitle: '切换组合，直接编辑动作顺序、次数、秒数或示范图',
       btnNewProg: '+ 新增组合',
@@ -2344,7 +2320,6 @@
       guideCue: '提示',
       guideChinExtraTitle: '提醒',
       guideChinExtraText: '这是练习头部位置与控制，不保证改变颈椎曲度。',
-      guideReadMore: '延伸阅读：吴易澄医师示范',
       btnGotIt: '明白',
       fallbackDemoFail: '示范暂时无法加载',
       doseSides: '每侧 {hold} 秒 × {sets} {noun}',
@@ -2494,11 +2469,10 @@
       beforePracticeTitle: 'Before You Start',
       btnStartWorkout: 'START WORKOUT',
       homeDisclaimerShort: 'General home exercise reference only—not medical diagnosis or advice.',
-      neckLibSummary: 'Neck & Shoulder Exercise Guides, Swaps & Further Reading',
+      neckLibSummary: 'Neck & Shoulder Exercise Guides & Swaps',
       expand: 'Expand',
       collapse: 'Hide',
       neckLibNote: 'Prone Y is an advanced progression not included in this plan. Prone T can replace Wall Angels. Band Row is optional—use Scapular Squeeze if you have no band.',
-      neckLibExternal: 'External videos from Dr. Wu’s sportsmedicine.tw (Traditional Chinese, external site).',
       customTitle: 'Customize Programmes',
       customSubtitle: 'Switch routines and edit order, reps, hold time, sets, or demo images',
       btnNewProg: '+ New',
@@ -2641,7 +2615,6 @@
       guideCue: 'Cue',
       guideChinExtraTitle: 'Note',
       guideChinExtraText: 'Practices head alignment and control; does not promise cervical X-ray changes.',
-      guideReadMore: 'Further reading: Dr. Wu’s Demo (Chinese)',
       btnGotIt: 'Got it',
       fallbackDemoFail: 'Demo unavailable',
       doseSides: '{hold}s/side × {sets} {noun}',
@@ -2757,7 +2730,6 @@
     SUPPORTED_LANGS,
     LOCALES,
     SAFETY_TEXT,
-    OVERVIEW_LINKS,
     PROGRAMMES,
     EXERCISES,
     UI
