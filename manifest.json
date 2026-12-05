@@ -1,7 +1,8 @@
 {
+  "id": "./",
   "name": "每日動一動 DailyFit",
   "short_name": "DailyFit",
-  "description": "你的隨身運動與頸肩練習倒數教練",
+  "description": "免費、免登入、支援 4 語言與離線 PWA 的隨身居家運動與頸肩練習倒數教練。",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
@@ -9,23 +10,32 @@
   "background_color": "#ffffff",
   "theme_color": "#10b981",
   "lang": "zh-HK",
+  "dir": "ltr",
+  "categories": ["health", "fitness", "lifestyle"],
   "icons": [
     {
       "src": "assets/icons/icon-192.png",
       "sizes": "192x192",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
     },
     {
       "src": "assets/icons/icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     },
     {
       "src": "assets/icons/icon.svg",
       "sizes": "any",
-      "type": "image/svg+xml"
+      "type": "image/svg+xml",
+      "purpose": "any"
     }
   ]
 }
