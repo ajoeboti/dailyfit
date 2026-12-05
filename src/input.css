@@ -11,6 +11,20 @@ body {
   transition: background-color 0.2s ease, color 0.2s ease;
 }
 
+html.native-app,
+html.native-app body {
+  overscroll-behavior-y: none;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+html.native-app input,
+html.native-app textarea,
+html.native-app select {
+  -webkit-user-select: auto;
+  user-select: auto;
+}
+
 .tabular-nums {
   font-variant-numeric: tabular-nums;
 }

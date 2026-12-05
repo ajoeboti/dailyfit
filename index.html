@@ -2,7 +2,7 @@
 <html lang="zh-HK">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#10b981" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
@@ -1885,12 +1885,59 @@
       } catch (e) {}
     }
 
+    /* Capacitor Native Runtime Bridge (falls back seamlessly on Web / GitHub Pages) */
+    function isCapacitorNative() {
+      try {
+        return Boolean(
+          typeof window !== 'undefined' &&
+          window.Capacitor &&
+          typeof window.Capacitor.isNativePlatform === 'function' &&
+          window.Capacitor.isNativePlatform()
+        );
+      } catch (e) {
+        return false;
+      }
+    }
+
+    function getCapPlugin(name) {
+      try {
+        if (!isCapacitorNative()) return null;
+        return (window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins[name]) || null;
+      } catch (e) {
+        return null;
+      }
+    }
+
     function isHapticSupported() {
+      if (getCapPlugin('Haptics')) return true;
       return typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function';
     }
 
     function triggerHaptic(pattern) {
       if (!appState.hapticEnabled) return;
+      const capHaptics = getCapPlugin('Haptics');
+      if (capHaptics) {
+        try {
+          if (Array.isArray(pattern)) {
+            if (pattern.length >= 4 && typeof capHaptics.notification === 'function') {
+              Promise.resolve(capHaptics.notification({ type: 'SUCCESS' })).catch(() => {});
+            } else if (typeof capHaptics.impact === 'function') {
+              Promise.resolve(capHaptics.impact({ style: 'MEDIUM' })).catch(() => {});
+            } else if (typeof capHaptics.vibrate === 'function') {
+              Promise.resolve(capHaptics.vibrate({ duration: 80 })).catch(() => {});
+            }
+          } else {
+            const ms = Number(pattern) || 30;
+            if (typeof capHaptics.impact === 'function') {
+              const style = ms >= 75 ? 'HEAVY' : (ms >= 40 ? 'MEDIUM' : 'LIGHT');
+              Promise.resolve(capHaptics.impact({ style })).catch(() => {});
+            } else if (typeof capHaptics.vibrate === 'function') {
+              Promise.resolve(capHaptics.vibrate({ duration: ms })).catch(() => {});
+            }
+          }
+          return;
+        } catch (e) {}
+      }
       if (!isHapticSupported()) return;
       try {
         navigator.vibrate(pattern);
@@ -1968,7 +2015,12 @@
       });
     }
 
-    /* Multi-Language Voice Guidance (Web Speech API) */
+    /* Multi-Language Voice Guidance (Capacitor Native TTS + Web Speech API fallback) */
+    function isVoiceSupported() {
+      if (getCapPlugin('TextToSpeech')) return true;
+      return 'speechSynthesis' in window && typeof window.SpeechSynthesisUtterance === 'function';
+    }
+
     function pickVoiceForLang(langCode) {
       if (!('speechSynthesis' in window) || typeof window.speechSynthesis.getVoices !== 'function') return null;
       const voices = window.speechSynthesis.getVoices() || [];
@@ -1990,6 +2042,12 @@
     }
 
     function stopSpeech() {
+      const capTts = getCapPlugin('TextToSpeech');
+      if (capTts && typeof capTts.stop === 'function') {
+        try {
+          Promise.resolve(capTts.stop()).catch(() => {});
+        } catch (e) {}
+      }
       try {
         if ('speechSynthesis' in window && typeof window.speechSynthesis.cancel === 'function') {
           window.speechSynthesis.cancel();
@@ -1999,12 +2057,26 @@
 
     function speakCue(text) {
       if (!appState.voiceEnabled || !text) return;
+      const lang = getLang();
+      const locale = I18N.LOCALES[lang] || I18N.LOCALES['zh-HK'];
+      const capTts = getCapPlugin('TextToSpeech');
+      if (capTts && typeof capTts.speak === 'function') {
+        try {
+          Promise.resolve(capTts.speak({
+            text: String(text),
+            lang: locale.defaultSpeechLang || lang,
+            rate: lang === 'en' ? 1.0 : 1.05,
+            pitch: 1.0,
+            volume: 1.0,
+            queueStrategy: 0
+          })).catch(() => {});
+          return;
+        } catch (e) {}
+      }
       if (!('speechSynthesis' in window) || typeof window.SpeechSynthesisUtterance !== 'function') return;
       try {
         window.speechSynthesis.cancel();
         const utter = new window.SpeechSynthesisUtterance(String(text));
-        const lang = getLang();
-        const locale = I18N.LOCALES[lang] || I18N.LOCALES['zh-HK'];
         const voice = pickVoiceForLang(lang);
         if (voice) {
           utter.voice = voice;
@@ -2045,7 +2117,7 @@
     }
 
     function toggleVoice() {
-      if (!('speechSynthesis' in window) || typeof window.SpeechSynthesisUtterance !== 'function') {
+      if (!isVoiceSupported()) {
         showToast(t('toastVoiceUnsupported'), 'amber');
         return;
       }
@@ -2061,10 +2133,17 @@
       }
     }
 
-    /* Screen Wake Lock (Keep screen awake during active workouts) */
+    /* Screen Wake Lock (Capacitor KeepAwake + Web Wake Lock fallback) */
     let wakeLockSentinel = null;
 
     async function acquireWakeLock() {
+      const capKeepAwake = getCapPlugin('KeepAwake');
+      if (capKeepAwake && typeof capKeepAwake.keepAwake === 'function') {
+        try {
+          await capKeepAwake.keepAwake();
+          return;
+        } catch (e) {}
+      }
       try {
         if (!('wakeLock' in navigator) || !navigator.wakeLock || typeof navigator.wakeLock.request !== 'function') return;
         if (wakeLockSentinel && !wakeLockSentinel.released) return;
@@ -2084,6 +2163,12 @@
     }
 
     async function releaseWakeLock() {
+      const capKeepAwake = getCapPlugin('KeepAwake');
+      if (capKeepAwake && typeof capKeepAwake.allowSleep === 'function') {
+        try {
+          await capKeepAwake.allowSleep();
+        } catch (e) {}
+      }
       try {
         if (wakeLockSentinel) {
           const s = wakeLockSentinel;
@@ -2113,6 +2198,17 @@
       const themeMeta = document.querySelector && document.querySelector('meta[name="theme-color"]');
       if (themeMeta) {
         themeMeta.setAttribute('content', isDark ? '#0b1120' : '#10b981');
+      }
+      const capStatusBar = getCapPlugin('StatusBar');
+      if (capStatusBar) {
+        try {
+          if (typeof capStatusBar.setStyle === 'function') {
+            Promise.resolve(capStatusBar.setStyle({ style: isDark ? 'DARK' : 'LIGHT' })).catch(() => {});
+          }
+          if (typeof capStatusBar.setBackgroundColor === 'function') {
+            Promise.resolve(capStatusBar.setBackgroundColor({ color: isDark ? '#0b1120' : '#ffffff' })).catch(() => {});
+          }
+        } catch (e) {}
       }
 
       const icon = isDark ? '☀️' : '🌙';
@@ -3354,7 +3450,22 @@
 
       const statusEl = document.getElementById('notif-permission-status');
       if (statusEl) {
-        if ('Notification' in window) {
+        const capNotif = getCapPlugin('LocalNotifications');
+        if (capNotif && typeof capNotif.checkPermissions === 'function') {
+          Promise.resolve(capNotif.checkPermissions()).then((res) => {
+            const perm = res && res.display;
+            if (perm === 'granted') {
+              statusEl.textContent = t('notifGranted');
+              statusEl.className = 'text-[11px] text-emerald-600 font-medium';
+            } else if (perm === 'denied') {
+              statusEl.textContent = t('notifDenied');
+              statusEl.className = 'text-[11px] text-amber-600 font-medium';
+            } else {
+              statusEl.textContent = t('notifDefaultTip');
+              statusEl.className = 'text-[11px] text-slate-500 leading-relaxed';
+            }
+          }).catch(() => {});
+        } else if ('Notification' in window) {
           const perm = Notification.permission;
           if (perm === 'granted') {
             statusEl.textContent = t('notifGranted');
@@ -3399,11 +3510,78 @@
       }
     }
 
+    const NATIVE_REMINDER_NOTIF_ID = 1001;
+    const NATIVE_TEST_NOTIF_ID = 1002;
+    const NATIVE_REMINDER_CHANNEL_ID = 'dailyfit_reminder';
+
+    async function ensureNativeNotifChannel() {
+      const capNotif = getCapPlugin('LocalNotifications');
+      if (!capNotif || typeof capNotif.createChannel !== 'function') return;
+      try {
+        await capNotif.createChannel({
+          id: NATIVE_REMINDER_CHANNEL_ID,
+          name: 'DailyFit Daily Reminder',
+          description: 'Daily exercise & posture reminder notifications',
+          importance: 4,
+          visibility: 1,
+          vibration: true,
+          lights: true,
+          lightColor: '#10b981'
+        });
+      } catch (e) {}
+    }
+
+    async function syncNativeReminderSchedule(requestIfNeeded = false) {
+      const capNotif = getCapPlugin('LocalNotifications');
+      if (!capNotif) return false;
+      try {
+        await ensureNativeNotifChannel();
+        if (typeof capNotif.cancel === 'function') {
+          await capNotif.cancel({ notifications: [{ id: NATIVE_REMINDER_NOTIF_ID }] });
+        }
+        if (!appState.reminder || !appState.reminder.enabled) return true;
+
+        let perm = await capNotif.checkPermissions();
+        if ((!perm || perm.display !== 'granted') && requestIfNeeded && typeof capNotif.requestPermissions === 'function') {
+          perm = await capNotif.requestPermissions();
+        }
+        if (!perm || perm.display !== 'granted') return false;
+
+        const m = /^(\d{2}):(\d{2})$/.exec(String(appState.reminder.time || '19:30'));
+        const hour = m ? Math.min(23, Math.max(0, parseInt(m[1], 10))) : 19;
+        const minute = m ? Math.min(59, Math.max(0, parseInt(m[2], 10))) : 30;
+
+        await capNotif.schedule({
+          notifications: [{
+            id: NATIVE_REMINDER_NOTIF_ID,
+            title: t('notifTitle'),
+            body: t('notifBody'),
+            channelId: NATIVE_REMINDER_CHANNEL_ID,
+            smallIcon: 'ic_stat_dailyfit',
+            iconColor: '#10b981',
+            schedule: {
+              on: { hour, minute },
+              repeats: true,
+              allowWhileIdle: true
+            }
+          }]
+        });
+        return true;
+      } catch (e) {
+        return false;
+      }
+    }
+
     function saveReminderSettings() {
       appState.reminder.enabled = document.getElementById('reminder-enabled-toggle').checked;
       appState.reminder.time = document.getElementById('reminder-time-input').value;
       saveState();
       renderTodayView();
+      if (getCapPlugin('LocalNotifications')) {
+        syncNativeReminderSchedule(Boolean(appState.reminder.enabled)).then(() => {
+          renderStatsView();
+        }).catch(() => {});
+      }
       if (appState.reminder.enabled) {
         showToast(t('toastReminderOn', { time: appState.reminder.time }), 'sky');
       } else {
@@ -3412,6 +3590,24 @@
     }
 
     function requestNotificationPermission() {
+      const capNotif = getCapPlugin('LocalNotifications');
+      if (capNotif && typeof capNotif.requestPermissions === 'function') {
+        capNotif.requestPermissions().then((res) => {
+          const granted = res && res.display === 'granted';
+          if (granted && appState.reminder && appState.reminder.enabled) {
+            syncNativeReminderSchedule(false).catch(() => {});
+          }
+          renderStatsView();
+          if (granted) {
+            showToast(t('toastNotifGranted'));
+          } else {
+            showToast(t('toastNotifFallback'), 'sky');
+          }
+        }).catch(() => {
+          showToast(t('toastNotifFallback'), 'sky');
+        });
+        return;
+      }
       if (!('Notification' in window)) {
         showToast(t('toastNotifUnsupported'), 'sky');
         return;
@@ -3426,9 +3622,33 @@
       });
     }
 
-    function triggerTestReminder() {
+    async function triggerTestReminder() {
       playPhaseTransition();
       showToast(t('toastReminderFire'), 'sky');
+      const capNotif = getCapPlugin('LocalNotifications');
+      if (capNotif && typeof capNotif.schedule === 'function') {
+        try {
+          await ensureNativeNotifChannel();
+          let perm = await capNotif.checkPermissions();
+          if (!perm || perm.display !== 'granted') {
+            perm = await capNotif.requestPermissions();
+          }
+          if (perm && perm.display === 'granted') {
+            await capNotif.schedule({
+              notifications: [{
+                id: NATIVE_TEST_NOTIF_ID,
+                title: t('notifTitle'),
+                body: t('notifBody'),
+                channelId: NATIVE_REMINDER_CHANNEL_ID,
+                smallIcon: 'ic_stat_dailyfit',
+                iconColor: '#10b981',
+                schedule: { at: new Date(Date.now() + 800), allowWhileIdle: true }
+              }]
+            });
+          }
+        } catch (e) {}
+        return;
+      }
       if ('Notification' in window && Notification.permission === 'granted') {
         try {
           new Notification(t('notifTitle'), {
@@ -3607,6 +3827,7 @@
 
     setInterval(() => {
       if (!appState.reminder.enabled) return;
+      if (getCapPlugin('LocalNotifications')) return;
       const now = new Date();
       const hh = String(now.getHours()).padStart(2, '0');
       const mm = String(now.getMinutes()).padStart(2, '0');
@@ -4538,12 +4759,69 @@
       });
     }
 
+    function blobToBase64Data(blob) {
+      return new Promise((resolve) => {
+        try {
+          const reader = new FileReader();
+          reader.onloadend = () => {
+            const str = String(reader.result || '');
+            const idx = str.indexOf(',');
+            resolve(idx >= 0 ? str.slice(idx + 1) : str);
+          };
+          reader.onerror = () => resolve(null);
+          reader.readAsDataURL(blob);
+        } catch (e) {
+          resolve(null);
+        }
+      });
+    }
+
     async function shareWorkoutCheckin() {
       const summary = getActiveCompletedSummary();
       const shareText = buildCheckinShareText(summary);
       const shareUrl = getShareUrl();
       const filename = `dailyfit-checkin-${summary.date}.png`;
       const blob = await renderCheckinCardBlob(summary);
+
+      // 0. Capacitor Native Android/iOS Share Sheet (with local cached PNG image)
+      const capShare = getCapPlugin('Share');
+      if (capShare && typeof capShare.share === 'function') {
+        try {
+          const capFs = getCapPlugin('Filesystem');
+          let fileUri = null;
+          if (blob && capFs && typeof capFs.writeFile === 'function' && typeof capFs.getUri === 'function') {
+            const base64 = await blobToBase64Data(blob);
+            if (base64) {
+              await capFs.writeFile({
+                path: filename,
+                data: base64,
+                directory: 'CACHE'
+              });
+              const uriRes = await capFs.getUri({
+                path: filename,
+                directory: 'CACHE'
+              });
+              if (uriRes && uriRes.uri) fileUri = uriRes.uri;
+            }
+          }
+          const shareOpts = {
+            title: t('shareCardHeadline'),
+            text: shareText,
+            dialogTitle: t('shareCardHeadline')
+          };
+          if (fileUri) {
+            shareOpts.files = [fileUri];
+          } else {
+            shareOpts.url = shareUrl;
+          }
+          await capShare.share(shareOpts);
+          showToast(t('toastShareShared'));
+          return;
+        } catch (err) {
+          const msg = String((err && err.message) || err || '').toLowerCase();
+          if (msg.includes('cancel') || msg.includes('abort')) return;
+        }
+      }
 
       // 1. Mobile native share sheet with PNG card image (Web Share Level 2)
       if (blob && typeof navigator !== 'undefined' && typeof navigator.share === 'function' && typeof File === 'function') {
@@ -4693,8 +4971,17 @@
 
     function renderInstallUi() {
       const banner = document.getElementById('pwa-install-banner');
+      const card = document.getElementById('pwa-install-card');
       const statsBtn = document.getElementById('btn-stats-install-pwa');
       const statusEl = document.getElementById('pwa-install-status-text');
+
+      if (isCapacitorNative()) {
+        if (banner) banner.classList.add('hidden');
+        if (card) card.classList.add('hidden');
+        return;
+      }
+      if (card) card.classList.remove('hidden');
+
       const installed = isStandalonePwa();
       const canPrompt = Boolean(deferredInstallPrompt) && !installed;
 
@@ -4746,6 +5033,74 @@
       renderInstallUi();
     }
 
+    let lastBackPressAt = 0;
+
+    function handleNativeBackButton() {
+      const quitModal = document.getElementById('quit-confirm-modal');
+      if (quitModal && !quitModal.classList.contains('hidden')) {
+        hideQuitModal();
+        return;
+      }
+      const guideModal = document.getElementById('guide-modal');
+      if (guideModal && !guideModal.classList.contains('hidden')) {
+        closeGuideModal();
+        return;
+      }
+      const overlay = document.getElementById('workout-overlay');
+      if (overlay && !overlay.classList.contains('hidden')) {
+        const completion = document.getElementById('completion-screen');
+        if (completion && !completion.classList.contains('hidden')) {
+          closeWorkoutOverlay();
+        } else {
+          confirmQuitWorkout();
+        }
+        return;
+      }
+      const viewToday = document.getElementById('view-today');
+      if (viewToday && viewToday.classList.contains('hidden')) {
+        switchTab('today');
+        return;
+      }
+      const now = Date.now();
+      if (now - lastBackPressAt < 2000) {
+        const capApp = getCapPlugin('App');
+        if (capApp && typeof capApp.exitApp === 'function') {
+          capApp.exitApp();
+        }
+      } else {
+        lastBackPressAt = now;
+        showToast(t('toastPressBackAgain'), 'sky');
+      }
+    }
+
+    function initCapacitorNativeBridge() {
+      if (!isCapacitorNative()) return;
+      if (document.documentElement) {
+        document.documentElement.classList.add('native-app');
+      }
+      const capApp = getCapPlugin('App');
+      if (capApp && typeof capApp.addListener === 'function') {
+        try {
+          capApp.addListener('backButton', () => {
+            handleNativeBackButton();
+          });
+        } catch (e) {}
+      }
+      if (getCapPlugin('LocalNotifications')) {
+        ensureNativeNotifChannel().then(() => {
+          if (appState.reminder && appState.reminder.enabled) {
+            syncNativeReminderSchedule(false).catch(() => {});
+          }
+        }).catch(() => {});
+      }
+      const capSplash = getCapPlugin('SplashScreen');
+      if (capSplash && typeof capSplash.hide === 'function') {
+        setTimeout(() => {
+          Promise.resolve(capSplash.hide()).catch(() => {});
+        }, 120);
+      }
+    }
+
     window.addEventListener('beforeinstallprompt', (e) => {
       if (e && typeof e.preventDefault === 'function') e.preventDefault();
       deferredInstallPrompt = e;
@@ -4793,7 +5148,8 @@
       }
       renderTodayView();
       renderInstallUi();
-      if ('serviceWorker' in navigator && typeof location !== 'undefined' && /^https?:$/i.test(location.protocol)) {
+      initCapacitorNativeBridge();
+      if (!isCapacitorNative() && 'serviceWorker' in navigator && typeof location !== 'undefined' && /^https?:$/i.test(location.protocol)) {
         navigator.serviceWorker.register('./sw.js').catch(() => {});
       }
     });

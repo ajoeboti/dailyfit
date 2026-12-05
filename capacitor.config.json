@@ -1,0 +1,29 @@
+{
+  "appId": "io.github.ajoeboti.dailyfit",
+  "appName": "DailyFit",
+  "webDir": "www",
+  "android": {
+    "backgroundColor": "#ffffff",
+    "allowMixedContent": false,
+    "adjustMarginsForEdgeToEdge": "auto"
+  },
+  "plugins": {
+    "SplashScreen": {
+      "launchShowDuration": 800,
+      "launchAutoHide": true,
+      "launchFadeOutDuration": 250,
+      "backgroundColor": "#10b981",
+      "androidScaleType": "CENTER_INSIDE",
+      "showSpinner": false
+    },
+    "StatusBar": {
+      "overlaysWebView": false,
+      "backgroundColor": "#ffffff",
+      "style": "LIGHT"
+    },
+    "LocalNotifications": {
+      "smallIcon": "ic_stat_dailyfit",
+      "iconColor": "#10b981"
+    }
+  }
+}
