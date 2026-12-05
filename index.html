@@ -305,8 +305,8 @@
           ⚡
         </div>
         <div>
-          <h1 class="text-base font-extrabold tracking-tight leading-tight text-slate-900">每日動一動 <span class="text-emerald-600">DailyFit</span></h1>
-          <p id="header-date" class="text-[11px] text-slate-500 font-medium">今日任務準備就緒</p>
+          <h1 class="text-base font-extrabold tracking-tight leading-tight text-slate-900"><span data-i18n="brandPrefix">每日動一動 </span><span class="text-emerald-600">DailyFit</span></h1>
+          <p id="header-date" class="text-[11px] text-slate-500 font-medium" data-i18n="headerReady">今日任務準備就緒</p>
         </div>
       </div>
 
@@ -316,7 +316,7 @@
           <span id="theme-icon" class="text-base">🌙</span>
         </button>
         <!-- Voice Guidance Toggle -->
-        <button id="btn-voice-toggle" type="button" onclick="toggleVoice()" title="開關廣東話語音提示" class="p-2 rounded-xl bg-slate-100 border border-slate-200 text-slate-500 hover:bg-slate-200 active:scale-95 transition">
+        <button id="btn-voice-toggle" type="button" onclick="toggleVoice()" title="開關語音提示" class="p-2 rounded-xl bg-slate-100 border border-slate-200 text-slate-500 hover:bg-slate-200 active:scale-95 transition">
           <span id="voice-icon" class="text-base">🗣️</span>
         </button>
         <!-- Sound Toggle -->
@@ -326,7 +326,7 @@
         <!-- Streak Badge -->
         <div onclick="switchTab('stats')" class="cursor-pointer flex items-center gap-1 px-2.5 sm:px-3 py-1.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-700 font-bold text-xs shadow-sm active:scale-95 transition">
           <span>🔥</span>
-          <span><span class="hidden sm:inline">連續 </span><span id="header-streak" class="tabular-nums text-sm font-black">0</span> 天</span>
+          <span><span class="hidden sm:inline" data-i18n="streakPrefix">連續 </span><span id="header-streak" class="tabular-nums text-sm font-black">0</span><span data-i18n="streakUnit"> 天</span></span>
         </div>
       </div>
     </header>
@@ -339,27 +339,27 @@
         <div class="flex items-center gap-3">
           <div class="w-8 h-8 rounded-lg bg-sky-100 text-sky-600 flex items-center justify-center text-base">⏰</div>
           <div>
-            <div class="text-xs text-slate-500">每日運動提醒</div>
-            <div id="today-reminder-label" class="text-sm font-bold text-slate-800">未設定提醒時間</div>
+            <div class="text-xs text-slate-500" data-i18n="reminderTitle">每日運動提醒</div>
+            <div id="today-reminder-label" class="text-sm font-bold text-slate-800" data-i18n="reminderUnset">未開啟每日提醒</div>
           </div>
         </div>
-        <button onclick="switchTab('stats')" class="text-xs font-bold px-3 py-1.5 rounded-xl bg-white border border-slate-200 hover:bg-slate-100 text-slate-700 shadow-sm transition">
+        <button onclick="switchTab('stats')" data-i18n="btnSettings" class="text-xs font-bold px-3 py-1.5 rounded-xl bg-white border border-slate-200 hover:bg-slate-100 text-slate-700 shadow-sm transition">
           設定
         </button>
       </div>
 
       <!-- Weekday suggestion: hint only, does not overwrite the saved programme -->
       <div id="weekday-plan" class="rounded-2xl border border-sky-200 bg-sky-50 px-4 py-3">
-        <p id="weekday-plan-text" class="text-sm font-semibold text-sky-950 leading-relaxed">今日建議</p>
+        <p id="weekday-plan-text" class="text-sm font-semibold text-sky-950 leading-relaxed"></p>
         <button id="weekday-plan-btn" type="button" class="hidden mt-2 px-3 py-1.5 rounded-xl bg-white border border-sky-200 text-sky-800 text-xs font-bold hover:bg-sky-100"></button>
       </div>
 
       <!-- Programme Selector Pills -->
       <div>
         <div class="flex items-center justify-between mb-2.5">
-          <h2 class="text-xs font-bold uppercase tracking-wider text-slate-500">選擇今日運動組合 (Programme)</h2>
+          <h2 class="text-xs font-bold uppercase tracking-wider text-slate-500" data-i18n="selectProgrammeTitle">選擇今日運動組合 (Programme)</h2>
           <button onclick="switchTab('custom')" class="text-xs font-bold text-emerald-600 hover:text-emerald-700 flex items-center gap-1">
-            <span>✏️ 自訂 / 修改</span>
+            <span data-i18n="btnEditCustom">✏️ 自訂 / 修改</span>
           </button>
         </div>
         <div id="programme-pills" class="flex gap-2 overflow-x-auto pb-1">
@@ -375,22 +375,22 @@
               ● 今日待完成
             </span>
             <h3 id="selected-prog-name" class="text-2xl font-black tracking-tight text-slate-900">日常體態修正 & 燃脂</h3>
-            <p id="selected-prog-desc" class="text-xs text-slate-500 mt-1">收下巴（每次停 3 秒）＋跳高及平板支撐。練習頭部位置，唔保證改變頸椎弧度。</p>
+            <p id="selected-prog-desc" class="text-xs text-slate-500 mt-1"></p>
           </div>
         </div>
 
         <!-- Quick Summary Metrics -->
         <div class="grid grid-cols-3 gap-2.5 mb-5">
           <div class="bg-slate-50 border border-slate-200/80 rounded-2xl p-3 text-center">
-            <div class="text-[11px] text-slate-500 font-medium">預計時間</div>
+            <div class="text-[11px] text-slate-500 font-medium" data-i18n="metricDuration">預計時間</div>
             <div id="summary-duration" class="text-base font-extrabold text-slate-900 tabular-nums mt-0.5">~3 分鐘</div>
           </div>
           <div class="bg-slate-50 border border-slate-200/80 rounded-2xl p-3 text-center">
-            <div class="text-[11px] text-slate-500 font-medium">動作項目</div>
+            <div class="text-[11px] text-slate-500 font-medium" data-i18n="metricExercises">動作項目</div>
             <div id="summary-exercises" class="text-base font-extrabold text-emerald-600 tabular-nums mt-0.5">3 個</div>
           </div>
           <div class="bg-slate-50 border border-slate-200/80 rounded-2xl p-3 text-center">
-            <div class="text-[11px] text-slate-500 font-medium">總組數</div>
+            <div class="text-[11px] text-slate-500 font-medium" data-i18n="metricSets">總組數</div>
             <div id="summary-sets" class="text-base font-extrabold text-sky-600 tabular-nums mt-0.5">8 組</div>
           </div>
         </div>
@@ -404,57 +404,66 @@
         <div id="rep-pace-card" class="bg-slate-50 border border-slate-200 rounded-2xl px-3.5 py-2.5 mb-4">
           <div class="flex items-center justify-between gap-3">
             <div class="text-xs text-slate-700 font-semibold">
-              計次動作節奏 <span class="text-slate-400 font-normal">(自動倒數速度)</span>
+              <span data-i18n="repPaceTitle">計次動作節奏 </span><span class="text-slate-400 font-normal" data-i18n="repPaceSub">(自動倒數速度)</span>
             </div>
             <select id="rep-pace-select" onchange="updateRepPace(this.value)" class="bg-white text-xs font-bold text-slate-800 rounded-xl px-2.5 py-1.5 border border-slate-300 focus:outline-none focus:border-emerald-500">
-              <option value="1.5">快節奏 (1.5秒/下)</option>
-              <option value="2.0" selected>標準節奏 (2.0秒/下)</option>
-              <option value="2.8">慢速標準 (2.8秒/下)</option>
+              <option value="1.5" data-i18n="repPaceFast">快節奏 (1.5秒/下)</option>
+              <option value="2.0" selected data-i18n="repPaceStd">標準節奏 (2.0秒/下)</option>
+              <option value="2.8" data-i18n="repPaceSlow">慢速標準 (2.8秒/下)</option>
             </select>
           </div>
-          <p class="text-[11px] text-slate-500 mt-1.5 leading-relaxed">跳高、深蹲呢類計次先用上面節奏。有「每次停幾秒」或者自己節奏嘅動作，會跟該動作嘅秒數。</p>
+          <p class="text-[11px] text-slate-500 mt-1.5 leading-relaxed" data-i18n="repPaceHint">跳高、深蹲呢類計次先用上面節奏。有「每次停幾秒」或者自己節奏嘅動作，會跟該動作嘅秒數。</p>
         </div>
 
         <div id="neck-safety" class="hidden mb-4 rounded-2xl border border-slate-200 bg-slate-50 px-3.5 py-3 text-xs leading-relaxed text-slate-600">
-          <div class="font-bold text-slate-800 mb-1">練習之前</div>
+          <div class="font-bold text-slate-800 mb-1" data-i18n="beforePracticeTitle">練習之前</div>
           <p id="neck-safety-text"></p>
         </div>
 
         <!-- BIG START BUTTON -->
         <button id="btn-start-workout" onclick="startWorkoutSession()" class="w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-emerald-500 via-emerald-600 to-teal-600 hover:brightness-105 active:scale-[0.98] text-white font-black text-xl tracking-wide shadow-lg shadow-emerald-600/25 flex items-center justify-center gap-3 transition-all">
-          <span>START 開始運動</span>
+          <span data-i18n="btnStartWorkout">START 開始運動</span>
           <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
         </button>
       </section>
 
       <section class="rounded-3xl border border-slate-200 bg-white p-4 shadow-sm space-y-3">
-        <p class="text-xs leading-relaxed text-slate-600">居家練習參考，唔係診斷，亦唔係個人化醫療建議。</p>
+        <p class="text-xs leading-relaxed text-slate-600" data-i18n="homeDisclaimerShort">居家練習參考，唔係診斷，亦唔係個人化醫療建議。</p>
         <details id="neck-library" class="group">
           <summary class="cursor-pointer text-sm font-extrabold text-slate-900 list-none flex items-center justify-between gap-3">
-            <span>頸肩背動作說明、可替換動作同延伸閱讀</span>
-            <span class="text-slate-400 text-xs font-bold group-open:hidden">展開</span>
-            <span class="text-slate-400 text-xs font-bold hidden group-open:inline">收起</span>
+            <span data-i18n="neckLibSummary">頸肩背動作說明、可替換動作同延伸閱讀</span>
+            <span class="text-slate-400 text-xs font-bold group-open:hidden" data-i18n="expand">展開</span>
+            <span class="text-slate-400 text-xs font-bold hidden group-open:inline" data-i18n="collapse">收起</span>
           </summary>
           <div id="neck-library-body" class="mt-3 space-y-3"></div>
         </details>
       </section>
+
+      <!-- Compact Quick Language Switcher -->
+      <div id="today-lang-bar" class="flex items-center justify-center gap-1.5 pt-1 pb-2 text-xs">
+        <span class="text-slate-400">🌐</span>
+        <button type="button" data-lang-quick="zh-HK" onclick="setLanguage('zh-HK')" class="px-2.5 py-1 rounded-lg border text-[11px] font-bold transition">廣東話</button>
+        <button type="button" data-lang-quick="zh-TW" onclick="setLanguage('zh-TW')" class="px-2.5 py-1 rounded-lg border text-[11px] font-bold transition">繁體</button>
+        <button type="button" data-lang-quick="zh-CN" onclick="setLanguage('zh-CN')" class="px-2.5 py-1 rounded-lg border text-[11px] font-bold transition">简体</button>
+        <button type="button" data-lang-quick="en" onclick="setLanguage('en')" class="px-2.5 py-1 rounded-lg border text-[11px] font-bold transition">EN</button>
+      </div>
     </main>
 
     <!-- TAB 2: CUSTOMIZE PROGRAMME / LIBRARY (自訂組合) -->
     <main id="view-custom" class="hidden flex-1 px-4 pt-5 space-y-5">
       <div class="flex items-center justify-between">
         <div>
-          <h2 class="text-xl font-black text-slate-900">自訂運動組合</h2>
-          <p class="text-xs text-slate-500 mt-0.5">切換組合，直接編輯動作次序、次數、秒數或示範 GIF</p>
+          <h2 class="text-xl font-black text-slate-900" data-i18n="customTitle">自訂運動組合</h2>
+          <p class="text-xs text-slate-500 mt-0.5" data-i18n="customSubtitle">切換組合，直接編輯動作次序、次數、秒數或示範 GIF</p>
         </div>
-        <button type="button" onclick="createNewProgramme()" class="px-3 py-2 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-bold hover:bg-emerald-100 transition">
+        <button type="button" onclick="createNewProgramme()" data-i18n="btnNewProg" class="px-3 py-2 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-bold hover:bg-emerald-100 transition shrink-0">
           + 新增組合
         </button>
       </div>
 
       <!-- Programme Switcher Pills in Customizer -->
       <div>
-        <div class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">選擇要編輯的組合</div>
+        <div class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2" data-i18n="customSelectProg">選擇要編輯的組合</div>
         <div id="custom-programme-pills" class="flex gap-2 overflow-x-auto pb-1">
           <!-- Populated by JS -->
         </div>
@@ -463,25 +472,25 @@
       <!-- Select Programme to Edit -->
       <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 space-y-3">
         <div>
-          <label class="block text-xs font-bold text-slate-600 mb-1.5">正在編輯的組合名稱</label>
+          <label class="block text-xs font-bold text-slate-600 mb-1.5" data-i18n="customProgNameLabel">正在編輯的組合名稱</label>
           <div class="flex gap-2">
-            <input id="edit-prog-name" type="text" oninput="renameCurrentProgramme(this.value)" class="flex-1 bg-white border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm font-bold text-slate-900 focus:outline-none focus:border-emerald-500" placeholder="輸入組合名稱..." />
-            <button id="btn-delete-prog" type="button" onclick="deleteCurrentProgramme()" class="px-3.5 py-2.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-600 text-xs font-bold hover:bg-rose-100 transition">
+            <input id="edit-prog-name" type="text" oninput="renameCurrentProgramme(this.value)" data-i18n-placeholder="customProgNamePlaceholder" class="flex-1 bg-white border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm font-bold text-slate-900 focus:outline-none focus:border-emerald-500" placeholder="輸入組合名稱..." />
+            <button id="btn-delete-prog" type="button" onclick="deleteCurrentProgramme()" data-i18n="btnDelete" class="px-3.5 py-2.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-600 text-xs font-bold hover:bg-rose-100 transition">
               刪除
             </button>
           </div>
         </div>
         <div>
-          <label class="block text-xs font-bold text-slate-600 mb-1">組合簡介 (選填)</label>
-          <input id="edit-prog-desc" type="text" oninput="updateCurrentProgrammeDesc(this.value)" class="w-full bg-white border border-slate-300 rounded-xl px-3.5 py-2 text-xs text-slate-800 focus:outline-none focus:border-emerald-500" placeholder="簡短備註呢個組合嘅用途或時間..." />
+          <label class="block text-xs font-bold text-slate-600 mb-1" data-i18n="customProgDescLabel">組合簡介 (選填)</label>
+          <input id="edit-prog-desc" type="text" oninput="updateCurrentProgrammeDesc(this.value)" data-i18n-placeholder="customProgDescPlaceholder" class="w-full bg-white border border-slate-300 rounded-xl px-3.5 py-2 text-xs text-slate-800 focus:outline-none focus:border-emerald-500" placeholder="簡短備註呢個組合嘅用途或時間..." />
         </div>
       </div>
 
       <!-- Current Programme Exercises (Reorderable) -->
       <div class="space-y-2.5">
         <div class="flex items-center justify-between">
-          <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500">組合內動作列表 (可調整次序)</h3>
-          <button onclick="resetDefaultProgrammes()" title="還原預設運動組合，保留你另外新增嘅組合同打卡紀錄" class="text-[11px] text-slate-500 hover:text-slate-800 underline">還原預設組合</button>
+          <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500" data-i18n="customExListTitle">組合內動作列表 (可調整次序)</h3>
+          <button type="button" onclick="resetDefaultProgrammes()" data-i18n="btnResetDefaults" class="text-[11px] text-slate-500 hover:text-slate-800 underline">還原預設組合</button>
         </div>
         <div id="custom-exercise-list" class="space-y-2.5">
           <!-- Populated by JS -->
@@ -491,65 +500,65 @@
       <!-- Add New Exercise Form -->
       <form onsubmit="handleAddExercise(event)" class="bg-slate-50 border border-slate-200 rounded-3xl p-4 space-y-3.5">
         <h3 class="text-sm font-extrabold text-slate-900 flex items-center gap-2">
-          <span class="text-emerald-600">➕</span> 加入新動作到此組合
+          <span class="text-emerald-600">➕</span> <span data-i18n="addExTitle">加入新動作到此組合</span>
         </h3>
 
         <!-- Quick Presets Chips -->
         <div>
-          <div class="text-[11px] text-slate-500 mb-1.5">快速點選常見動作：</div>
+          <div class="text-[11px] text-slate-500 mb-1.5" data-i18n="quickPresetsLabel">快速點選常見動作：</div>
           <div id="preset-chip-row" class="flex flex-wrap gap-1.5"></div>
           <p id="preset-dose-note" class="text-[11px] text-slate-500 mt-1.5 leading-relaxed"></p>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
-            <label class="block text-xs text-slate-600 font-semibold mb-1">動作名稱</label>
-            <input id="new-ex-name" type="text" required placeholder="例如：收下巴 Chin Tuck" class="w-full bg-white border border-slate-300 rounded-xl px-3 py-2 text-sm text-slate-900 focus:outline-none focus:border-emerald-500" />
+            <label class="block text-xs text-slate-600 font-semibold mb-1" data-i18n="labelExName">動作名稱</label>
+            <input id="new-ex-name" type="text" required data-i18n-placeholder="newExNamePlaceholder" placeholder="例如：收下巴 Chin Tuck" class="w-full bg-white border border-slate-300 rounded-xl px-3 py-2 text-sm text-slate-900 focus:outline-none focus:border-emerald-500" />
           </div>
           <div>
-            <label class="block text-xs text-slate-600 font-semibold mb-1">計算方式</label>
+            <label class="block text-xs text-slate-600 font-semibold mb-1" data-i18n="labelCalcType">計算方式</label>
             <select id="new-ex-type" onchange="updateNewExUnitLabel()" class="w-full bg-white border border-slate-300 rounded-xl px-3 py-2 text-sm text-slate-900 focus:outline-none focus:border-emerald-500">
-              <option value="time">計時間 (秒)</option>
-              <option value="reps">計次數 (下)</option>
-              <option value="holds">次數＋每次停留 (秒)</option>
+              <option value="time" data-i18n="typeTime">計時間 (秒)</option>
+              <option value="reps" data-i18n="typeReps">計次數 (下)</option>
+              <option value="holds" data-i18n="typeHolds">次數＋每次停留 (秒)</option>
             </select>
           </div>
         </div>
 
         <div class="grid grid-cols-3 gap-2.5">
           <div>
-            <label id="new-ex-val-label" class="block text-xs text-slate-600 font-semibold mb-1">時間 (秒)</label>
+            <label id="new-ex-val-label" class="block text-xs text-slate-600 font-semibold mb-1" data-i18n="unitTime">時間 (秒)</label>
             <input id="new-ex-val" type="number" min="1" max="300" value="3" required class="w-full bg-white border border-slate-300 rounded-xl px-3 py-2 text-sm font-bold text-slate-900 tabular-nums focus:outline-none focus:border-emerald-500" />
           </div>
           <div>
-            <label class="block text-xs text-slate-600 font-semibold mb-1">組數 (組)</label>
+            <label class="block text-xs text-slate-600 font-semibold mb-1" data-i18n="labelSets">組數 (組)</label>
             <input id="new-ex-sets" type="number" min="1" max="20" value="3" required class="w-full bg-white border border-slate-300 rounded-xl px-3 py-2 text-sm font-bold text-slate-900 tabular-nums focus:outline-none focus:border-emerald-500" />
           </div>
           <div>
-            <label class="block text-xs text-slate-600 font-semibold mb-1">組間休息 (秒)</label>
+            <label class="block text-xs text-slate-600 font-semibold mb-1" data-i18n="labelRest">組間休息 (秒)</label>
             <input id="new-ex-rest" type="number" min="3" max="180" value="10" required class="w-full bg-white border border-slate-300 rounded-xl px-3 py-2 text-sm font-bold text-slate-900 tabular-nums focus:outline-none focus:border-emerald-500" />
           </div>
         </div>
 
         <div id="new-ex-hold-wrap" class="hidden">
-          <label class="block text-xs text-slate-600 font-semibold mb-1">每次停留 (秒)</label>
+          <label class="block text-xs text-slate-600 font-semibold mb-1" data-i18n="labelHoldSec">每次停留 (秒)</label>
           <input id="new-ex-hold" type="number" min="1" max="120" value="5" class="w-full bg-white border border-slate-300 rounded-xl px-3 py-2 text-sm font-bold text-slate-900 tabular-nums focus:outline-none focus:border-emerald-500" />
         </div>
 
         <div>
-          <label class="block text-xs text-slate-600 font-semibold mb-1">動作提示 (選填)</label>
-          <input id="new-ex-cue" type="text" placeholder="例如：頭水平向後收，向前望，唔好低頭或仰頭" class="w-full bg-white border border-slate-300 rounded-xl px-3 py-2 text-xs text-slate-800 focus:outline-none focus:border-emerald-500" />
+          <label class="block text-xs text-slate-600 font-semibold mb-1" data-i18n="labelCueOpt">動作提示 (選填)</label>
+          <input id="new-ex-cue" type="text" data-i18n-placeholder="newExCuePlaceholder" placeholder="例如：頭水平向後收，向前望，唔好低頭或仰頭" class="w-full bg-white border border-slate-300 rounded-xl px-3 py-2 text-xs text-slate-800 focus:outline-none focus:border-emerald-500" />
         </div>
 
         <!-- Optional Custom GIF / Image Upload -->
         <div>
-          <label class="block text-xs text-slate-600 font-semibold mb-1">示範 GIF / 圖片 (選填，支援上傳本機 GIF)</label>
+          <label class="block text-xs text-slate-600 font-semibold mb-1" data-i18n="labelUploadGif">示範 GIF / 圖片 (選填，支援上傳本機 GIF)</label>
           <input id="new-ex-file" type="file" accept="image/*" onchange="handleCustomGifUpload(event)" class="block w-full text-xs text-slate-500 file:mr-3 file:py-1.5 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-emerald-50 file:text-emerald-700 hover:file:bg-emerald-100" />
           <input type="hidden" id="new-ex-gif-url" value="" />
           <input type="hidden" id="new-ex-anim" value="chintuck" />
         </div>
 
-        <button type="submit" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-sm shadow-md shadow-emerald-600/20 transition active:scale-[0.99]">
+        <button type="submit" data-i18n="btnAddExercise" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-sm shadow-md shadow-emerald-600/20 transition active:scale-[0.99]">
           加入動作
         </button>
       </form>
@@ -563,18 +572,18 @@
         <div class="bg-amber-50 border border-amber-200 rounded-2xl p-3.5 text-center">
           <div class="text-lg">🔥</div>
           <div id="stat-streak" class="text-2xl font-black text-amber-600 tabular-nums mt-0.5">0</div>
-          <div class="text-[11px] text-amber-800/80 font-semibold">連續打卡 (天)</div>
-          <div class="text-[10px] text-amber-700/80 font-medium mt-0.5">🛡️ 週日免斷簽</div>
+          <div class="text-[11px] text-amber-800/80 font-semibold" data-i18n="statStreakLabel">連續打卡 (天)</div>
+          <div class="text-[10px] text-amber-700/80 font-medium mt-0.5" data-i18n="statSundayBadge">🛡️ 週日免斷簽</div>
         </div>
         <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3.5 text-center">
           <div class="text-lg">✅</div>
           <div id="stat-total-workouts" class="text-2xl font-black text-emerald-600 tabular-nums mt-0.5">0</div>
-          <div class="text-[11px] text-slate-600 font-semibold">累計完成次數</div>
+          <div class="text-[11px] text-slate-600 font-semibold" data-i18n="statTotalWorkouts">累計完成次數</div>
         </div>
         <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3.5 text-center">
           <div class="text-lg">⏱️</div>
           <div id="stat-total-mins" class="text-2xl font-black text-sky-600 tabular-nums mt-0.5">0</div>
-          <div class="text-[11px] text-slate-600 font-semibold">累計運動 (分鐘)</div>
+          <div class="text-[11px] text-slate-600 font-semibold" data-i18n="statTotalMins">累計運動 (分鐘)</div>
         </div>
       </div>
 
@@ -582,10 +591,10 @@
       <section class="bg-white border border-slate-200 rounded-3xl p-4 shadow-sm">
         <div class="flex items-center justify-between mb-4">
           <div>
-            <h3 class="text-sm font-extrabold text-slate-900">每週運動統計</h3>
-            <p class="text-[11px] text-slate-500">過去 7 日完成組數與打卡紀錄</p>
+            <h3 class="text-sm font-extrabold text-slate-900" data-i18n="weeklyTitle">每週運動統計</h3>
+            <p class="text-[11px] text-slate-500" data-i18n="weeklySubtitle">過去 7 日完成組數與打卡紀錄</p>
           </div>
-          <span class="text-xs font-bold px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200">本週活躍</span>
+          <span class="text-xs font-bold px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200" data-i18n="weeklyBadge">本週活躍</span>
         </div>
         <div id="weekly-chart" class="grid grid-cols-7 gap-2 items-end h-36 pt-4 px-1">
           <!-- Populated by JS -->
@@ -596,17 +605,17 @@
       <section class="bg-white border border-slate-200 rounded-3xl p-4 space-y-3 shadow-sm">
         <div class="flex items-center justify-between gap-2">
           <div>
-            <h3 class="text-sm font-extrabold text-slate-900">每月打卡月曆</h3>
-            <p id="calendar-month-summary" class="text-[11px] text-slate-500">本月完成 0 天</p>
+            <h3 class="text-sm font-extrabold text-slate-900" data-i18n="calTitle">每月打卡月曆</h3>
+            <p id="calendar-month-summary" class="text-[11px] text-slate-500"></p>
           </div>
           <div class="flex items-center gap-1">
-            <button id="btn-cal-prev" type="button" onclick="shiftCalendarMonth(-1)" title="上個月" class="w-7 h-7 rounded-lg bg-slate-100 border border-slate-200 text-slate-700 hover:bg-slate-200 text-xs font-bold flex items-center justify-center transition">◀</button>
-            <button id="btn-cal-label" type="button" onclick="jumpCalendarToToday()" title="返去今個月" class="px-2.5 py-1 rounded-lg bg-slate-50 border border-slate-200 text-slate-800 text-xs font-extrabold tabular-nums hover:bg-slate-100 transition">2026年12月</button>
-            <button id="btn-cal-next" type="button" onclick="shiftCalendarMonth(1)" title="下個月" class="w-7 h-7 rounded-lg bg-slate-100 border border-slate-200 text-slate-700 hover:bg-slate-200 disabled:opacity-35 text-xs font-bold flex items-center justify-center transition">▶</button>
+            <button id="btn-cal-prev" type="button" onclick="shiftCalendarMonth(-1)" class="w-7 h-7 rounded-lg bg-slate-100 border border-slate-200 text-slate-700 hover:bg-slate-200 text-xs font-bold flex items-center justify-center transition">◀</button>
+            <button id="btn-cal-label" type="button" onclick="jumpCalendarToToday()" class="px-2.5 py-1 rounded-lg bg-slate-50 border border-slate-200 text-slate-800 text-xs font-extrabold tabular-nums hover:bg-slate-100 transition">2026年12月</button>
+            <button id="btn-cal-next" type="button" onclick="shiftCalendarMonth(1)" class="w-7 h-7 rounded-lg bg-slate-100 border border-slate-200 text-slate-700 hover:bg-slate-200 disabled:opacity-35 text-xs font-bold flex items-center justify-center transition">▶</button>
           </div>
         </div>
 
-        <div class="grid grid-cols-7 gap-1.5 text-center text-[11px] font-bold">
+        <div id="calendar-weekday-row" class="grid grid-cols-7 gap-1.5 text-center text-[11px] font-bold">
           <div class="text-sky-600">日</div>
           <div class="text-slate-400">一</div>
           <div class="text-slate-400">二</div>
@@ -624,10 +633,10 @@
 
         <div class="flex flex-wrap items-center justify-between gap-2 pt-1 text-[11px] text-slate-500">
           <div class="flex items-center gap-3">
-            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded bg-emerald-500 inline-block"></span> 已打卡</span>
-            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded bg-sky-100 border border-sky-200 inline-block"></span> 週日休息免斷簽</span>
+            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded bg-emerald-500 inline-block"></span> <span data-i18n="calLegendDone">已打卡</span></span>
+            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded bg-sky-100 border border-sky-200 inline-block"></span> <span data-i18n="calLegendRest">週日休息免斷簽</span></span>
           </div>
-          <span>撳日期可睇當日紀錄</span>
+          <span data-i18n="calLegendTip">撳日期可睇當日紀錄</span>
         </div>
       </section>
 
@@ -637,8 +646,8 @@
           <div class="flex items-center gap-2.5">
             <div class="w-9 h-9 rounded-xl bg-sky-100 text-sky-600 flex items-center justify-center text-lg">🔔</div>
             <div>
-              <h3 class="text-sm font-extrabold text-slate-900">每日運動提醒</h3>
-              <p class="text-[11px] text-slate-500">到鐘自動彈出提示，幫你養成習慣</p>
+              <h3 class="text-sm font-extrabold text-slate-900" data-i18n="reminderTitle">每日運動提醒</h3>
+              <p class="text-[11px] text-slate-500" data-i18n="reminderDesc">到鐘自動彈出提示，幫你養成習慣</p>
             </div>
           </div>
           <label class="relative inline-flex items-center cursor-pointer">
@@ -648,29 +657,46 @@
         </div>
 
         <div class="flex items-center justify-between bg-slate-50 border border-slate-200 rounded-2xl p-3">
-          <span class="text-xs font-semibold text-slate-700">每日提醒時間</span>
+          <span class="text-xs font-semibold text-slate-700" data-i18n="reminderTimeLabel">每日提醒時間</span>
           <input id="reminder-time-input" type="time" value="19:30" onchange="saveReminderSettings()" class="bg-white text-slate-900 font-bold text-sm rounded-xl px-3 py-1.5 border border-slate-300 focus:outline-none focus:border-sky-500" />
         </div>
 
         <div class="flex gap-2">
-          <button type="button" onclick="requestNotificationPermission()" class="flex-1 py-2.5 px-3 rounded-xl bg-sky-50 border border-sky-200 text-sky-700 text-xs font-bold hover:bg-sky-100 transition">
+          <button type="button" onclick="requestNotificationPermission()" data-i18n="btnNotifAuth" class="flex-1 py-2.5 px-3 rounded-xl bg-sky-50 border border-sky-200 text-sky-700 text-xs font-bold hover:bg-sky-100 transition">
             授權瀏覽器通知
           </button>
-          <button type="button" onclick="triggerTestReminder()" class="py-2.5 px-3.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold transition">
+          <button type="button" onclick="triggerTestReminder()" data-i18n="btnTestReminder" class="py-2.5 px-3.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold transition">
             測試提醒
           </button>
         </div>
         <button type="button" onclick="downloadCalendarReminder()" class="w-full py-2.5 px-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-extrabold hover:bg-emerald-100 transition flex items-center justify-center gap-1.5">
-          <span>📅 加入手機日曆提醒 (.ics)</span>
+          <span data-i18n="btnExportIcs">📅 加入手機日曆提醒 (.ics)</span>
         </button>
-        <p id="notif-permission-status" class="text-[11px] text-slate-500">提示：瀏覽器通知需保持網頁開啟；想手機鎖屏都準時響，建議撳「加入手機日曆提醒 (.ics)」。</p>
+        <p id="notif-permission-status" class="text-[11px] text-slate-500" data-i18n="notifDefaultTip">提示：瀏覽器通知需保持網頁開啟；想手機鎖屏都準時響，建議撳「加入手機日曆提醒 (.ics)」。</p>
       </section>
 
       <!-- Recent History Log -->
       <section class="bg-white border border-slate-200 rounded-3xl p-4 space-y-3 shadow-sm">
-        <h3 class="text-sm font-extrabold text-slate-900">最近打卡紀錄</h3>
+        <h3 class="text-sm font-extrabold text-slate-900" data-i18n="historyTitle">最近打卡紀錄</h3>
         <div id="history-list" class="space-y-2 text-xs">
           <!-- Populated by JS -->
+        </div>
+      </section>
+
+      <!-- Language Selector Card -->
+      <section class="bg-white border border-slate-200 rounded-3xl p-4 space-y-3 shadow-sm">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-sky-100 text-sky-700 flex items-center justify-center text-lg">🌐</div>
+          <div>
+            <h3 class="text-sm font-extrabold text-slate-900" data-i18n="langCardTitle">顯示語言 / Language</h3>
+            <p class="text-[11px] text-slate-500" data-i18n="langCardDesc">切換介面文字、動作說明同語音教練口音</p>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+          <button id="lang-opt-zh-HK" type="button" onclick="setLanguage('zh-HK')" class="py-2 px-2.5 rounded-xl border text-xs font-bold transition">廣東話</button>
+          <button id="lang-opt-zh-TW" type="button" onclick="setLanguage('zh-TW')" class="py-2 px-2.5 rounded-xl border text-xs font-bold transition">繁體中文</button>
+          <button id="lang-opt-zh-CN" type="button" onclick="setLanguage('zh-CN')" class="py-2 px-2.5 rounded-xl border text-xs font-bold transition">简体中文</button>
+          <button id="lang-opt-en" type="button" onclick="setLanguage('en')" class="py-2 px-2.5 rounded-xl border text-xs font-bold transition">English</button>
         </div>
       </section>
 
@@ -679,18 +705,18 @@
         <div class="flex items-center gap-2.5">
           <div class="w-9 h-9 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center text-lg">🌙</div>
           <div>
-            <h3 class="text-sm font-extrabold text-slate-900">外觀主題</h3>
-            <p class="text-[11px] text-slate-500">夜晚做頸肩／伸展可切換護眼深色模式</p>
+            <h3 class="text-sm font-extrabold text-slate-900" data-i18n="themeCardTitle">外觀主題</h3>
+            <p class="text-[11px] text-slate-500" data-i18n="themeCardDesc">夜晚做頸肩／伸展可切換護眼深色模式</p>
           </div>
         </div>
         <div class="grid grid-cols-3 gap-2">
-          <button id="theme-opt-auto" type="button" onclick="setThemeMode('auto')" class="py-2 px-2.5 rounded-xl border text-xs font-bold transition">
+          <button id="theme-opt-auto" type="button" onclick="setThemeMode('auto')" data-i18n="themeAuto" class="py-2 px-2.5 rounded-xl border text-xs font-bold transition">
             📱 跟隨系統
           </button>
-          <button id="theme-opt-light" type="button" onclick="setThemeMode('light')" class="py-2 px-2.5 rounded-xl border text-xs font-bold transition">
+          <button id="theme-opt-light" type="button" onclick="setThemeMode('light')" data-i18n="themeLight" class="py-2 px-2.5 rounded-xl border text-xs font-bold transition">
             ☀️ 淺色
           </button>
-          <button id="theme-opt-dark" type="button" onclick="setThemeMode('dark')" class="py-2 px-2.5 rounded-xl border text-xs font-bold transition">
+          <button id="theme-opt-dark" type="button" onclick="setThemeMode('dark')" data-i18n="themeDark" class="py-2 px-2.5 rounded-xl border text-xs font-bold transition">
             🌙 深色
           </button>
         </div>
@@ -701,15 +727,15 @@
         <div class="flex items-center gap-2.5">
           <div class="w-9 h-9 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-lg">💾</div>
           <div>
-            <h3 class="text-sm font-extrabold text-slate-900">資料備份與還原</h3>
-            <p class="text-[11px] text-slate-500">匯出打卡紀錄同自訂運動組合，換機或清快取都唔怕冇咗</p>
+            <h3 class="text-sm font-extrabold text-slate-900" data-i18n="backupTitle">資料備份與還原</h3>
+            <p class="text-[11px] text-slate-500" data-i18n="backupDesc">匯出打卡紀錄同自訂運動組合，換機或清快取都唔怕冇咗</p>
           </div>
         </div>
         <div class="grid grid-cols-2 gap-2">
-          <button type="button" onclick="exportBackupJson()" class="py-2.5 px-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition">
+          <button type="button" onclick="exportBackupJson()" data-i18n="btnExportJson" class="py-2.5 px-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition">
             ⬇ 匯出備份 (JSON)
           </button>
-          <button type="button" onclick="triggerImportBackup()" class="py-2.5 px-3 rounded-xl bg-slate-100 border border-slate-300 hover:bg-slate-200 text-slate-800 text-xs font-bold transition">
+          <button type="button" onclick="triggerImportBackup()" data-i18n="btnImportJson" class="py-2.5 px-3 rounded-xl bg-slate-100 border border-slate-300 hover:bg-slate-200 text-slate-800 text-xs font-bold transition">
             ⬆ 匯入還原
           </button>
         </div>
@@ -723,15 +749,15 @@
     <div class="max-w-lg mx-auto grid grid-cols-3 h-16">
       <button onclick="switchTab('today')" id="nav-today" class="flex flex-col items-center justify-center gap-1 text-emerald-600 font-bold transition">
         <span class="text-lg">🏋️</span>
-        <span class="text-[11px]">今日運動</span>
+        <span class="text-[11px]" data-i18n="navToday">今日運動</span>
       </button>
       <button onclick="switchTab('custom')" id="nav-custom" class="flex flex-col items-center justify-center gap-1 text-slate-400 hover:text-slate-700 font-semibold transition">
         <span class="text-lg">🎛️</span>
-        <span class="text-[11px]">自訂組合</span>
+        <span class="text-[11px]" data-i18n="navCustom">自訂組合</span>
       </button>
       <button onclick="switchTab('stats')" id="nav-stats" class="flex flex-col items-center justify-center gap-1 text-slate-400 hover:text-slate-700 font-semibold transition">
         <span class="text-lg">📊</span>
-        <span class="text-[11px]">統計與提醒</span>
+        <span class="text-[11px]" data-i18n="navStats">統計與提醒</span>
       </button>
     </div>
   </nav>
@@ -744,7 +770,7 @@
     <!-- Top Bar: Progress & Quit -->
     <div id="workout-top-bar" class="space-y-2.5 shrink-0">
       <div class="flex items-center justify-between">
-        <button onclick="confirmQuitWorkout()" class="px-3.5 py-2 rounded-xl bg-slate-100 border border-slate-200 text-slate-600 hover:text-slate-900 text-xs font-bold transition">
+        <button onclick="confirmQuitWorkout()" data-i18n="btnQuit" class="px-3.5 py-2 rounded-xl bg-slate-100 border border-slate-200 text-slate-600 hover:text-slate-900 text-xs font-bold transition">
           ✕ 結束
         </button>
         <div id="active-step-indicator" class="text-xs font-bold text-slate-500 tabular-nums">
@@ -754,10 +780,10 @@
           <button id="btn-overlay-theme-toggle" type="button" onclick="toggleTheme()" title="切換深色／淺色模式" class="p-2 rounded-xl bg-slate-100 border border-slate-200 text-slate-700 text-sm transition">
             <span id="overlay-theme-icon">🌙</span>
           </button>
-          <button id="btn-overlay-voice-toggle" type="button" onclick="toggleVoice()" title="開關廣東話語音提示" class="p-2 rounded-xl bg-slate-100 border border-slate-200 text-slate-500 text-sm transition">
+          <button id="btn-overlay-voice-toggle" type="button" onclick="toggleVoice()" title="開關語音提示" class="p-2 rounded-xl bg-slate-100 border border-slate-200 text-slate-500 text-sm transition">
             <span id="overlay-voice-icon">🗣️</span>
           </button>
-          <button type="button" onclick="toggleSound()" title="開關音效" class="p-2 rounded-xl bg-slate-100 border border-slate-200 text-slate-700 text-sm transition">
+          <button id="btn-overlay-sound-toggle" type="button" onclick="toggleSound()" title="開關音效" class="p-2 rounded-xl bg-slate-100 border border-slate-200 text-slate-700 text-sm transition">
             <span id="overlay-sound-icon">🔊</span>
           </button>
         </div>
@@ -778,23 +804,17 @@
       </div>
 
       <!-- Exercise Title & Set Info -->
-      <h2 id="active-ex-title" class="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
-        收下巴 Chin Tuck
-      </h2>
-      <p id="active-ex-subtitle" class="text-sm sm:text-base font-bold text-emerald-600 mt-0.5">
-        第 1 / 3 組 · 堅持 3 秒
-      </p>
+      <h2 id="active-ex-title" class="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight"></h2>
+      <p id="active-ex-subtitle" class="text-sm sm:text-base font-bold text-emerald-600 mt-0.5"></p>
 
-      <!-- Visual Exercise Demonstration GIF / Graphic Box (Pure White Seamless Card) -->
+      <!-- Visual Exercise Demonstration GIF / Graphic Box -->
       <div id="exercise-demo-box" class="my-3 w-full max-w-[260px] rounded-3xl bg-white border border-slate-200 shadow-sm p-2 flex flex-col items-center justify-center overflow-hidden">
-        <!-- GIF or SVG injected by JS -->
+        <!-- WebP or SVG injected by JS -->
       </div>
 
       <!-- Coaching Cue Text -->
-      <p id="active-ex-cue" class="hidden text-xs font-semibold text-slate-600 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 mb-2 max-w-sm leading-relaxed">
-        頭水平向後收，向前望，唔好低頭或仰頭
-      </p>
-      <button id="btn-open-step-guide" type="button" onclick="openCurrentStepGuide()" class="hidden mb-2 text-xs font-bold text-emerald-700 underline">睇動作說明</button>
+      <p id="active-ex-cue" class="hidden text-xs font-semibold text-slate-600 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 mb-2 max-w-sm leading-relaxed"></p>
+      <button id="btn-open-step-guide" type="button" onclick="openCurrentStepGuide()" data-i18n="btnOpenStepGuide" class="hidden mb-2 text-xs font-bold text-emerald-700 underline">睇動作說明</button>
 
       <!-- Circular Countdown / Rep Ring -->
       <div class="relative w-44 h-44 sm:w-52 sm:h-52 flex items-center justify-center my-1">
@@ -815,8 +835,8 @@
       <!-- Next Up Preview Banner (Shown during Rest or Prep) -->
       <div id="next-up-card" class="mt-3 w-full bg-slate-50 border border-slate-200 rounded-2xl px-4 py-3 flex items-center justify-between text-left">
         <div class="min-w-0 pr-2">
-          <div class="text-[11px] font-bold uppercase tracking-wider text-sky-600">下一個動作預告</div>
-          <div id="next-up-text" class="text-sm font-extrabold text-slate-900 mt-0.5 truncate">收下巴 Chin Tuck · 第 1 組 (3 秒)</div>
+          <div class="text-[11px] font-bold uppercase tracking-wider text-sky-600" data-i18n="nextUpLabel">下一個動作預告</div>
+          <div id="next-up-text" class="text-sm font-extrabold text-slate-900 mt-0.5 truncate"></div>
         </div>
         <span class="text-xl shrink-0">⏭️</span>
       </div>
@@ -825,10 +845,10 @@
     <!-- BOTTOM CONTROLS (Active Workout) -->
     <div id="active-controls" class="grid grid-cols-4 gap-2 pt-2 shrink-0">
       <button id="btn-prev-step" type="button" onclick="prevWorkoutStep()" class="py-3.5 rounded-2xl bg-slate-100 border border-slate-300 hover:bg-slate-200 disabled:opacity-40 text-slate-800 font-bold text-xs sm:text-sm flex items-center justify-center gap-1 transition active:scale-[0.98]">
-        <span>⏮ 上一步</span>
+        <span data-i18n="btnPrevStep">⏮ 上一步</span>
       </button>
       <button id="btn-pause-resume" type="button" onclick="togglePauseWorkout()" class="col-span-2 py-3.5 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white font-extrabold text-base flex items-center justify-center gap-2 transition active:scale-[0.98]">
-        <span>⏸ 暫停</span>
+        <span data-i18n="btnPause">⏸ 暫停</span>
       </button>
       <button id="btn-skip-step" type="button" onclick="skipCurrentStep()" class="py-3.5 rounded-2xl bg-slate-100 border border-slate-300 hover:bg-slate-200 text-slate-800 font-bold text-xs sm:text-sm flex items-center justify-center gap-1 transition active:scale-[0.98]">
         <span id="skip-label">跳過 ⏭</span>
@@ -838,12 +858,12 @@
     <!-- Extra Rest Controls (Shown only during Rest phase) -->
     <div id="rest-controls" class="hidden grid grid-cols-3 gap-2 pt-2 shrink-0">
       <button id="btn-rest-pause-resume" type="button" onclick="togglePauseWorkout()" class="py-3.5 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white font-extrabold text-sm flex items-center justify-center gap-1 transition active:scale-[0.98]">
-        <span>⏸ 暫停</span>
+        <span data-i18n="btnPause">⏸ 暫停</span>
       </button>
-      <button type="button" onclick="addRestSeconds(10)" class="py-3.5 rounded-2xl bg-slate-100 border border-slate-300 hover:bg-slate-200 text-sky-700 font-extrabold text-sm transition active:scale-[0.98]">
+      <button type="button" onclick="addRestSeconds(10)" data-i18n="btnAddRest" class="py-3.5 rounded-2xl bg-slate-100 border border-slate-300 hover:bg-slate-200 text-sky-700 font-extrabold text-sm transition active:scale-[0.98]">
         +10 秒
       </button>
-      <button type="button" onclick="skipCurrentStep()" class="py-3.5 rounded-2xl bg-sky-600 hover:bg-sky-500 text-white font-black text-sm transition active:scale-[0.98]">
+      <button type="button" onclick="skipCurrentStep()" data-i18n="btnSkip" class="py-3.5 rounded-2xl bg-sky-600 hover:bg-sky-500 text-white font-black text-sm transition active:scale-[0.98]">
         跳過 ⏭
       </button>
     </div>
@@ -858,31 +878,31 @@
 
       <div>
         <div class="text-sm font-black tracking-widest uppercase text-emerald-600">WORKOUT COMPLETE</div>
-        <h2 class="text-4xl font-black text-slate-900 mt-1">END ✅ 今日完成！</h2>
-        <p id="complete-prog-title" class="text-sm text-slate-500 mt-1">你已完成「日常體態修正 & 燃脂」</p>
+        <h2 class="text-4xl font-black text-slate-900 mt-1" data-i18n="completeHeadline">END ✅ 今日完成！</h2>
+        <p id="complete-prog-title" class="text-sm text-slate-500 mt-1"></p>
       </div>
 
       <!-- Completion Stats Grid -->
       <div class="w-full grid grid-cols-3 gap-3">
         <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4">
-          <div class="text-xs text-slate-500">總用時</div>
+          <div class="text-xs text-slate-500" data-i18n="completeDuration">總用時</div>
           <div id="complete-duration" class="text-xl font-black text-slate-900 tabular-nums mt-1">02:45</div>
         </div>
         <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4">
-          <div class="text-xs text-slate-500">完成組數</div>
+          <div class="text-xs text-slate-500" data-i18n="completeSets">完成組數</div>
           <div id="complete-sets" class="text-xl font-black text-emerald-600 tabular-nums mt-1">8 組</div>
         </div>
         <div class="bg-amber-50 border border-amber-200 rounded-2xl p-4">
-          <div class="text-xs text-amber-700">連續打卡</div>
+          <div class="text-xs text-amber-700" data-i18n="completeStreak">連續打卡</div>
           <div id="complete-streak" class="text-xl font-black text-amber-600 tabular-nums mt-1">1 天 🔥</div>
         </div>
       </div>
 
-      <div class="w-full bg-slate-50 border border-slate-200 rounded-2xl p-4 text-xs text-slate-600 leading-relaxed">
+      <div class="w-full bg-slate-50 border border-slate-200 rounded-2xl p-4 text-xs text-slate-600 leading-relaxed" data-i18n="completeNote">
         今日呢一段做完就得。如果仍然舒服，聽日同一時間可以再繼續。
       </div>
 
-      <button onclick="closeWorkoutOverlay()" class="w-full py-4 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-600 text-white font-black text-lg shadow-lg shadow-emerald-600/25 active:scale-[0.98] transition">
+      <button onclick="closeWorkoutOverlay()" data-i18n="btnBackHome" class="w-full py-4 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-600 text-white font-black text-lg shadow-lg shadow-emerald-600/25 active:scale-[0.98] transition">
         返回今日主頁
       </button>
     </div>
@@ -891,11 +911,11 @@
     <div id="quit-confirm-modal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-5">
       <div class="bg-white border border-slate-200 rounded-3xl p-6 max-w-sm w-full text-center space-y-4 shadow-2xl">
         <div class="text-3xl">🤔</div>
-        <h3 class="text-lg font-black text-slate-900">確定要提早結束運動嗎？</h3>
-        <p class="text-xs text-slate-500">如果而家離開，今次運動進度將唔會計入今日打卡紀錄。</p>
+        <h3 class="text-lg font-black text-slate-900" data-i18n="quitTitle">確定要提早結束運動嗎？</h3>
+        <p class="text-xs text-slate-500" data-i18n="quitDesc">如果而家離開，今次運動進度將唔會計入今日打卡紀錄。</p>
         <div class="grid grid-cols-2 gap-3 pt-2">
-          <button onclick="hideQuitModal()" class="py-3 rounded-xl bg-slate-100 text-slate-800 font-bold text-sm">繼續運動</button>
-          <button onclick="forceQuitWorkout()" class="py-3 rounded-xl bg-rose-600 text-white font-bold text-sm">確定離開</button>
+          <button onclick="hideQuitModal()" data-i18n="btnKeepGoing" class="py-3 rounded-xl bg-slate-100 text-slate-800 font-bold text-sm">繼續運動</button>
+          <button onclick="forceQuitWorkout()" data-i18n="btnConfirmQuit" class="py-3 rounded-xl bg-rose-600 text-white font-bold text-sm">確定離開</button>
         </div>
       </div>
     </div>
@@ -905,17 +925,18 @@
   <div id="guide-modal" class="hidden fixed inset-0 z-[80] bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-white border border-slate-200 rounded-3xl p-5 max-w-md w-full max-h-[90vh] overflow-y-auto space-y-4 shadow-2xl">
       <div class="flex items-center justify-between gap-3">
-        <h3 id="guide-title" class="text-base font-black text-slate-900">動作說明</h3>
+        <h3 id="guide-title" class="text-base font-black text-slate-900" data-i18n="guideModalTitle">動作說明</h3>
         <button type="button" onclick="closeGuideModal()" class="w-8 h-8 rounded-full bg-slate-100 text-slate-600 font-bold flex items-center justify-center shrink-0">✕</button>
       </div>
       <div id="guide-body" class="space-y-3"></div>
-      <button type="button" onclick="closeGuideModal()" class="w-full py-3 rounded-xl bg-slate-900 text-white font-bold text-sm">明白</button>
+      <button type="button" onclick="closeGuideModal()" data-i18n="btnGotIt" class="w-full py-3 rounded-xl bg-slate-900 text-white font-bold text-sm">明白</button>
     </div>
   </div>
 
   <!-- Confetti Canvas for Completion Celebration -->
   <canvas id="confetti-canvas" class="hidden fixed inset-0 z-50 pointer-events-none"></canvas>
 
+  <script src="i18n.js"></script>
   <script>
     /* =========================================================================
        1. DATA & STATE MANAGEMENT (localStorage Persistence)
@@ -923,12 +944,258 @@
     const STORAGE_KEY = 'dailyfit_hk_data_v2_white';
     const LEGACY_DEFAULT_IDS = ['prog-basic', 'prog-office', 'prog-core'];
 
-    const SAFETY_TEXT = '呢啲係一般居家練習參考，唔係診斷，亦唔係個人化醫療建議，唔能夠取代物理治療或睇醫生。若已經有治療師或醫師嘅處方，以佢哋為準。練習期間不適應保持大約 3/10 或以下，並期望約兩小時內回落；否則減量或停止。如有麻痺、手放射性痛、無力、頭暈，停止並求醫。呢套練習唔承諾改善 X 光上的頸椎弧度。';
+    /* =========================================================================
+       0. MULTI-LANGUAGE (i18n: zh-HK, zh-TW, zh-CN, en)
+       ========================================================================= */
+    const I18N = window.DAILYFIT_I18N || {
+      SUPPORTED_LANGS: ['zh-HK'],
+      LOCALES: { 'zh-HK': { code: 'zh-HK', label: '廣東話', shortLabel: '廣東話', htmlLang: 'zh-HK', defaultSpeechLang: 'zh-HK', speechPatterns: [/^zh[-_]?hk/i, /^yue/i, /^zh/i] } },
+      SAFETY_TEXT: {},
+      OVERVIEW_LINKS: {},
+      PROGRAMMES: {},
+      EXERCISES: {},
+      UI: {}
+    };
 
-    const OVERVIEW_LINKS = [
-      { href: 'https://sportsmedicine.tw/content/rehab/', label: '居家復健總覽' },
-      { href: 'https://sportsmedicine.tw/content/rehab/neck-pain/', label: '頸痛相關說明' }
-    ];
+    const BUILTIN_EX_ID_TO_KEY = {
+      'ex-chintuck': 'chin3',
+      'ex-1': 'jump',
+      'ex-2': 'plank',
+      'ex-o1': 'chin3',
+      'ex-o2': 'bw_squat',
+      'ex-o3': 'highknee',
+      'ex-c1': 'plank',
+      'ex-c2': 'climber',
+      'ex-c3': 'squat',
+      'daily-chin': 'chin',
+      'daily-scap': 'scap',
+      'mwf-chin': 'chin',
+      'mwf-scap': 'scap',
+      'mwf-iso': 'iso',
+      'mwf-wall': 'wall',
+      'mwf-trap': 'trap'
+    };
+
+    function normalizeLangCode(raw) {
+      if (typeof raw !== 'string') return null;
+      const v = raw.trim().toLowerCase().replace(/_/g, '-');
+      if (!v) return null;
+      if (v === 'zh-hk' || v === 'zh-mo' || v.startsWith('yue') || v === 'hk' || v === 'cantonese') return 'zh-HK';
+      if (v === 'zh-tw' || v === 'zh-hant' || v === 'tw') return 'zh-TW';
+      if (v === 'zh-cn' || v === 'zh-sg' || v === 'zh-hans' || v === 'cn' || v === 'zh') return 'zh-CN';
+      if (v === 'en' || v.startsWith('en-')) return 'en';
+      return null;
+    }
+
+    function getUrlLangOverride() {
+      try {
+        if (typeof window !== 'undefined' && window.location && window.location.search && typeof URLSearchParams === 'function') {
+          const params = new URLSearchParams(window.location.search);
+          return normalizeLangCode(params.get('lang'));
+        }
+      } catch (e) {}
+      return null;
+    }
+
+    function detectBrowserLang() {
+      try {
+        const navLang = (typeof navigator !== 'undefined' && (navigator.language || (Array.isArray(navigator.languages) && navigator.languages[0]))) || '';
+        return normalizeLangCode(navLang) || 'zh-HK';
+      } catch (e) {
+        return 'zh-HK';
+      }
+    }
+
+    function getLang() {
+      const code = appState && appState.lang;
+      return I18N.SUPPORTED_LANGS.includes(code) ? code : 'zh-HK';
+    }
+
+    function t(key, vars) {
+      const lang = getLang();
+      const dict = (I18N.UI && I18N.UI[lang]) || {};
+      const fallback = (I18N.UI && I18N.UI['zh-HK']) || {};
+      let val = dict[key] !== undefined ? dict[key] : (fallback[key] !== undefined ? fallback[key] : key);
+      if (typeof val !== 'string') return val;
+      if (vars && typeof vars === 'object') {
+        Object.keys(vars).forEach((k) => {
+          val = val.split(`{${k}}`).join(String(vars[k] ?? ''));
+        });
+      }
+      return val;
+    }
+
+    function getSafetyText() {
+      const lang = getLang();
+      return (I18N.SAFETY_TEXT && (I18N.SAFETY_TEXT[lang] || I18N.SAFETY_TEXT['zh-HK'])) || '';
+    }
+
+    function getOverviewLinks() {
+      const lang = getLang();
+      return (I18N.OVERVIEW_LINKS && (I18N.OVERVIEW_LINKS[lang] || I18N.OVERVIEW_LINKS['zh-HK'])) || [];
+    }
+
+    function isBuiltinProgFieldValue(progId, field, value) {
+      if (!progId || !I18N.PROGRAMMES) return false;
+      const str = String(value ?? '');
+      for (const loc of I18N.SUPPORTED_LANGS) {
+        const entry = I18N.PROGRAMMES[loc] && I18N.PROGRAMMES[loc][progId];
+        if (entry && entry[field] === str) return true;
+      }
+      return false;
+    }
+
+    function getLocalizedProgName(prog) {
+      if (!prog) return '';
+      const lang = getLang();
+      const entry = I18N.PROGRAMMES[lang] && I18N.PROGRAMMES[lang][prog.id];
+      if (entry && entry.name && isBuiltinProgFieldValue(prog.id, 'name', prog.name)) {
+        return entry.name;
+      }
+      return prog.name || t('unnamedProg');
+    }
+
+    function getLocalizedProgDesc(prog) {
+      if (!prog) return '';
+      const lang = getLang();
+      const entry = I18N.PROGRAMMES[lang] && I18N.PROGRAMMES[lang][prog.id];
+      if (entry && entry.desc && (!prog.desc || isBuiltinProgFieldValue(prog.id, 'desc', prog.desc))) {
+        return entry.desc;
+      }
+      return prog.desc || '';
+    }
+
+    function inferExerciseI18nKey(ex) {
+      if (!ex) return null;
+      return ex.i18nKey || ex.key || BUILTIN_EX_ID_TO_KEY[ex.id] || null;
+    }
+
+    function isBuiltinExFieldValue(exKey, field, value) {
+      if (!exKey || !I18N.EXERCISES) return false;
+      const str = String(value ?? '');
+      for (const loc of I18N.SUPPORTED_LANGS) {
+        const entry = I18N.EXERCISES[loc] && I18N.EXERCISES[loc][exKey];
+        if (entry && entry[field] === str) return true;
+      }
+      return false;
+    }
+
+    function getLocalizedEx(ex) {
+      if (!ex) return ex;
+      const key = inferExerciseI18nKey(ex);
+      const lang = getLang();
+      const locEx = key && I18N.EXERCISES[lang] && I18N.EXERCISES[lang][key];
+      if (!locEx) return ex;
+      const out = { ...ex, i18nKey: key };
+      if (locEx.name && isBuiltinExFieldValue(key, 'name', ex.name)) {
+        out.name = locEx.name;
+      }
+      if (locEx.cue !== undefined && ex.cue && isBuiltinExFieldValue(key, 'cue', ex.cue)) {
+        out.cue = locEx.cue;
+      }
+      if (locEx.releaseCue && (!ex.releaseCue || isBuiltinExFieldValue(key, 'releaseCue', ex.releaseCue))) {
+        out.releaseCue = locEx.releaseCue;
+      }
+      if (locEx.setNoun && (!ex.setNoun || isBuiltinExFieldValue(key, 'setNoun', ex.setNoun))) {
+        out.setNoun = locEx.setNoun;
+      }
+      if (Array.isArray(locEx.repLabels) && Array.isArray(ex.repLabels) && ex.repLabels.length === locEx.repLabels.length) {
+        out.repLabels = locEx.repLabels.slice();
+      }
+      if (locEx.detail && ex.detail) {
+        out.detail = { ...locEx.detail };
+      }
+      return out;
+    }
+
+    function formatSetNoun(noun, count) {
+      const lang = getLang();
+      if (lang === 'en') {
+        const base = (noun === '輪' || noun === '轮' || noun === 'round') ? 'round' : 'set';
+        return count === 1 ? base : `${base}s`;
+      }
+      if (noun === '輪' || noun === '轮' || noun === 'round') return lang === 'zh-CN' ? '轮' : '輪';
+      if (noun === '組' || noun === '组' || noun === 'set') return lang === 'zh-CN' ? '组' : '組';
+      return noun || (lang === 'zh-CN' ? '组' : '組');
+    }
+
+    function capitalizeWord(word) {
+      const s = String(word || '');
+      return s ? s.charAt(0).toUpperCase() + s.slice(1) : '';
+    }
+
+    function applyStaticTranslations() {
+      const lang = getLang();
+      const locale = I18N.LOCALES[lang] || I18N.LOCALES['zh-HK'];
+      if (document.documentElement) {
+        document.documentElement.setAttribute('lang', locale.htmlLang || lang);
+      }
+      if (typeof document !== 'undefined') {
+        document.title = t('pageTitle');
+      }
+      if (document.querySelectorAll) {
+        document.querySelectorAll('[data-i18n]').forEach((el) => {
+          const key = el.getAttribute('data-i18n');
+          if (!key) return;
+          const translated = t(key);
+          if (typeof translated === 'string') el.textContent = translated;
+        });
+        document.querySelectorAll('[data-i18n-placeholder]').forEach((el) => {
+          const key = el.getAttribute('data-i18n-placeholder');
+          if (!key) return;
+          const translated = t(key);
+          if (typeof translated === 'string') el.placeholder = translated;
+        });
+      }
+
+      const calRow = document.getElementById('calendar-weekday-row');
+      const wk = t('weekdaysShort');
+      if (calRow && Array.isArray(wk)) {
+        calRow.innerHTML = wk.map((lbl, idx) => (
+          `<div class="${idx === 0 ? 'text-sky-600' : 'text-slate-400'}">${escapeHtml(lbl)}</div>`
+        )).join('');
+      }
+
+      I18N.SUPPORTED_LANGS.forEach((code) => {
+        const active = code === lang;
+        const btn = document.getElementById(`lang-opt-${code}`);
+        if (btn) {
+          btn.className = active
+            ? 'py-2 px-2.5 rounded-xl border text-xs font-extrabold transition bg-emerald-600 text-white border-emerald-600 shadow-sm'
+            : 'py-2 px-2.5 rounded-xl border text-xs font-bold transition bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100';
+        }
+      });
+
+      if (document.querySelectorAll) {
+        document.querySelectorAll('[data-lang-quick]').forEach((btn) => {
+          const active = btn.getAttribute('data-lang-quick') === lang;
+          btn.className = active
+            ? 'px-2.5 py-1 rounded-lg border text-[11px] font-extrabold transition bg-emerald-600 text-white border-emerald-600'
+            : 'px-2.5 py-1 rounded-lg border text-[11px] font-bold transition bg-slate-50 text-slate-600 border-slate-200 hover:bg-slate-100';
+        });
+      }
+    }
+
+    function setLanguage(langCode, silent = false) {
+      const normalized = normalizeLangCode(langCode);
+      if (!normalized || !I18N.SUPPORTED_LANGS.includes(normalized)) return;
+      appState.lang = normalized;
+      if (!silent) saveState();
+      applyStaticTranslations();
+      applyTheme();
+      updateSoundIcons();
+      updateVoiceIcons();
+      updateNewExUnitLabel();
+      renderTodayView();
+      renderCustomView();
+      renderStatsView();
+      if (!silent) {
+        showToast(t('toastLangChanged'));
+      }
+    }
+
+    const SAFETY_TEXT = I18N.SAFETY_TEXT['zh-HK'] || '';
+    const OVERVIEW_LINKS = I18N.OVERVIEW_LINKS['zh-HK'] || [];
 
     function cloneData(obj) {
       return JSON.parse(JSON.stringify(obj));
@@ -1159,6 +1426,7 @@
 
     function instantiateExercise(template, id, rest) {
       const ex = cloneData(template);
+      if (template && template.key) ex.i18nKey = template.key;
       delete ex.key;
       delete ex.presetLabel;
       delete ex.presetNote;
@@ -1365,6 +1633,7 @@
       soundEnabled: true,
       voiceEnabled: false,
       theme: 'auto',
+      lang: null,
       repPaceSeconds: 2.0,
       mergedDefaultIds: DEFAULT_PROGRAMMES.map((item) => item.id),
       reminder: {
@@ -1464,12 +1733,7 @@
         console.error('Failed to save state:', e);
         if (typeof showToast === 'function' && document.getElementById('toast-container')) {
           const isQuota = e && (e.name === 'QuotaExceededError' || e.code === 22 || e.code === 1014);
-          showToast(
-            isQuota
-              ? '⚠️ 瀏覽器儲存空間不足，未能儲存最新改動（建議移除過大嘅自訂圖片）'
-              : '⚠️ 儲存資料失敗，請檢查瀏覽器儲存設定',
-            'amber'
-          );
+          showToast(isQuota ? t('toastQuota') : t('toastSaveFail'), 'amber');
         }
         return false;
       }
@@ -1500,29 +1764,37 @@
 
     function formatDose(ex) {
       if (!ex) return '';
-      const noun = ex.setNoun || '組';
-      if (ex.type === 'holds') {
-        if (ex.repLabels && ex.repLabels.length === 2 && (ex.holdSeconds || 0) >= 15) {
-          return `每邊 ${ex.holdSeconds} 秒 × ${ex.sets} ${noun}`;
+      const locEx = getLocalizedEx(ex);
+      const noun = formatSetNoun(locEx.setNoun, locEx.sets);
+      if (locEx.type === 'holds') {
+        if (locEx.repLabels && locEx.repLabels.length === 2 && (locEx.holdSeconds || 0) >= 15) {
+          return t('doseSides', { hold: locEx.holdSeconds, sets: locEx.sets, noun });
         }
-        if (ex.repLabels && ex.repLabels.length >= 4) {
-          return `${ex.value} 向 × 停 ${ex.holdSeconds} 秒 × ${ex.sets} ${noun}`;
+        if (locEx.repLabels && locEx.repLabels.length >= 4) {
+          return t('doseDirs', { val: locEx.value, hold: locEx.holdSeconds, sets: locEx.sets, noun });
         }
-        return `${ex.value} 次 × 停 ${ex.holdSeconds} 秒 × ${ex.sets} ${noun}`;
+        return t('doseHolds', { val: locEx.value, hold: locEx.holdSeconds, sets: locEx.sets, noun });
       }
-      if (ex.type === 'time') return `${ex.value} 秒 × ${ex.sets} 組`;
-      const paceNote = ex.paceSeconds ? ` · 約 ${ex.paceSeconds} 秒/下` : '';
-      return `${ex.value} 下 × ${ex.sets} 組${paceNote}`;
+      if (locEx.type === 'time') {
+        return t('doseTime', { val: locEx.value, sets: locEx.sets, noun });
+      }
+      const paceNote = locEx.paceSeconds ? t('dosePaceNote', { pace: locEx.paceSeconds }) : '';
+      return t('doseReps', { val: locEx.value, sets: locEx.sets, paceNote, noun });
     }
 
     function previewDose(ex) {
-      if (ex.type === 'holds') {
-        if (ex.repLabels && ex.repLabels.length === 2 && (ex.holdSeconds || 0) >= 15) return `每邊停 ${ex.holdSeconds} 秒`;
-        if (ex.repLabels && ex.repLabels.length >= 4) return `${ex.value} 向 × 停 ${ex.holdSeconds} 秒`;
-        return `${ex.value} 次 × 停 ${ex.holdSeconds} 秒`;
+      const locEx = getLocalizedEx(ex);
+      if (locEx.type === 'holds') {
+        if (locEx.repLabels && locEx.repLabels.length === 2 && (locEx.holdSeconds || 0) >= 15) {
+          return t('prevSides', { hold: locEx.holdSeconds });
+        }
+        if (locEx.repLabels && locEx.repLabels.length >= 4) {
+          return t('prevDirs', { val: locEx.value, hold: locEx.holdSeconds });
+        }
+        return t('prevHolds', { val: locEx.value, hold: locEx.holdSeconds });
       }
-      if (ex.type === 'time') return `${ex.value} 秒`;
-      return `${ex.value} 下`;
+      if (locEx.type === 'time') return t('prevTime', { val: locEx.value });
+      return t('prevReps', { val: locEx.value });
     }
 
     function programmeUsesNeck(prog) {
@@ -1673,33 +1945,42 @@
       updateSoundIcons();
       if (appState.soundEnabled) {
         playBeepTick();
-        showToast('🔊 音效提示已開啟');
+        showToast(t('toastSoundOn'));
       } else {
-        showToast('🔇 已靜音');
+        showToast(t('toastSoundOff'));
       }
     }
 
     function updateSoundIcons() {
       const icon = appState.soundEnabled ? '🔊' : '🔇';
-      document.getElementById('sound-icon').textContent = icon;
-      document.getElementById('overlay-sound-icon').textContent = icon;
+      const sIcon = document.getElementById('sound-icon');
+      const oIcon = document.getElementById('overlay-sound-icon');
+      if (sIcon) sIcon.textContent = icon;
+      if (oIcon) oIcon.textContent = icon;
+      const tip = t('tooltipSound');
+      ['btn-sound-toggle', 'btn-overlay-sound-toggle'].forEach((id) => {
+        const btn = document.getElementById(id);
+        if (btn) btn.title = tip;
+      });
     }
 
-    /* Cantonese Voice Guidance (Web Speech API) */
-    function pickCantoneseVoice() {
+    /* Multi-Language Voice Guidance (Web Speech API) */
+    function pickVoiceForLang(langCode) {
       if (!('speechSynthesis' in window) || typeof window.speechSynthesis.getVoices !== 'function') return null;
       const voices = window.speechSynthesis.getVoices() || [];
-      return (
-        voices.find((v) => /^(zh[-_]?hk|yue)/i.test(v.lang || '')) ||
-        voices.find((v) => /^zh[-_]?tw/i.test(v.lang || '')) ||
-        voices.find((v) => /^zh/i.test(v.lang || '')) ||
-        null
-      );
+      const locale = I18N.LOCALES[langCode || getLang()] || I18N.LOCALES['zh-HK'];
+      const patterns = Array.isArray(locale.speechPatterns) ? locale.speechPatterns : [/^zh/i];
+      for (const pat of patterns) {
+        const found = voices.find((v) => pat.test(v.lang || ''));
+        if (found) return found;
+      }
+      return null;
     }
 
     function speechExerciseName(name) {
       const raw = String(name || '').trim();
       if (!raw) return '';
+      if (getLang() === 'en') return raw;
       const zhOnly = raw.replace(/\s+[A-Za-z]{2,}[A-Za-z0-9\s-]*$/, '').trim();
       return zhOnly || raw;
     }
@@ -1718,14 +1999,16 @@
       try {
         window.speechSynthesis.cancel();
         const utter = new window.SpeechSynthesisUtterance(String(text));
-        const voice = pickCantoneseVoice();
+        const lang = getLang();
+        const locale = I18N.LOCALES[lang] || I18N.LOCALES['zh-HK'];
+        const voice = pickVoiceForLang(lang);
         if (voice) {
           utter.voice = voice;
           utter.lang = voice.lang;
         } else {
-          utter.lang = 'zh-HK';
+          utter.lang = locale.defaultSpeechLang || lang;
         }
-        utter.rate = 1.05;
+        utter.rate = lang === 'en' ? 1.0 : 1.05;
         utter.volume = 1;
         window.speechSynthesis.speak(utter);
       } catch (e) {}
@@ -1746,7 +2029,7 @@
         btn.classList.toggle('border-slate-200', !on);
         btn.classList.toggle('text-slate-500', !on);
         btn.setAttribute('aria-pressed', on ? 'true' : 'false');
-        btn.title = on ? '廣東話語音提示：開' : '廣東話語音提示：關';
+        btn.title = on ? t('tooltipVoiceOn') : t('tooltipVoiceOff');
       });
       const icons = [
         document.getElementById('voice-icon'),
@@ -1759,18 +2042,18 @@
 
     function toggleVoice() {
       if (!('speechSynthesis' in window) || typeof window.SpeechSynthesisUtterance !== 'function') {
-        showToast('⚠️ 此瀏覽器不支援語音播報', 'amber');
+        showToast(t('toastVoiceUnsupported'), 'amber');
         return;
       }
       appState.voiceEnabled = !appState.voiceEnabled;
       saveState();
       updateVoiceIcons();
       if (appState.voiceEnabled) {
-        speakCue('語音提示已開啟');
-        showToast('🗣️ 廣東話語音播報已開啟');
+        speakCue(t('voiceOpenedSpeak'));
+        showToast(t('toastVoiceOn'));
       } else {
         stopSpeech();
-        showToast('已關閉語音播報');
+        showToast(t('toastVoiceOff'));
       }
     }
 
@@ -1829,7 +2112,7 @@
       }
 
       const icon = isDark ? '☀️' : '🌙';
-      const title = isDark ? '切換至淺色模式' : '切換至深色模式';
+      const title = isDark ? t('tooltipThemeToLight') : t('tooltipThemeToDark');
       ['theme-icon', 'overlay-theme-icon'].forEach((id) => {
         const el = document.getElementById(id);
         if (el) el.textContent = icon;
@@ -1857,9 +2140,9 @@
       saveState();
       applyTheme();
       const labels = {
-        auto: '📱 主題已設為跟隨系統',
-        light: '☀️ 已切換淺色模式',
-        dark: '🌙 已切換深色模式'
+        auto: t('toastThemeAuto'),
+        light: t('toastThemeLight'),
+        dark: t('toastThemeDark')
       };
       showToast(labels[mode]);
     }
@@ -1912,7 +2195,7 @@
           <path d="M32 38 L42 52" />
         </svg>`;
       }
-      return `<div class="px-3 py-6 text-center text-xs font-bold text-slate-500">示範暫時載入唔到</div>`;
+      return `<div class="px-3 py-6 text-center text-xs font-bold text-slate-500">${escapeHtml(t('fallbackDemoFail'))}</div>`;
     }
 
     function demoImgError(img) {
@@ -2001,52 +2284,54 @@
     }
 
     function renderGuideBody(ex) {
+      const locEx = getLocalizedEx(ex);
       const parts = [];
-      const gif = normalizeAssetPath(ex.gifUrl || '');
-      const compare = normalizeAssetPath(ex.compareUrl || (isChinTuckExercise(ex) ? 'assets/img/chin-tuck-compare.jpg' : ''));
+      const gif = normalizeAssetPath(locEx.gifUrl || '');
+      const compare = normalizeAssetPath(locEx.compareUrl || (isChinTuckExercise(locEx) ? 'assets/img/chin-tuck-compare.jpg' : ''));
       if (gif || compare) {
         parts.push('<div class="grid grid-cols-1 gap-2">');
         if (gif) {
           parts.push(`<figure class="bg-white border border-slate-200 rounded-2xl p-2">
-            <figcaption class="text-[11px] font-bold text-slate-500 mb-1">示範</figcaption>
-            <img src="${escapeHtml(gif)}" alt="${escapeHtml((ex.name || '') + ' 示範')}" data-anim="${escapeHtml(ex.anim || '')}" class="max-h-52 w-full object-contain" onerror="demoImgError(this)" />
+            <figcaption class="text-[11px] font-bold text-slate-500 mb-1">${escapeHtml(t('guideDemo'))}</figcaption>
+            <img src="${escapeHtml(gif)}" alt="${escapeHtml((locEx.name || '') + ' ' + t('guideDemo'))}" data-anim="${escapeHtml(locEx.anim || '')}" class="max-h-52 w-full object-contain" onerror="demoImgError(this)" />
           </figure>`);
         }
         if (compare) {
           parts.push(`<figure class="bg-white border border-slate-200 rounded-2xl p-2">
-            <figcaption class="text-[11px] font-bold text-slate-500 mb-1">開始／結束對照</figcaption>
-            <img src="${escapeHtml(compare)}" alt="${escapeHtml((ex.name || '') + ' 對照')}" loading="lazy" class="max-h-56 w-full object-contain" />
+            <figcaption class="text-[11px] font-bold text-slate-500 mb-1">${escapeHtml(t('guideCompare'))}</figcaption>
+            <img src="${escapeHtml(compare)}" alt="${escapeHtml((locEx.name || '') + ' ' + t('guideCompare'))}" loading="lazy" class="max-h-56 w-full object-contain" />
           </figure>`);
         }
         parts.push('</div>');
       }
-      const detail = ex.detail || {};
-      if (detail.intro) parts.push(guideBlock('點做', detail.intro));
-      if (detail.help) parts.push(guideBlock('幫助', detail.help));
-      if (detail.caution) parts.push(guideBlock('注意', detail.caution));
-      parts.push(guideBlock('劑量', detail.dose || formatDose(ex)));
-      if (detail.note) parts.push(guideBlock('計時點樣跟', detail.note));
-      if (!detail.intro && ex.cue) parts.push(guideBlock('提示', ex.cue));
-      if (isChinTuckExercise(ex) && !detail.intro) {
-        parts.push(guideBlock('提醒', '呢個係練習頭部位置同控制，唔保證改變頸椎弧度。'));
+      const detail = locEx.detail || {};
+      if (detail.intro) parts.push(guideBlock(t('guideIntro'), detail.intro));
+      if (detail.help) parts.push(guideBlock(t('guideHelp'), detail.help));
+      if (detail.caution) parts.push(guideBlock(t('guideCaution'), detail.caution));
+      parts.push(guideBlock(t('guideDose'), detail.dose || formatDose(locEx)));
+      if (detail.note) parts.push(guideBlock(t('guideNote'), detail.note));
+      if (!detail.intro && locEx.cue) parts.push(guideBlock(t('guideCue'), locEx.cue));
+      if (isChinTuckExercise(locEx) && !detail.intro) {
+        parts.push(guideBlock(t('guideChinExtraTitle'), t('guideChinExtraText')));
       }
-      if (isAllowedReadMore(ex.readMore)) {
-        parts.push(`<p class="text-xs"><a class="font-bold text-sky-700 underline" href="${escapeHtml(ex.readMore)}" target="_blank" rel="noopener noreferrer">延伸閱讀：吳易澄醫師示範</a></p>`);
+      if (isAllowedReadMore(locEx.readMore)) {
+        parts.push(`<p class="text-xs"><a class="font-bold text-sky-700 underline" href="${escapeHtml(locEx.readMore)}" target="_blank" rel="noopener noreferrer">${escapeHtml(t('guideReadMore'))}</a></p>`);
       }
-      parts.push(`<p class="text-[11px] leading-relaxed text-slate-500">${escapeHtml(SAFETY_TEXT)}</p>`);
+      parts.push(`<p class="text-[11px] leading-relaxed text-slate-500">${escapeHtml(getSafetyText())}</p>`);
       return parts.join('');
     }
 
     function openExerciseGuide(ex) {
       if (!ex) return;
+      const locEx = getLocalizedEx(ex);
       const overlay = document.getElementById('workout-overlay');
       const workoutOpen = overlay && !overlay.classList.contains('hidden');
       if (workoutOpen && !isPaused) {
         resumeAfterGuide = true;
         setWorkoutPaused(true);
       }
-      document.getElementById('guide-title').textContent = ex.name || '動作說明';
-      document.getElementById('guide-body').innerHTML = renderGuideBody(ex);
+      document.getElementById('guide-title').textContent = locEx.name || t('guideModalTitle');
+      document.getElementById('guide-body').innerHTML = renderGuideBody(locEx);
       document.getElementById('guide-modal').classList.remove('hidden');
     }
 
@@ -2075,22 +2360,32 @@
 
     function weekdaySuggestion(date) {
       const day = (date || new Date()).getDay();
-      const names = ['日', '一', '二', '三', '四', '五', '六'];
+      const wk = t('weekdaysShort');
+      const dayLabel = Array.isArray(wk) ? wk[day] : String(day);
+      const lang = getLang();
       if (day === 0) {
         return {
           programmeId: null,
-          text: '星期日建議休息（免斷連續打卡）。如果想郁，只做唔痛嘅輕輕轉頸就得，唔使開程式。'
+          text: t('weekdaySun')
         };
       }
       if (day === 1 || day === 3 || day === 5) {
+        const mwfProg = appState.programmes.find((item) => item.id === 'prog-neck-mwf');
+        const mwfName = mwfProg
+          ? getLocalizedProgName(mwfProg)
+          : ((I18N.PROGRAMMES[lang] && I18N.PROGRAMMES[lang]['prog-neck-mwf'] && I18N.PROGRAMMES[lang]['prog-neck-mwf'].name) || '一三五頸肩背');
         return {
           programmeId: 'prog-neck-mwf',
-          text: `星期${names[day]}：建議做「一三五頸肩背」（計時大約 15 分鐘，連擺位大約 15–20 分鐘）。`
+          text: t('weekdayMwf', { w: dayLabel, name: mwfName })
         };
       }
+      const dailyProg = appState.programmes.find((item) => item.id === 'prog-neck-daily');
+      const dailyName = dailyProg
+        ? getLocalizedProgName(dailyProg)
+        : ((I18N.PROGRAMMES[lang] && I18N.PROGRAMMES[lang]['prog-neck-daily'] && I18N.PROGRAMMES[lang]['prog-neck-daily'].name) || '每日頸肩');
       return {
         programmeId: 'prog-neck-daily',
-        text: `星期${names[day]}：建議做「每日頸肩」（大約 5–8 分鐘）。`
+        text: t('weekdayDaily', { w: dayLabel, name: dailyName })
       };
     }
 
@@ -2103,11 +2398,11 @@
         ? appState.programmes.find((item) => item.id === suggestion.programmeId)
         : null;
       let text = suggestion.text;
-      if (match && appState.selectedProgrammeId === match.id) text += ' 而家揀咗呢個。';
-      if (suggestion.programmeId && !match) text += ' 如果清單冇呢個組合，可以去自訂頁撳「還原預設組合」。';
+      if (match && appState.selectedProgrammeId === match.id) text += t('weekdaySelectedSuffix');
+      if (suggestion.programmeId && !match) text += t('weekdayMissingSuffix');
       textEl.textContent = text;
       if (match && appState.selectedProgrammeId !== match.id) {
-        btn.textContent = `改用「${match.name}」`;
+        btn.textContent = t('weekdaySwitchBtn', { name: getLocalizedProgName(match) });
         btn.classList.remove('hidden');
         btn.onclick = () => selectProgramme(match.id);
       } else {
@@ -2119,25 +2414,28 @@
     function renderNeckLibrary() {
       const body = document.getElementById('neck-library-body');
       if (!body) return;
-      const cards = NECK_LIBRARY.map((ex, index) => `
+      const cards = NECK_LIBRARY.map((rawEx, index) => {
+        const ex = getLocalizedEx(rawEx);
+        return `
         <article class="rounded-2xl border border-slate-200 bg-slate-50 p-3">
           <div class="flex items-start justify-between gap-2">
             <div class="min-w-0">
               <h3 class="text-sm font-extrabold text-slate-900">${escapeHtml(ex.name)}</h3>
-              <p class="text-[11px] text-slate-600 mt-1 leading-relaxed">${escapeHtml(ex.detail.dose)}</p>
+              <p class="text-[11px] text-slate-600 mt-1 leading-relaxed">${escapeHtml(ex.detail && ex.detail.dose ? ex.detail.dose : formatDose(ex))}</p>
             </div>
-            <button type="button" onclick="openLibraryGuide(${index})" class="shrink-0 text-xs font-bold text-emerald-700 underline">睇說明</button>
+            <button type="button" onclick="openLibraryGuide(${index})" class="shrink-0 text-xs font-bold text-emerald-700 underline">${escapeHtml(t('btnViewGuide'))}</button>
           </div>
         </article>
-      `).join('');
-      const links = OVERVIEW_LINKS.map((link) => (
+      `;
+      }).join('');
+      const links = getOverviewLinks().map((link) => (
         `<a class="font-bold text-sky-700 underline" href="${escapeHtml(link.href)}" target="_blank" rel="noopener noreferrer">${escapeHtml(link.label)}</a>`
       )).join(' · ');
       body.innerHTML = `
-        <p class="text-xs leading-relaxed text-slate-600">${escapeHtml(SAFETY_TEXT)}</p>
-        <p class="text-xs leading-relaxed text-slate-600">俯臥 Y 係之後先考慮嘅進階，而家呢個計劃唔做。俯臥 T 可以用嚟代替靠牆天使。彈力帶划船可選，預設唔放入主流程；冇帶就做肩胛後收。</p>
+        <p class="text-xs leading-relaxed text-slate-600">${escapeHtml(getSafetyText())}</p>
+        <p class="text-xs leading-relaxed text-slate-600">${escapeHtml(t('neckLibNote'))}</p>
         <div class="space-y-2">${cards}</div>
-        <p class="text-[11px] leading-relaxed text-slate-500">延伸閱讀來自吳易澄醫師網站（sportsmedicine.tw），只係外出睇更多示範，唔係本頁內容。 ${links}</p>
+        <p class="text-[11px] leading-relaxed text-slate-500">${escapeHtml(t('neckLibExternal'))} ${links}</p>
       `;
     }
 
@@ -2147,25 +2445,30 @@
       document.getElementById('header-streak').textContent = streak;
 
       const now = new Date();
-      const weekDays = ['日', '一', '二', '三', '四', '五', '六'];
-      document.getElementById('header-date').textContent = `${now.getMonth() + 1}月${now.getDate()}日 (星期${weekDays[now.getDay()]})`;
+      const wk = t('weekdaysShort');
+      const dayLabel = Array.isArray(wk) ? wk[now.getDay()] : '';
+      document.getElementById('header-date').textContent = t('dateFormat', {
+        m: now.getMonth() + 1,
+        d: now.getDate(),
+        w: dayLabel
+      });
 
       const doneToday = appState.history.some(h => h.date === getTodayDateStr());
       const statusPill = document.getElementById('today-status-pill');
       if (doneToday) {
         statusPill.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-50 text-amber-700 border border-amber-200 mb-2';
-        statusPill.textContent = '✅ 今日已打卡完成！可再挑戰';
+        statusPill.textContent = t('statusDoneToday');
       } else {
         statusPill.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 mb-2';
-        statusPill.textContent = '● 今日待完成任務';
+        statusPill.textContent = t('statusTodoToday');
       }
 
       const remLabel = document.getElementById('today-reminder-label');
       if (appState.reminder.enabled) {
-        remLabel.textContent = `每日 ${appState.reminder.time} 準時提醒`;
+        remLabel.textContent = t('reminderSetAt', { time: appState.reminder.time });
         remLabel.className = 'text-sm font-bold text-sky-600';
       } else {
-        remLabel.textContent = '未開啟每日提醒';
+        remLabel.textContent = t('reminderUnset');
         remLabel.className = 'text-sm font-bold text-slate-600';
       }
 
@@ -2174,7 +2477,7 @@
       const safety = document.getElementById('neck-safety');
       const safetyText = document.getElementById('neck-safety-text');
       if (safety && safetyText) {
-        safetyText.textContent = SAFETY_TEXT;
+        safetyText.textContent = getSafetyText();
         safety.classList.toggle('hidden', !programmeUsesNeck(prog));
       }
 
@@ -2185,11 +2488,11 @@
           active
             ? 'bg-emerald-600 text-white border-emerald-600 shadow-md shadow-emerald-600/20'
             : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'
-        }">${escapeHtml(p.name)}</button>`;
+        }">${escapeHtml(getLocalizedProgName(p))}</button>`;
       }).join('');
 
-      document.getElementById('selected-prog-name').textContent = prog.name;
-      document.getElementById('selected-prog-desc').textContent = prog.desc || '自訂專屬訓練組合';
+      document.getElementById('selected-prog-name').textContent = getLocalizedProgName(prog);
+      document.getElementById('selected-prog-desc').textContent = getLocalizedProgDesc(prog) || t('defaultCustomDesc');
 
       let totalSets = 0;
       prog.exercises.forEach((ex) => {
@@ -2198,12 +2501,13 @@
       const totalEstSec = programmeEstimateSeconds(prog);
 
       const estMins = Math.max(1, Math.round(totalEstSec / 60));
-      document.getElementById('summary-duration').textContent = `~${estMins} 分鐘`;
-      document.getElementById('summary-exercises').textContent = `${prog.exercises.length} 個`;
-      document.getElementById('summary-sets').textContent = `${totalSets} 組`;
+      document.getElementById('summary-duration').textContent = t('valEstMins', { n: estMins });
+      document.getElementById('summary-exercises').textContent = t('valExCount', { n: prog.exercises.length });
+      document.getElementById('summary-sets').textContent = t('valSetCount', { n: totalSets });
 
       const listContainer = document.getElementById('today-exercise-list');
-      listContainer.innerHTML = prog.exercises.map((ex, idx) => {
+      listContainer.innerHTML = prog.exercises.map((rawEx, idx) => {
+        const ex = getLocalizedEx(rawEx);
         const doseLine = ex.detail && ex.detail.dose
           ? `<div class="text-[11px] text-slate-500 leading-relaxed mt-0.5">${escapeHtml(ex.detail.dose)}</div>`
           : '';
@@ -2220,8 +2524,8 @@
                 </div>
                 ${doseLine}
                 <div class="text-[11px] text-slate-500 mt-0.5">
-                  組間休息 ${ex.rest} 秒
-                  · <button type="button" onclick="openTodayExerciseGuide(${idx})" class="text-emerald-600 font-bold underline">睇說明</button>
+                  ${escapeHtml(t('restBetweenSets', { sec: ex.rest }))}
+                  · <button type="button" onclick="openTodayExerciseGuide(${idx})" class="text-emerald-600 font-bold underline">${escapeHtml(t('btnViewGuide'))}</button>
                 </div>
               </div>
             </div>
@@ -2274,63 +2578,64 @@
           active
             ? 'bg-emerald-600 text-white border-emerald-600 shadow-md shadow-emerald-600/20'
             : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'
-        }">${escapeHtml(p.name)}</button>`;
+        }">${escapeHtml(getLocalizedProgName(p))}</button>`;
       }).join('');
     }
 
     function renderInlineExerciseEditor(ex, idx) {
-      const valLabel = ex.type === 'time' ? '時間 (秒)' : ex.type === 'holds' ? '次數 (次)' : '次數 (下)';
-      const holdFields = ex.type === 'holds' ? `
+      const locEx = getLocalizedEx(ex);
+      const valLabel = locEx.type === 'time' ? t('unitTime') : locEx.type === 'holds' ? t('unitHolds') : t('unitReps');
+      const holdFields = locEx.type === 'holds' ? `
         <div class="grid grid-cols-2 gap-2">
           <div>
-            <label class="block text-[11px] text-slate-600 font-semibold mb-1">每次停留 (秒)</label>
-            <input id="edit-ex-hold" type="number" min="1" max="120" value="${Number(ex.holdSeconds) || 5}" class="w-full bg-white border border-slate-300 rounded-xl px-2.5 py-1.5 text-sm font-bold text-slate-900 tabular-nums focus:outline-none focus:border-emerald-500" />
+            <label class="block text-[11px] text-slate-600 font-semibold mb-1">${escapeHtml(t('labelHoldSec'))}</label>
+            <input id="edit-ex-hold" type="number" min="1" max="120" value="${Number(locEx.holdSeconds) || 5}" class="w-full bg-white border border-slate-300 rounded-xl px-2.5 py-1.5 text-sm font-bold text-slate-900 tabular-nums focus:outline-none focus:border-emerald-500" />
           </div>
           <div>
-            <label class="block text-[11px] text-slate-600 font-semibold mb-1">次間放鬆 (秒)</label>
-            <input id="edit-ex-release" type="number" min="0" max="30" value="${ex.releaseSeconds != null ? Number(ex.releaseSeconds) : 2}" class="w-full bg-white border border-slate-300 rounded-xl px-2.5 py-1.5 text-sm font-bold text-slate-900 tabular-nums focus:outline-none focus:border-emerald-500" />
+            <label class="block text-[11px] text-slate-600 font-semibold mb-1">${escapeHtml(t('labelReleaseSec'))}</label>
+            <input id="edit-ex-release" type="number" min="0" max="30" value="${locEx.releaseSeconds != null ? Number(locEx.releaseSeconds) : 2}" class="w-full bg-white border border-slate-300 rounded-xl px-2.5 py-1.5 text-sm font-bold text-slate-900 tabular-nums focus:outline-none focus:border-emerald-500" />
           </div>
         </div>
       ` : '';
-      const paceField = (ex.type === 'reps' && ex.paceSeconds) ? `
+      const paceField = (locEx.type === 'reps' && locEx.paceSeconds) ? `
         <div>
-          <label class="block text-[11px] text-slate-600 font-semibold mb-1">每下節奏 (秒/趟)</label>
-          <input id="edit-ex-pace" type="number" min="1" max="30" step="0.5" value="${Number(ex.paceSeconds)}" class="w-full bg-white border border-slate-300 rounded-xl px-2.5 py-1.5 text-sm font-bold text-slate-900 tabular-nums focus:outline-none focus:border-emerald-500" />
+          <label class="block text-[11px] text-slate-600 font-semibold mb-1">${escapeHtml(t('labelPaceSec'))}</label>
+          <input id="edit-ex-pace" type="number" min="1" max="30" step="0.5" value="${Number(locEx.paceSeconds)}" class="w-full bg-white border border-slate-300 rounded-xl px-2.5 py-1.5 text-sm font-bold text-slate-900 tabular-nums focus:outline-none focus:border-emerald-500" />
         </div>
       ` : '';
       return `
         <div class="bg-emerald-50/50 border-2 border-emerald-400 rounded-2xl p-3.5 space-y-2.5 shadow-sm">
           <div class="flex items-center justify-between">
-            <span class="text-xs font-extrabold text-emerald-800">✏️ 編輯動作 #${idx + 1}</span>
-            <button type="button" onclick="cancelEditExercise()" class="text-xs font-bold text-slate-500 hover:text-slate-800">取消</button>
+            <span class="text-xs font-extrabold text-emerald-800">${escapeHtml(t('editExHeading', { n: idx + 1 }))}</span>
+            <button type="button" onclick="cancelEditExercise()" class="text-xs font-bold text-slate-500 hover:text-slate-800">${escapeHtml(t('btnCancel'))}</button>
           </div>
           <div>
-            <label class="block text-[11px] text-slate-600 font-semibold mb-1">動作名稱</label>
-            <input id="edit-ex-name" type="text" value="${escapeHtml(ex.name || '')}" class="w-full bg-white border border-slate-300 rounded-xl px-2.5 py-1.5 text-sm font-bold text-slate-900 focus:outline-none focus:border-emerald-500" />
+            <label class="block text-[11px] text-slate-600 font-semibold mb-1">${escapeHtml(t('labelExName'))}</label>
+            <input id="edit-ex-name" type="text" value="${escapeHtml(locEx.name || '')}" class="w-full bg-white border border-slate-300 rounded-xl px-2.5 py-1.5 text-sm font-bold text-slate-900 focus:outline-none focus:border-emerald-500" />
           </div>
           <div class="grid grid-cols-3 gap-2">
             <div>
-              <label class="block text-[11px] text-slate-600 font-semibold mb-1">${valLabel}</label>
-              <input id="edit-ex-val" type="number" min="1" max="300" value="${Number(ex.value) || 1}" class="w-full bg-white border border-slate-300 rounded-xl px-2.5 py-1.5 text-sm font-bold text-slate-900 tabular-nums focus:outline-none focus:border-emerald-500" />
+              <label class="block text-[11px] text-slate-600 font-semibold mb-1">${escapeHtml(valLabel)}</label>
+              <input id="edit-ex-val" type="number" min="1" max="300" value="${Number(locEx.value) || 1}" class="w-full bg-white border border-slate-300 rounded-xl px-2.5 py-1.5 text-sm font-bold text-slate-900 tabular-nums focus:outline-none focus:border-emerald-500" />
             </div>
             <div>
-              <label class="block text-[11px] text-slate-600 font-semibold mb-1">組數 (組)</label>
-              <input id="edit-ex-sets" type="number" min="1" max="20" value="${Number(ex.sets) || 1}" class="w-full bg-white border border-slate-300 rounded-xl px-2.5 py-1.5 text-sm font-bold text-slate-900 tabular-nums focus:outline-none focus:border-emerald-500" />
+              <label class="block text-[11px] text-slate-600 font-semibold mb-1">${escapeHtml(t('labelSets'))}</label>
+              <input id="edit-ex-sets" type="number" min="1" max="20" value="${Number(locEx.sets) || 1}" class="w-full bg-white border border-slate-300 rounded-xl px-2.5 py-1.5 text-sm font-bold text-slate-900 tabular-nums focus:outline-none focus:border-emerald-500" />
             </div>
             <div>
-              <label class="block text-[11px] text-slate-600 font-semibold mb-1">組間休息 (秒)</label>
-              <input id="edit-ex-rest" type="number" min="3" max="180" value="${Number(ex.rest) || 10}" class="w-full bg-white border border-slate-300 rounded-xl px-2.5 py-1.5 text-sm font-bold text-slate-900 tabular-nums focus:outline-none focus:border-emerald-500" />
+              <label class="block text-[11px] text-slate-600 font-semibold mb-1">${escapeHtml(t('labelRest'))}</label>
+              <input id="edit-ex-rest" type="number" min="3" max="180" value="${Number(locEx.rest) || 10}" class="w-full bg-white border border-slate-300 rounded-xl px-2.5 py-1.5 text-sm font-bold text-slate-900 tabular-nums focus:outline-none focus:border-emerald-500" />
             </div>
           </div>
           ${holdFields}
           ${paceField}
           <div>
-            <label class="block text-[11px] text-slate-600 font-semibold mb-1">動作提示 (選填)</label>
-            <input id="edit-ex-cue" type="text" value="${escapeHtml(ex.cue || '')}" class="w-full bg-white border border-slate-300 rounded-xl px-2.5 py-1.5 text-xs text-slate-800 focus:outline-none focus:border-emerald-500" />
+            <label class="block text-[11px] text-slate-600 font-semibold mb-1">${escapeHtml(t('labelCueOpt'))}</label>
+            <input id="edit-ex-cue" type="text" value="${escapeHtml(locEx.cue || '')}" class="w-full bg-white border border-slate-300 rounded-xl px-2.5 py-1.5 text-xs text-slate-800 focus:outline-none focus:border-emerald-500" />
           </div>
           <div class="grid grid-cols-2 gap-2 pt-1">
-            <button type="button" onclick="cancelEditExercise()" class="py-2 rounded-xl bg-white border border-slate-300 text-slate-700 text-xs font-bold hover:bg-slate-100">取消</button>
-            <button type="button" onclick="saveEditedExercise(${idx})" class="py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold">儲存修改</button>
+            <button type="button" onclick="cancelEditExercise()" class="py-2 rounded-xl bg-white border border-slate-300 text-slate-700 text-xs font-bold hover:bg-slate-100">${escapeHtml(t('btnCancel'))}</button>
+            <button type="button" onclick="saveEditedExercise(${idx})" class="py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold">${escapeHtml(t('btnSaveChanges'))}</button>
           </div>
         </div>
       `;
@@ -2358,7 +2663,7 @@
 
       const name = (nameInput ? nameInput.value : '').trim();
       if (!name) {
-        showToast('⚠️ 動作名稱唔可以留空', 'amber');
+        showToast(t('toastEmptyName'), 'amber');
         return;
       }
       const nextVal = Math.max(1, parseInt(valInput ? valInput.value : ex.value, 10) || ex.value);
@@ -2394,7 +2699,7 @@
       editingExerciseIndex = null;
       saveState();
       renderCustomView();
-      showToast(`✅ 已更新「${ex.name}」`);
+      showToast(t('toastUpdatedEx', { name: getLocalizedEx(ex).name }));
     }
 
     function renderCustomView() {
@@ -2403,23 +2708,24 @@
         editingExerciseIndex = null;
       }
       renderCustomProgrammePills(prog);
-      document.getElementById('edit-prog-name').value = prog.name;
+      document.getElementById('edit-prog-name').value = getLocalizedProgName(prog);
       const descEl = document.getElementById('edit-prog-desc');
-      if (descEl) descEl.value = prog.desc || '';
+      if (descEl) descEl.value = getLocalizedProgDesc(prog);
       document.getElementById('btn-delete-prog').disabled = appState.programmes.length <= 1;
       document.getElementById('btn-delete-prog').classList.toggle('opacity-40', appState.programmes.length <= 1);
 
       const list = document.getElementById('custom-exercise-list');
       renderPresetChips();
       if (prog.exercises.length === 0) {
-        list.innerHTML = `<div class="text-center py-6 text-xs text-slate-400 bg-slate-50 rounded-2xl border border-dashed border-slate-300">此組合暫無動作，請喺下方加入新動作！</div>`;
+        list.innerHTML = `<div class="text-center py-6 text-xs text-slate-400 bg-slate-50 rounded-2xl border border-dashed border-slate-300">${escapeHtml(t('customEmptyList'))}</div>`;
         return;
       }
 
-      list.innerHTML = prog.exercises.map((ex, idx) => {
+      list.innerHTML = prog.exercises.map((rawEx, idx) => {
         if (editingExerciseIndex === idx) {
-          return renderInlineExerciseEditor(ex, idx);
+          return renderInlineExerciseEditor(rawEx, idx);
         }
+        const ex = getLocalizedEx(rawEx);
         return `
           <div class="flex items-center justify-between bg-white border border-slate-200 rounded-2xl p-3.5 gap-2 shadow-sm">
             <div class="flex items-center gap-3 min-w-0">
@@ -2432,13 +2738,13 @@
                   <span class="text-sm font-extrabold text-slate-900 truncate">${escapeHtml(ex.name)}</span>
                   ${ex.gifUrl ? '<span class="px-1.5 py-0.5 text-[10px] font-bold rounded bg-sky-100 text-sky-700 shrink-0">GIF</span>' : ''}
                 </div>
-                <div class="text-xs text-emerald-600 font-bold tabular-nums">${escapeHtml(formatDose(ex))} <span class="text-slate-400 font-normal">· 休 ${ex.rest}秒</span></div>
+                <div class="text-xs text-emerald-600 font-bold tabular-nums">${escapeHtml(formatDose(ex))} <span class="text-slate-400 font-normal">· ${escapeHtml(t('restShort', { sec: ex.rest }))}</span></div>
               </div>
             </div>
             <div class="flex items-center gap-1 shrink-0">
-              <button type="button" onclick="startEditExercise(${idx})" class="px-2.5 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-xs font-bold">編輯</button>
-              <button type="button" onclick="openTodayExerciseGuide(${idx})" class="px-2.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold">說明</button>
-              <button type="button" onclick="removeExercise(${idx})" class="px-2.5 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs font-bold">移除</button>
+              <button type="button" onclick="startEditExercise(${idx})" class="px-2.5 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-xs font-bold">${escapeHtml(t('btnEdit'))}</button>
+              <button type="button" onclick="openTodayExerciseGuide(${idx})" class="px-2.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold">${escapeHtml(t('btnGuideShort'))}</button>
+              <button type="button" onclick="removeExercise(${idx})" class="px-2.5 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs font-bold">${escapeHtml(t('btnRemove'))}</button>
             </div>
           </div>
         `;
@@ -2447,12 +2753,12 @@
 
     function renameCurrentProgramme(newName) {
       const prog = getSelectedProgramme();
-      prog.name = newName.trim() || '未命名組合';
+      prog.name = newName.trim() || t('unnamedProg');
       saveState();
       const container = document.getElementById('custom-programme-pills');
       if (container) {
         const pill = container.querySelector(`[data-prog-pill="${prog.id}"]`);
-        if (pill) pill.textContent = prog.name;
+        if (pill) pill.textContent = getLocalizedProgName(prog);
       }
     }
 
@@ -2464,14 +2770,16 @@
 
     function createNewProgramme() {
       const newId = 'prog-' + Date.now();
+      const locChin = (I18N.EXERCISES[getLang()] && I18N.EXERCISES[getLang()].chin3) || {};
       appState.programmes.push({
         id: newId,
-        name: `自訂組合 #${appState.programmes.length + 1}`,
-        desc: '個人專屬訓練菜單',
+        name: t('newCustomProgName', { n: appState.programmes.length + 1 }),
+        desc: t('newCustomProgDesc'),
         exercises: [
           {
             id: 'ex-' + Date.now(),
-            name: '收下巴 Chin Tuck',
+            i18nKey: 'chin3',
+            name: locChin.name || '收下巴 Chin Tuck',
             type: 'time',
             value: 3,
             sets: 3,
@@ -2479,7 +2787,7 @@
             anim: 'chintuck',
             gifUrl: 'assets/img/chin-tuck.webp',
             compareUrl: 'assets/img/chin-tuck-compare.jpg',
-            cue: '頭水平向後收，向前望，唔好低頭或仰頭'
+            cue: locChin.cue || '頭水平向後收，向前望，唔好低頭或仰頭'
           }
         ]
       });
@@ -2487,7 +2795,7 @@
       editingExerciseIndex = null;
       saveState();
       renderCustomView();
-      showToast('✨ 已建立新運動組合');
+      showToast(t('toastCreatedProg'));
     }
 
     function deleteCurrentProgramme() {
@@ -2503,7 +2811,7 @@
       editingExerciseIndex = null;
       saveState();
       renderCustomView();
-      showToast('🗑️ 已刪除組合');
+      showToast(t('toastDeletedProg'));
     }
 
     function resetDefaultProgrammes() {
@@ -2519,7 +2827,7 @@
       editingExerciseIndex = null;
       saveState();
       renderCustomView();
-      showToast('已還原預設組合。你另外新增嘅組合同打卡紀錄仍然保留。');
+      showToast(t('toastResetDefaults'));
     }
 
     function moveExercise(index, direction) {
@@ -2543,12 +2851,15 @@
     }
 
     function updateNewExUnitLabel() {
-      const type = document.getElementById('new-ex-type').value;
+      const typeEl = document.getElementById('new-ex-type');
       const label = document.getElementById('new-ex-val-label');
-      if (type === 'time') label.textContent = '時間 (秒)';
-      else if (type === 'holds') label.textContent = '次數 (次)';
-      else label.textContent = '次數 (下)';
-      document.getElementById('new-ex-hold-wrap').classList.toggle('hidden', type !== 'holds');
+      const holdWrap = document.getElementById('new-ex-hold-wrap');
+      if (!typeEl || !label) return;
+      const type = typeEl.value;
+      if (type === 'time') label.textContent = t('unitTime');
+      else if (type === 'holds') label.textContent = t('unitHolds');
+      else label.textContent = t('unitReps');
+      if (holdWrap) holdWrap.classList.toggle('hidden', type !== 'holds');
       if (!applyingPreset) {
         pendingPresetExtra = null;
         const note = document.getElementById('preset-dose-note');
@@ -2559,32 +2870,39 @@
     function renderPresetChips() {
       const row = document.getElementById('preset-chip-row');
       if (!row) return;
+      const lang = getLang();
       row.innerHTML = PRESETS.map((preset) => {
+        const loc = I18N.EXERCISES[lang] && I18N.EXERCISES[lang][preset.key];
+        const chipLabel = (loc && loc.presetLabel) || preset.label;
         const cls = preset.neck
           ? 'bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border-emerald-200 font-bold'
           : 'bg-white border-slate-200 hover:bg-slate-100 text-slate-700 font-medium';
-        return `<button type="button" onclick="applyPreset('${preset.key}')" class="text-xs px-2.5 py-1 rounded-lg border ${cls}">${escapeHtml(preset.label)}</button>`;
+        return `<button type="button" onclick="applyPreset('${preset.key}')" class="text-xs px-2.5 py-1 rounded-lg border ${cls}">${escapeHtml(chipLabel)}</button>`;
       }).join('');
     }
 
     function applyPreset(key) {
       const preset = PRESETS.find((item) => item.key === key);
       if (!preset) return;
+      const lang = getLang();
+      const loc = I18N.EXERCISES[lang] && I18N.EXERCISES[lang][preset.key];
       applyingPreset = true;
       if (preset.exercise) {
-        const ex = preset.exercise;
+        const ex = getLocalizedEx(preset.exercise);
         fillPresetExercise(ex.name, ex.type, ex.value, ex.sets, ex.rest, ex.anim, ex.gifUrl || '', ex.cue || '');
         document.getElementById('new-ex-hold').value = ex.holdSeconds || 5;
-        pendingPresetExtra = ex;
+        pendingPresetExtra = { ...preset.exercise, i18nKey: preset.key };
       } else {
-        fillPresetExercise(preset.name, preset.type, preset.value, preset.sets, preset.rest, preset.anim, preset.gifUrl || '', preset.cue || '');
+        const pName = (loc && loc.name) || preset.name;
+        const pCue = (loc && loc.cue !== undefined) ? loc.cue : (preset.cue || '');
+        fillPresetExercise(pName, preset.type, preset.value, preset.sets, preset.rest, preset.anim, preset.gifUrl || '', pCue);
         document.getElementById('new-ex-hold').value = 5;
-        pendingPresetExtra = preset.extra || null;
+        pendingPresetExtra = { ...(preset.extra || {}), i18nKey: preset.key };
       }
       updateNewExUnitLabel();
       applyingPreset = false;
       const note = document.getElementById('preset-dose-note');
-      if (note) note.textContent = preset.note || '';
+      if (note) note.textContent = (loc && loc.presetNote) || preset.note || '';
     }
 
     function fillPresetExercise(name, type, val, sets, rest, anim, gifUrl = '', cue = '') {
@@ -2607,13 +2925,13 @@
       if (file.size > MAX_CUSTOM_GIF_BYTES) {
         event.target.value = '';
         document.getElementById('new-ex-gif-url').value = '';
-        showToast('⚠️ 圖片檔案超過 1.5MB，請壓縮後再上傳以免超出瀏覽器儲存上限', 'amber');
+        showToast(t('toastGifTooBig'), 'amber');
         return;
       }
       const reader = new FileReader();
       reader.onload = function(e) {
         document.getElementById('new-ex-gif-url').value = e.target.result;
-        showToast('🖼️ 已載入示範 GIF / 圖片');
+        showToast(t('toastGifLoaded'));
       };
       reader.readAsDataURL(file);
     }
@@ -2651,6 +2969,7 @@
       }
       if (pendingPresetExtra) {
         const src = pendingPresetExtra;
+        if (src.i18nKey || src.key) exercise.i18nKey = src.i18nKey || src.key;
         if (src.compareUrl) exercise.compareUrl = src.compareUrl;
         if (src.detail) exercise.detail = cloneData(src.detail);
         if (src.readMore) exercise.readMore = src.readMore;
@@ -2677,7 +2996,7 @@
       document.getElementById('new-ex-file').value = '';
       const note = document.getElementById('preset-dose-note');
       if (note) note.textContent = '';
-      showToast(`✅ 已加入「${name}」`);
+      showToast(t('toastAddedEx', { name }));
     }
 
     /* =========================================================================
@@ -2732,7 +3051,12 @@
       const month = calendarViewMonth;
 
       const labelBtn = document.getElementById('btn-cal-label');
-      if (labelBtn) labelBtn.textContent = `${year}年${month + 1}月`;
+      if (labelBtn) {
+        labelBtn.textContent = t('calMonthLabel', {
+          y: year,
+          m: getLang() === 'en' ? String(month + 1).padStart(2, '0') : (month + 1)
+        });
+      }
       const nextBtn = document.getElementById('btn-cal-next');
       if (nextBtn) nextBtn.disabled = isCurrentMonth;
 
@@ -2752,8 +3076,8 @@
       const summaryEl = document.getElementById('calendar-month-summary');
       if (summaryEl) {
         summaryEl.textContent = activeDaysCount > 0
-          ? `本月完成 ${activeDaysCount} 天 · 共 ${monthSetsTotal} 組`
-          : '本月仲未有打卡紀錄';
+          ? t('calSummaryActive', { days: activeDaysCount, sets: monthSetsTotal })
+          : t('calSummaryEmpty');
       }
 
       const firstWeekday = new Date(year, month, 1).getDay();
@@ -2786,7 +3110,7 @@
           cellCls = 'bg-transparent border-transparent text-slate-400 opacity-45';
         } else if (isSunday) {
           cellCls = 'bg-sky-50 border-sky-200 text-sky-700 hover:bg-sky-100';
-          subLabel = '休';
+          subLabel = t('labelRestShort');
         }
 
         const todayRing = isToday ? 'ring-2 ring-emerald-500 ring-offset-1' : '';
@@ -2803,7 +3127,7 @@
           cells.push(`
             <button type="button" onclick="selectCalendarDate('${dateStr}')" class="h-10 rounded-xl border flex flex-col items-center justify-center leading-none tabular-nums transition active:scale-95 ${cellCls} ${ringCls}">
               <span class="text-xs font-extrabold">${day}</span>
-              ${subLabel ? `<span class="text-[9px] font-bold mt-0.5 leading-none opacity-90">${subLabel}</span>` : ''}
+              ${subLabel ? `<span class="text-[9px] font-bold mt-0.5 leading-none opacity-90">${escapeHtml(subLabel)}</span>` : ''}
             </button>
           `);
         }
@@ -2820,8 +3144,9 @@
       }
       const pickedEntries = byDate.get(selectedCalendarDate) || [];
       const parts = selectedCalendarDate.split('-');
-      const prettyDate = `${parseInt(parts[1], 10)}月${parseInt(parts[2], 10)}日`;
-      const pickedDateObj = new Date(parseInt(parts[0], 10), parseInt(parts[1], 10) - 1, parseInt(parts[2], 10), 12, 0, 0);
+      const mNum = parseInt(parts[1], 10);
+      const dNum = parseInt(parts[2], 10);
+      const pickedDateObj = new Date(parseInt(parts[0], 10), mNum - 1, dNum, 12, 0, 0);
       const isPickedSunday = pickedDateObj.getDay() === 0;
 
       detailEl.classList.remove('hidden');
@@ -2830,17 +3155,18 @@
           const dur = Math.max(0, Number(h.durationSec) || 0);
           const mins = Math.floor(dur / 60);
           const secs = dur % 60;
-          const timeStr = `${mins}分${String(secs).padStart(2, '0')}秒`;
+          const timeStr = t('historyDuration', { m: mins, s: String(secs).padStart(2, '0') });
+          const setsText = t('historySetsDone', { n: Number(h.sets) || 0 });
           return `<div class="flex items-center justify-between gap-2">
-            <span class="font-bold text-slate-900 truncate">${escapeHtml(h.progName || '未命名組合')}</span>
-            <span class="shrink-0 text-emerald-600 font-bold tabular-nums">${Number(h.sets) || 0} 組 · ${timeStr}</span>
+            <span class="font-bold text-slate-900 truncate">${escapeHtml(h.progName || t('unnamedProg'))}</span>
+            <span class="shrink-0 text-emerald-600 font-bold tabular-nums">${escapeHtml(setsText)} · ${escapeHtml(timeStr)}</span>
           </div>`;
         }).join('');
-        detailEl.innerHTML = `<div class="text-[11px] font-bold text-slate-500 mb-1">${prettyDate} 打卡紀錄</div><div class="space-y-1">${itemsHtml}</div>`;
+        detailEl.innerHTML = `<div class="text-[11px] font-bold text-slate-500 mb-1">${escapeHtml(t('calDetailTitle', { m: mNum, d: dNum }))}</div><div class="space-y-1">${itemsHtml}</div>`;
       } else if (isPickedSunday) {
-        detailEl.innerHTML = `<span class="font-bold text-sky-700">${prettyDate}（星期日休息日）</span>：休息唔會斷連續打卡 🛡️`;
+        detailEl.innerHTML = `<span class="font-bold text-sky-700">${escapeHtml(t('calDetailRest', { m: mNum, d: dNum }))}</span>${escapeHtml(t('calDetailRestDesc'))}`;
       } else {
-        detailEl.innerHTML = `<span class="font-bold text-slate-800">${prettyDate}</span>：當日未有打卡紀錄。`;
+        detailEl.innerHTML = `<span class="font-bold text-slate-800">${escapeHtml(t('calDetailEmpty', { m: mNum, d: dNum }))}</span>${escapeHtml(t('calDetailEmptyDesc'))}`;
       }
     }
 
@@ -2856,7 +3182,8 @@
       document.getElementById('header-streak').textContent = streak;
 
       const chartContainer = document.getElementById('weekly-chart');
-      const dayLabels = ['日', '一', '二', '三', '四', '五', '六'];
+      const wk = t('weekdaysShort');
+      const dayLabels = Array.isArray(wk) ? wk : ['日', '一', '二', '三', '四', '五', '六'];
       const daysData = [];
       let maxSets = 6;
 
@@ -2868,7 +3195,7 @@
           .reduce((sum, h) => sum + (h.sets || 1), 0);
         if (setsDone > maxSets) maxSets = setsDone;
         daysData.push({
-          label: i === 0 ? '今日' : dayLabels[dateObj.getDay()],
+          label: i === 0 ? t('labelToday') : dayLabels[dateObj.getDay()],
           sets: setsDone,
           isToday: i === 0,
           isSunday: dateObj.getDay() === 0
@@ -2882,15 +3209,15 @@
           : d.isSunday
             ? 'bg-sky-100 border border-sky-200'
             : 'bg-slate-200';
-        const topLabel = d.sets > 0 ? `${d.sets}組` : (d.isSunday ? '休' : '');
+        const topLabel = d.sets > 0 ? t('setsSuffix', { n: d.sets }) : (d.isSunday ? t('labelRestShort') : '');
         const topColor = d.sets > 0 ? 'text-emerald-600' : (d.isSunday ? 'text-sky-600' : 'text-slate-400');
         return `
           <div class="flex flex-col items-center justify-end h-full gap-1.5">
-            <span class="text-[10px] font-bold tabular-nums h-3.5 leading-none ${topColor}">${topLabel}</span>
+            <span class="text-[10px] font-bold tabular-nums h-3.5 leading-none ${topColor}">${escapeHtml(topLabel)}</span>
             <div class="flex-1 w-full flex items-end justify-center">
               <div class="w-full max-w-[28px] rounded-t-lg transition-all duration-500 ${barColor}" style="height: ${heightPct}%"></div>
             </div>
-            <span class="text-[11px] font-bold ${d.isToday ? 'text-slate-900' : (d.isSunday ? 'text-sky-600' : 'text-slate-400')}">${d.label}</span>
+            <span class="text-[11px] font-bold ${d.isToday ? 'text-slate-900' : (d.isSunday ? 'text-sky-600' : 'text-slate-400')}">${escapeHtml(d.label)}</span>
           </div>
         `;
       }).join('');
@@ -2900,38 +3227,45 @@
       document.getElementById('reminder-enabled-toggle').checked = appState.reminder.enabled;
       document.getElementById('reminder-time-input').value = appState.reminder.time || '19:30';
 
-      if ('Notification' in window) {
-        const perm = Notification.permission;
-        const statusEl = document.getElementById('notif-permission-status');
-        if (perm === 'granted') {
-          statusEl.textContent = '✅ 瀏覽器通知權限已開啟！到點會彈出提醒。';
-          statusEl.className = 'text-[11px] text-emerald-600 font-medium';
-        } else if (perm === 'denied') {
-          statusEl.textContent = '⚠️ 瀏覽器通知已被封鎖，App 內仍會彈出視覺提醒橫幅。';
-          statusEl.className = 'text-[11px] text-amber-600 font-medium';
+      const statusEl = document.getElementById('notif-permission-status');
+      if (statusEl) {
+        if ('Notification' in window) {
+          const perm = Notification.permission;
+          if (perm === 'granted') {
+            statusEl.textContent = t('notifGranted');
+            statusEl.className = 'text-[11px] text-emerald-600 font-medium';
+          } else if (perm === 'denied') {
+            statusEl.textContent = t('notifDenied');
+            statusEl.className = 'text-[11px] text-amber-600 font-medium';
+          } else {
+            statusEl.textContent = t('notifDefaultTip');
+            statusEl.className = 'text-[11px] text-slate-500 leading-relaxed';
+          }
+        } else {
+          statusEl.textContent = t('notifDefaultTip');
         }
       }
 
       const histList = document.getElementById('history-list');
       if (appState.history.length === 0) {
-        histList.innerHTML = `<div class="text-slate-400 py-3 text-center">仲未有完成紀錄，快啲去今日運動頁撳 START 啦！</div>`;
+        histList.innerHTML = `<div class="text-slate-400 py-3 text-center">${escapeHtml(t('historyEmpty'))}</div>`;
       } else {
         const recent = [...appState.history].reverse().slice(0, 7);
         histList.innerHTML = recent.map(h => {
           const dur = Math.max(0, Number(h.durationSec) || 0);
           const mins = Math.floor(dur / 60);
           const secs = dur % 60;
-          const timeStr = `${mins}分${String(secs).padStart(2, '0')}秒`;
+          const timeStr = t('historyDuration', { m: mins, s: String(secs).padStart(2, '0') });
           const setsNum = Number(h.sets) || 0;
           return `
             <div class="flex items-center justify-between bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5">
               <div>
-                <div class="font-bold text-slate-900">${escapeHtml(h.progName || '未命名組合')}</div>
+                <div class="font-bold text-slate-900">${escapeHtml(h.progName || t('unnamedProg'))}</div>
                 <div class="text-[11px] text-slate-500">${escapeHtml(h.date || '')}</div>
               </div>
               <div class="text-right">
-                <div class="font-bold text-emerald-600">${setsNum} 組完成</div>
-                <div class="text-[11px] text-slate-500 tabular-nums">${timeStr}</div>
+                <div class="font-bold text-emerald-600">${escapeHtml(t('historySetsDone', { n: setsNum }))}</div>
+                <div class="text-[11px] text-slate-500 tabular-nums">${escapeHtml(timeStr)}</div>
               </div>
             </div>
           `;
@@ -2945,34 +3279,34 @@
       saveState();
       renderTodayView();
       if (appState.reminder.enabled) {
-        showToast(`⏰ 已設定每日 ${appState.reminder.time} 提醒做運動`, 'sky');
+        showToast(t('toastReminderOn', { time: appState.reminder.time }), 'sky');
       } else {
-        showToast('已關閉每日提醒');
+        showToast(t('toastReminderOff'));
       }
     }
 
     function requestNotificationPermission() {
       if (!('Notification' in window)) {
-        showToast('此瀏覽器不支援系統通知，將使用網頁內提醒', 'sky');
+        showToast(t('toastNotifUnsupported'), 'sky');
         return;
       }
       Notification.requestPermission().then(permission => {
         renderStatsView();
         if (permission === 'granted') {
-          showToast('✅ 已成功授權瀏覽器通知！');
+          showToast(t('toastNotifGranted'));
         } else {
-          showToast('未獲系統通知權限，將使用畫面提示', 'sky');
+          showToast(t('toastNotifFallback'), 'sky');
         }
       });
     }
 
     function triggerTestReminder() {
       playPhaseTransition();
-      showToast('⚡ 每日動一動時間到！今日只需幾分鐘，一齊做運動啦！', 'sky');
+      showToast(t('toastReminderFire'), 'sky');
       if ('Notification' in window && Notification.permission === 'granted') {
         try {
-          new Notification('每日動一動 DailyFit ⚡', {
-            body: '今日運動時間到啦！撳入嚟跟住倒數做完今日組合 💪'
+          new Notification(t('notifTitle'), {
+            body: t('notifBody')
           });
         } catch (e) {}
       }
@@ -3001,16 +3335,13 @@
       const fmtUtc = (d) => `${d.getUTCFullYear()}${pad(d.getUTCMonth() + 1)}${pad(d.getUTCDate())}T${pad(d.getUTCHours())}${pad(d.getUTCMinutes())}${pad(d.getUTCSeconds())}Z`;
 
       const cleanUrl = /^https?:\/\//i.test(pageUrl || '') ? pageUrl : '';
-      const descParts = [
-        '每日動一動 DailyFit 運動提醒。',
-        '星期一、三、五：一三五頸肩背（約 15 分鐘）；星期二、四、六：每日頸肩（約 5–8 分鐘）；星期日建議休息。'
-      ];
-      if (cleanUrl) descParts.push(`開啟網頁：${cleanUrl}`);
+      const descParts = [t('icsDesc1'), t('icsDesc2')];
+      if (cleanUrl) descParts.push(t('icsOpenUrl', { url: cleanUrl }));
 
       const lines = [
         'BEGIN:VCALENDAR',
         'VERSION:2.0',
-        'PRODID:-//DailyFit//HK Daily Reminder//ZH',
+        'PRODID:-//DailyFit//Daily Reminder//EN',
         'CALSCALE:GREGORIAN',
         'METHOD:PUBLISH',
         'BEGIN:VEVENT',
@@ -3019,13 +3350,13 @@
         `DTSTART:${fmtLocal(start)}`,
         `DTEND:${fmtLocal(end)}`,
         'RRULE:FREQ=DAILY',
-        `SUMMARY:${escapeIcsText('每日動一動 DailyFit ⚡')}`,
+        `SUMMARY:${escapeIcsText(t('icsSummary'))}`,
         `DESCRIPTION:${escapeIcsText(descParts.join('\n'))}`,
         ...(cleanUrl ? [`URL:${cleanUrl}`] : []),
         'BEGIN:VALARM',
         'TRIGGER:PT0M',
         'ACTION:DISPLAY',
-        `DESCRIPTION:${escapeIcsText('DailyFit 運動時間到啦！')}`,
+        `DESCRIPTION:${escapeIcsText(t('icsAlarm'))}`,
         'END:VALARM',
         'END:VEVENT',
         'END:VCALENDAR',
@@ -3052,7 +3383,7 @@
       const pageUrl = (typeof window !== 'undefined' && window.location && window.location.href) ? window.location.href : '';
       const ics = buildDailyReminderIcs(timeVal, pageUrl);
       triggerBlobDownload(ics, 'text/calendar;charset=utf-8', 'dailyfit-reminder.ics');
-      showToast(`📅 已下載每日 ${timeVal} 日曆提醒檔 (.ics)，打開即可加入日曆`, 'emerald');
+      showToast(t('toastIcsDone', { time: timeVal }), 'emerald');
     }
 
     function exportBackupJson() {
@@ -3064,7 +3395,7 @@
       };
       const filename = `dailyfit-backup-${getTodayDateStr()}.json`;
       triggerBlobDownload(JSON.stringify(payload, null, 2), 'application/json;charset=utf-8', filename);
-      showToast(`💾 已匯出備份檔 ${filename}`);
+      showToast(t('toastBackupExported', { file: filename }));
     }
 
     function triggerImportBackup() {
@@ -3075,13 +3406,13 @@
     function validateAndApplyBackup(parsed) {
       const rawData = (parsed && parsed.data && typeof parsed.data === 'object') ? parsed.data : parsed;
       if (!rawData || !Array.isArray(rawData.programmes) || rawData.programmes.length === 0) {
-        return { ok: false, error: '備份檔格式唔正確或缺少運動組合資料' };
+        return { ok: false, error: t('backupErrFormat') };
       }
       const validProgrammes = rawData.programmes.filter(
         (p) => p && typeof p.id === 'string' && typeof p.name === 'string' && Array.isArray(p.exercises)
       );
       if (validProgrammes.length === 0) {
-        return { ok: false, error: '備份檔內冇有效嘅運動組合' };
+        return { ok: false, error: t('backupErrNoProgs') };
       }
       const patchedProgrammes = validProgrammes.map((prog) => patchSavedProgramme(prog).programme);
       const history = Array.isArray(rawData.history)
@@ -3090,6 +3421,7 @@
       const selectedId = patchedProgrammes.some((p) => p.id === rawData.selectedProgrammeId)
         ? rawData.selectedProgrammeId
         : patchedProgrammes[0].id;
+      const importedLang = normalizeLangCode(rawData.lang);
 
       const prevState = cloneData(appState);
       appState = {
@@ -3099,6 +3431,7 @@
         soundEnabled: rawData.soundEnabled !== undefined ? Boolean(rawData.soundEnabled) : appState.soundEnabled,
         voiceEnabled: rawData.voiceEnabled !== undefined ? Boolean(rawData.voiceEnabled) : appState.voiceEnabled,
         theme: (rawData.theme === 'auto' || rawData.theme === 'light' || rawData.theme === 'dark') ? rawData.theme : appState.theme,
+        lang: importedLang || appState.lang,
         repPaceSeconds: Number(rawData.repPaceSeconds) > 0 ? Number(rawData.repPaceSeconds) : appState.repPaceSeconds,
         mergedDefaultIds: Array.isArray(rawData.mergedDefaultIds) ? rawData.mergedDefaultIds : appState.mergedDefaultIds,
         reminder: {
@@ -3109,13 +3442,16 @@
       };
       if (!saveState()) {
         appState = prevState;
-        return { ok: false, error: '儲存空間不足，未能還原備份' };
+        return { ok: false, error: t('backupErrQuota') };
       }
       editingExerciseIndex = null;
+      applyStaticTranslations();
       updateSoundIcons();
       updateVoiceIcons();
       applyTheme();
+      updateNewExUnitLabel();
       renderTodayView();
+      renderCustomView();
       renderStatsView();
       return { ok: true, programmesCount: patchedProgrammes.length, historyCount: history.length };
     }
@@ -3129,12 +3465,12 @@
           const parsed = JSON.parse(String(e.target.result || ''));
           const result = validateAndApplyBackup(parsed);
           if (result.ok) {
-            showToast(`✅ 已還原 ${result.programmesCount} 個組合、${result.historyCount} 筆打卡紀錄`);
+            showToast(t('toastBackupRestored', { progs: result.programmesCount, hist: result.historyCount }));
           } else {
             showToast(`⚠️ ${result.error}`, 'amber');
           }
         } catch (err) {
-          showToast('⚠️ 無法讀取備份檔，請確認係有效嘅 JSON 檔案', 'amber');
+          showToast(t('toastBackupBadJson'), 'amber');
         } finally {
           event.target.value = '';
         }
@@ -3177,33 +3513,44 @@
     let currentRepCount = 0;
 
     function stepPreview(ex, setNumber) {
-      const noun = ex.setNoun || '組';
-      return `${ex.name} · 第 ${setNumber}/${ex.sets} ${noun}（${previewDose(ex)}）`;
+      const locEx = getLocalizedEx(ex);
+      const noun = formatSetNoun(locEx.setNoun, 1);
+      return t('stepPreviewFmt', {
+        name: locEx.name,
+        s: setNumber,
+        total: locEx.sets,
+        noun,
+        nounCap: capitalizeWord(noun),
+        dose: previewDose(locEx)
+      });
     }
 
     function buildWorkoutQueue(programme) {
       const queue = [];
+      const exercises = (programme.exercises || []).map((item) => getLocalizedEx(item));
+      const defaultReleaseCue = getLang() === 'en' ? 'Relax' : (getLang() === 'zh-CN' ? '放松' : '放鬆');
 
       // Step 0: 3-2-1 Ready Countdown (Show first exercise's GIF right away so user gets into position!)
-      const firstEx = programme.exercises[0];
+      const firstEx = exercises[0];
       queue.push({
         phase: 'prep',
-        title: firstEx ? `準備：${firstEx.name}` : '準備就緒',
-        subtitle: '擺好姿勢，3 秒後立即開始！',
+        prepName: firstEx ? firstEx.name : '',
+        title: firstEx ? t('prepTitlePrefix', { name: firstEx.name }) : t('prepTitleFallback'),
+        subtitle: t('prepSubtitle'),
         duration: 3,
-        nextPreview: firstEx ? stepPreview(firstEx, 1) : '完成',
+        nextPreview: firstEx ? stepPreview(firstEx, 1) : t('nextDone'),
         anim: firstEx ? firstEx.anim : 'jump',
         gifUrl: firstEx ? (firstEx.gifUrl || '') : '',
         cue: firstEx ? (firstEx.cue || '') : '',
         guideEx: firstEx ? cloneData(firstEx) : null
       });
 
-      programme.exercises.forEach((ex, exIdx) => {
+      exercises.forEach((ex, exIdx) => {
         for (let s = 1; s <= ex.sets; s++) {
           const isLastSetOfExercise = (s === ex.sets);
-          const isVeryLastStep = isLastSetOfExercise && (exIdx === programme.exercises.length - 1);
+          const isVeryLastStep = isLastSetOfExercise && (exIdx === exercises.length - 1);
 
-          let nextText = '完成今日運動！';
+          let nextText = t('nextDone');
           let nextGif = '';
           let nextAnim = 'jump';
           let nextGuide = null;
@@ -3215,8 +3562,8 @@
             nextAnim = ex.anim || 'jump';
             nextGuide = cloneData(ex);
             nextExName = ex.name;
-          } else if (exIdx + 1 < programme.exercises.length) {
-            const nextEx = programme.exercises[exIdx + 1];
+          } else if (exIdx + 1 < exercises.length) {
+            const nextEx = exercises[exIdx + 1];
             nextText = stepPreview(nextEx, 1);
             nextGif = nextEx.gifUrl || '';
             nextAnim = nextEx.anim || 'jump';
@@ -3233,8 +3580,8 @@
             holdSeconds: ex.holdSeconds || 0,
             releaseSeconds: ex.releaseSeconds != null ? ex.releaseSeconds : 2,
             repLabels: ex.repLabels || null,
-            releaseCue: ex.releaseCue || '放鬆',
-            setNoun: ex.setNoun || '組',
+            releaseCue: ex.releaseCue || defaultReleaseCue,
+            setNoun: ex.setNoun || formatSetNoun('組', 1),
             paceSeconds: ex.paceSeconds || 0,
             setNum: s,
             totalSets: ex.sets,
@@ -3248,7 +3595,7 @@
           if (!isVeryLastStep) {
             queue.push({
               phase: 'rest',
-              title: '組間休息',
+              title: t('restTitle'),
               duration: ex.rest,
               nextPreview: nextText,
               nextExName,
@@ -3267,7 +3614,7 @@
     function startWorkoutSession() {
       const prog = getSelectedProgramme();
       if (!prog.exercises || prog.exercises.length === 0) {
-        showToast('⚠️ 呢個組合仲未有動作，請先加入動作！');
+        showToast(t('toastEmptyProg'));
         switchTab('custom');
         return;
       }
@@ -3338,7 +3685,10 @@
 
       currentStepIndex = idx;
       renderOverallProgressBars();
-      document.getElementById('active-step-indicator').textContent = `步驟 ${idx + 1} / ${workoutQueue.length}`;
+      document.getElementById('active-step-indicator').textContent = t('stepIndicator', {
+        cur: idx + 1,
+        total: workoutQueue.length
+      });
 
       const step = workoutQueue[idx];
       const badge = document.getElementById('phase-badge');
@@ -3361,11 +3711,11 @@
       if (guideBtn) guideBtn.classList.toggle('hidden', !step.guideEx);
       if (prevBtn) prevBtn.disabled = idx <= 0;
       if (skipLabel) {
-        skipLabel.textContent = (step.phase === 'work' && step.exType === 'holds') ? '跳過組 ⏭' : '跳過 ⏭';
+        skipLabel.textContent = (step.phase === 'work' && step.exType === 'holds') ? t('btnSkipSet') : t('btnSkip');
       }
 
       if (step.phase === 'prep') {
-        badge.textContent = '準備就緒 · READY';
+        badge.textContent = t('phaseReady');
         badge.className = 'px-4 py-1 rounded-full text-xs font-black tracking-wider uppercase mb-2 bg-amber-100 text-amber-800 border border-amber-200';
         titleEl.textContent = step.title;
         subEl.textContent = step.subtitle;
@@ -3390,11 +3740,11 @@
         stepTotal = step.duration;
         stepRemaining = step.duration;
         numEl.textContent = stepRemaining;
-        unitEl.textContent = '秒後開始';
+        unitEl.textContent = t('unitPrepSec');
         updateRingProgress(1);
         playCountdownBeep(false);
-        const prepName = speechExerciseName(String(step.title || '').replace(/^準備：/, ''));
-        speakCue(prepName ? `準備，${prepName}` : '準備就緒');
+        const prepName = speechExerciseName(step.prepName || '');
+        speakCue(prepName ? t('voicePrep', { name: prepName }) : t('voicePrepGeneric'));
 
         startWallClockCountdown(
           step.duration,
@@ -3410,15 +3760,28 @@
         );
 
       } else if (step.phase === 'work') {
-        badge.textContent = '進行中 · GO!';
+        badge.textContent = t('phaseGo');
         badge.className = 'px-4 py-1 rounded-full text-xs font-black tracking-wider uppercase mb-2 bg-emerald-100 text-emerald-800 border border-emerald-200';
         titleEl.textContent = step.exName;
-        const noun = step.setNoun || '組';
+        const noun = formatSetNoun(step.setNoun, 1);
         if (step.exType === 'time') {
-          subEl.textContent = `第 ${step.setNum} / ${step.totalSets} ${noun} · 堅持 ${step.targetValue} 秒`;
+          subEl.textContent = t('subTime', {
+            s: step.setNum,
+            total: step.totalSets,
+            noun,
+            nounCap: capitalizeWord(noun),
+            val: step.targetValue
+          });
         } else if (step.exType !== 'holds') {
-          const paceBit = step.paceSeconds ? ` · 約 ${step.paceSeconds} 秒一趟` : '';
-          subEl.textContent = `第 ${step.setNum} / ${step.totalSets} ${noun} · 目標 ${step.targetValue} 下${paceBit}`;
+          const paceBit = step.paceSeconds ? t('subRepsPaceBit', { pace: step.paceSeconds }) : '';
+          subEl.textContent = t('subReps', {
+            s: step.setNum,
+            total: step.totalSets,
+            noun,
+            nounCap: capitalizeWord(noun),
+            val: step.targetValue,
+            paceBit
+          });
         }
         subEl.className = 'text-sm sm:text-base font-bold text-emerald-600 mt-0.5';
 
@@ -3441,9 +3804,12 @@
           stepTotal = step.targetValue;
           stepRemaining = step.targetValue;
           numEl.textContent = stepRemaining;
-          unitEl.textContent = '秒剩餘';
+          unitEl.textContent = t('unitTimeSec');
           updateRingProgress(1);
-          speakCue(`開始，${speechExerciseName(step.exName)}，${step.targetValue} 秒`);
+          speakCue(t('voiceStartTime', {
+            name: speechExerciseName(step.exName),
+            val: step.targetValue
+          }));
 
           startWallClockCountdown(
             step.targetValue,
@@ -3465,11 +3831,14 @@
           numEl.textContent = currentRepCount;
           const paceSeconds = step.paceSeconds || appState.repPaceSeconds;
           unitEl.textContent = step.paceSeconds
-            ? `/ ${stepTotal} 下（約 ${step.paceSeconds} 秒一趟）`
-            : `/ ${stepTotal} 下 (自動計數中)`;
+            ? t('unitRepsPace', { total: stepTotal, pace: step.paceSeconds })
+            : t('unitRepsAuto', { total: stepTotal });
           updateRingProgress(1 / stepTotal);
           playBeepTick();
-          speakCue(`開始，${speechExerciseName(step.exName)}，${step.targetValue} 下`);
+          speakCue(t('voiceStartReps', {
+            name: speechExerciseName(step.exName),
+            val: step.targetValue
+          }));
 
           const paceMs = Math.max(200, Math.round(paceSeconds * 1000));
           activeDeadlineAt = Date.now() + paceMs;
@@ -3498,16 +3867,16 @@
         }
 
       } else if (step.phase === 'rest') {
-        badge.textContent = '休息回氣 · REST';
+        badge.textContent = t('phaseRest');
         badge.className = 'px-4 py-1 rounded-full text-xs font-black tracking-wider uppercase mb-2 bg-sky-100 text-sky-800 border border-sky-200';
-        titleEl.textContent = '組間休息';
-        subEl.textContent = '放鬆一下，準備下一組';
+        titleEl.textContent = t('restTitle');
+        subEl.textContent = t('restSubtitle');
         subEl.className = 'text-sm sm:text-base font-bold text-sky-600 mt-0.5';
 
         // Show next exercise preview GIF during rest if available
         if (step.gifUrl) {
           demoBox.classList.remove('hidden');
-          demoBox.innerHTML = renderExerciseVisualHtml(step.gifUrl, step.anim, '下一個動作示範');
+          demoBox.innerHTML = renderExerciseVisualHtml(step.gifUrl, step.anim, step.nextExName || t('guideDemo'));
         } else {
           demoBox.classList.add('hidden');
         }
@@ -3521,10 +3890,12 @@
         stepTotal = step.duration;
         stepRemaining = step.duration;
         numEl.textContent = stepRemaining;
-        unitEl.textContent = '秒休息';
+        unitEl.textContent = t('unitRestSec');
         updateRingProgress(1);
-        const nextBit = step.nextExChanged && step.nextExName ? `，下一個動作，${speechExerciseName(step.nextExName)}` : '';
-        speakCue(`休息 ${step.duration} 秒${nextBit}`);
+        const nextBit = (step.nextExChanged && step.nextExName)
+          ? t('voiceRestNextBit', { name: speechExerciseName(step.nextExName) })
+          : '';
+        speakCue(t('voiceRest', { sec: step.duration, nextBit }));
 
         startWallClockCountdown(
           step.duration,
@@ -3560,29 +3931,45 @@
       const numEl = document.getElementById('main-counter-number');
       const unitEl = document.getElementById('main-counter-unit');
       const subEl = document.getElementById('active-ex-subtitle');
+      const defaultRel = getLang() === 'en' ? 'Relax' : (getLang() === 'zh-CN' ? '放松' : '放鬆');
 
       function paint() {
         const label = step.repLabels && step.repLabels[repIndex - 1] ? step.repLabels[repIndex - 1] : '';
-        const noun = step.setNoun || '組';
+        const noun = formatSetNoun(step.setNoun, 1);
         if (phase === 'hold') {
           const labelBit = label ? `${label} · ` : '';
-          subEl.textContent = `第 ${step.setNum} / ${step.totalSets} ${noun} · ${labelBit}第 ${repIndex} / ${totalReps} 次`;
+          subEl.textContent = t('subHold', {
+            s: step.setNum,
+            total: step.totalSets,
+            noun,
+            nounCap: capitalizeWord(noun),
+            labelBit,
+            rep: repIndex,
+            reps: totalReps
+          });
           numEl.textContent = remain;
-          unitEl.textContent = '秒 · 停住';
+          unitEl.textContent = t('unitHoldSec');
           updateRingProgress(remain / hold);
         } else {
           const nextLabel = step.repLabels && step.repLabels[repIndex] ? step.repLabels[repIndex] : '';
-          subEl.textContent = nextLabel ? `${step.releaseCue} · 下一項：${nextLabel}` : step.releaseCue;
+          const relCue = step.releaseCue || defaultRel;
+          subEl.textContent = nextLabel ? t('subReleaseNext', { cue: relCue, next: nextLabel }) : relCue;
           numEl.textContent = remain;
-          unitEl.textContent = '秒 · 放鬆';
+          unitEl.textContent = t('unitReleaseSec');
           updateRingProgress(remain / Math.max(1, release));
         }
       }
 
       activeDeadlineAt = Date.now() + hold * 1000;
       paint();
-      const firstLabel = step.repLabels && step.repLabels[0] ? `，${step.repLabels[0]}` : '';
-      speakCue(`開始，${speechExerciseName(step.exName)}${firstLabel}，停住 ${hold} 秒`);
+      const firstLabel = step.repLabels && step.repLabels[0]
+        ? (getLang() === 'en' ? `, ${step.repLabels[0]}` : `，${step.repLabels[0]}`)
+        : '';
+      speakCue(t('voiceStartHold', {
+        name: speechExerciseName(step.exName),
+        labelBit: firstLabel,
+        hold
+      }));
 
       timerInterval = setInterval(() => {
         if (isPaused || activeDeadlineAt == null) return;
@@ -3627,12 +4014,16 @@
         lastShown = remain;
         if (transitionedTo === 'release') {
           playReleaseTone();
-          const nextLabel = step.repLabels && step.repLabels[repIndex] ? `，準備${step.repLabels[repIndex]}` : '';
-          speakCue(`${step.releaseCue || '放鬆'}${nextLabel}`);
+          const nextBit = (step.repLabels && step.repLabels[repIndex])
+            ? t('voiceReleaseNextBit', { next: step.repLabels[repIndex] })
+            : '';
+          speakCue(t('voiceRelease', { cue: step.releaseCue || defaultRel, nextBit }));
         } else if (transitionedTo === 'hold') {
           playBeepTick();
-          const curLabel = step.repLabels && step.repLabels[repIndex - 1] ? `${step.repLabels[repIndex - 1]}，` : '';
-          speakCue(`${curLabel}停住`);
+          const curLabel = step.repLabels && step.repLabels[repIndex - 1]
+            ? (getLang() === 'en' ? `${step.repLabels[repIndex - 1]}, ` : `${step.repLabels[repIndex - 1]}，`)
+            : '';
+          speakCue(t('voiceNextHold', { labelBit: curLabel }));
         }
         paint();
       }, 200);
@@ -3658,17 +4049,17 @@
       }
       isPaused = next;
       const pauseButtons = [
-        { el: document.getElementById('btn-pause-resume'), resumeLabel: '▶ 繼續運動', pauseLabel: '⏸ 暫停' },
-        { el: document.getElementById('btn-rest-pause-resume'), resumeLabel: '▶ 繼續', pauseLabel: '⏸ 暫停' }
+        { el: document.getElementById('btn-pause-resume'), resumeLabel: t('btnResume'), pauseLabel: t('btnPause') },
+        { el: document.getElementById('btn-rest-pause-resume'), resumeLabel: t('btnResumeShort'), pauseLabel: t('btnPause') }
       ];
       pauseButtons.forEach(({ el, resumeLabel, pauseLabel }) => {
         if (!el) return;
         if (isPaused) {
-          el.innerHTML = `<span>${resumeLabel}</span>`;
+          el.innerHTML = `<span>${escapeHtml(resumeLabel)}</span>`;
           el.classList.remove('bg-slate-900');
           el.classList.add('bg-emerald-600');
         } else {
-          el.innerHTML = `<span>${pauseLabel}</span>`;
+          el.innerHTML = `<span>${escapeHtml(pauseLabel)}</span>`;
           el.classList.add('bg-slate-900');
           el.classList.remove('bg-emerald-600');
         }
@@ -3692,7 +4083,7 @@
       stepTotal = Math.max(stepTotal, stepRemaining);
       document.getElementById('main-counter-number').textContent = stepRemaining;
       updateRingProgress(stepRemaining / stepTotal);
-      showToast(`已增加 ${sec} 秒休息時間`, 'sky');
+      showToast(t('toastAddRest', { sec }), 'sky');
     }
 
     function prevWorkoutStep() {
@@ -3755,16 +4146,17 @@
       releaseWakeLock();
       document.getElementById('guide-modal').classList.add('hidden');
       playFanfare();
-      speakCue('今日運動完成，做得好！');
+      speakCue(t('voiceFinish'));
 
       const prog = getSelectedProgramme();
+      const progDisplayName = getLocalizedProgName(prog);
       const activeMs = Math.max(0, Date.now() - workoutStartTime - pausedTotalMs);
       const durationSec = Math.max(1, Math.round(activeMs / 1000));
       const totalSets = prog.exercises.reduce((sum, ex) => sum + ex.sets, 0);
 
       appState.history.push({
         date: getTodayDateStr(),
-        progName: prog.name,
+        progName: progDisplayName,
         durationSec,
         sets: totalSets
       });
@@ -3780,10 +4172,10 @@
       document.getElementById('rest-controls').classList.add('hidden');
       document.getElementById('completion-screen').classList.remove('hidden');
 
-      document.getElementById('complete-prog-title').textContent = `你已完成「${prog.name}」`;
+      document.getElementById('complete-prog-title').textContent = t('completeProg', { name: progDisplayName });
       document.getElementById('complete-duration').textContent = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
-      document.getElementById('complete-sets').textContent = `${totalSets} 組`;
-      document.getElementById('complete-streak').textContent = `${newStreak} 天 🔥`;
+      document.getElementById('complete-sets').textContent = t('valSetCount', { n: totalSets });
+      document.getElementById('complete-streak').textContent = t('completeStreakVal', { n: newStreak });
 
       launchConfetti();
     }
@@ -3863,9 +4255,13 @@
 
     window.addEventListener('DOMContentLoaded', () => {
       loadState();
+      const initialLang = getUrlLangOverride() || normalizeLangCode(appState.lang) || detectBrowserLang();
+      appState.lang = initialLang;
+      applyStaticTranslations();
       applyTheme();
       updateSoundIcons();
       updateVoiceIcons();
+      updateNewExUnitLabel();
       if (window.matchMedia) {
         const mq = window.matchMedia('(prefers-color-scheme: dark)');
         const onSystemThemeChange = () => {
