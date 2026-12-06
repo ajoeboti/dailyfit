@@ -25,6 +25,33 @@ html.native-app select {
   user-select: auto;
 }
 
+/* Edge-to-edge safe-area padding (Capacitor 8 SystemBars + iOS Safari PWA) */
+#main-shell > header {
+  padding-top: calc(0.875rem + var(--safe-area-inset-top, env(safe-area-inset-top, 0px)));
+}
+#main-shell {
+  padding-bottom: calc(6rem + var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px)));
+}
+#bottom-nav {
+  padding-bottom: var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px));
+}
+#toast-container {
+  top: calc(1rem + var(--safe-area-inset-top, env(safe-area-inset-top, 0px)));
+}
+#workout-overlay {
+  padding-top: calc(1rem + var(--safe-area-inset-top, env(safe-area-inset-top, 0px)));
+  padding-bottom: calc(1.25rem + var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px)));
+}
+#guide-modal,
+#quit-confirm-modal {
+  padding-top: calc(1rem + var(--safe-area-inset-top, env(safe-area-inset-top, 0px)));
+  padding-bottom: calc(1rem + var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px)));
+}
+.safe-area-page {
+  padding-top: calc(2rem + var(--safe-area-inset-top, env(safe-area-inset-top, 0px)));
+  padding-bottom: calc(2rem + var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px)));
+}
+
 .tabular-nums {
   font-variant-numeric: tabular-nums;
 }

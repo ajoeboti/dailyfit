@@ -4,8 +4,7 @@
   "webDir": "www",
   "android": {
     "backgroundColor": "#ffffff",
-    "allowMixedContent": false,
-    "adjustMarginsForEdgeToEdge": "auto"
+    "allowMixedContent": false
   },
   "plugins": {
     "SplashScreen": {
@@ -16,9 +15,13 @@
       "androidScaleType": "CENTER_INSIDE",
       "showSpinner": false
     },
+    "SystemBars": {
+      "insetsHandling": "css",
+      "style": "LIGHT",
+      "initialViewportFitValueHint": "cover"
+    },
     "StatusBar": {
-      "overlaysWebView": false,
-      "backgroundColor": "#ffffff",
+      "overlaysWebView": true,
       "style": "LIGHT"
     },
     "LocalNotifications": {
