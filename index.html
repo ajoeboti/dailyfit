@@ -2199,6 +2199,12 @@
       if (themeMeta) {
         themeMeta.setAttribute('content', isDark ? '#0b1120' : '#10b981');
       }
+      const capSystemBars = getCapPlugin('SystemBars');
+      if (capSystemBars && typeof capSystemBars.setStyle === 'function') {
+        try {
+          Promise.resolve(capSystemBars.setStyle({ style: isDark ? 'DARK' : 'LIGHT' })).catch(() => {});
+        } catch (e) {}
+      }
       const capStatusBar = getCapPlugin('StatusBar');
       if (capStatusBar) {
         try {
