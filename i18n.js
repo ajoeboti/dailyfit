@@ -1852,7 +1852,8 @@
       feelOk: '🙂 正常',
       feelTight: '😣 有啲緊',
       toastFeelSaved: '已記錄今日體感：{label}',
-      privacyPolicyLink: '🔒 私隱政策 (Privacy Policy)'
+      privacyPolicyLink: '🔒 私隱政策 (Privacy Policy)',
+      toastPressBackAgain: '再按一次返回鍵離開 DailyFit'
     },
     'zh-TW': {
       pageTitle: '每日動一動 DailyFit — 你的隨身運動倒數教練',
@@ -2162,7 +2163,8 @@
       feelOk: '🙂 正常',
       feelTight: '😣 有點緊',
       toastFeelSaved: '已記錄今日體感：{label}',
-      privacyPolicyLink: '🔒 隱私權政策 (Privacy Policy)'
+      privacyPolicyLink: '🔒 隱私權政策 (Privacy Policy)',
+      toastPressBackAgain: '再按一次返回鍵離開 DailyFit'
     },
     'zh-CN': {
       pageTitle: '每日动一动 DailyFit — 你的随身运动倒数教练',
@@ -2472,7 +2474,8 @@
       feelOk: '🙂 正常',
       feelTight: '😣 有点紧',
       toastFeelSaved: '已记录今日体感：{label}',
-      privacyPolicyLink: '🔒 隐私政策 (Privacy Policy)'
+      privacyPolicyLink: '🔒 隐私政策 (Privacy Policy)',
+      toastPressBackAgain: '再按一次返回键退出 DailyFit'
     },
     en: {
       pageTitle: 'DailyFit — Your Pocket Guided Workout & Posture Timer',
@@ -2782,7 +2785,8 @@
       feelOk: '🙂 Normal',
       feelTight: '😣 A bit tight',
       toastFeelSaved: 'Saved session feel: {label}',
-      privacyPolicyLink: '🔒 Privacy Policy'
+      privacyPolicyLink: '🔒 Privacy Policy',
+      toastPressBackAgain: 'Press back again to exit DailyFit'
     }
   };
 
