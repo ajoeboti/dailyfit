@@ -15,6 +15,15 @@ on:
       - 'assets/**'
       - '.github/workflows/deploy-ftp.yml'
   workflow_dispatch:
+    inputs:
+      protocol:
+        description: 'FTP protocol to use (ftp or ftps)'
+        required: false
+        default: 'ftp'
+        type: choice
+        options:
+          - ftp
+          - ftps
 
 concurrency:
   group: deploy-ftp
@@ -28,9 +37,11 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Prepare static web bundle & normalize FTP path
-        id: prep
+      - name: Prepare static web bundle & pre-flight check
         env:
+          RAW_SERVER: ${{ secrets.FTP_SERVER }}
+          RAW_USER: ${{ secrets.FTP_USERNAME }}
+          RAW_PASS: ${{ secrets.FTP_PASSWORD }}
           RAW_SERVER_DIR: ${{ secrets.FTP_SERVER_DIR }}
         run: |
           rm -rf deploy-dist
@@ -38,16 +49,50 @@ jobs:
           cp index.html i18n.js privacy.html manifest.json sw.js robots.txt sitemap.xml deploy-dist/
           cp -R assets deploy-dist/assets
 
-          DIR="${RAW_SERVER_DIR:-./}"
-          case "$DIR" in
-            */) NORM_DIR="$DIR" ;;
-            *)  NORM_DIR="${DIR}/" ;;
-          esac
-          echo "::add-mask::${NORM_DIR}"
-          echo "server_dir=${NORM_DIR}" >> "$GITHUB_OUTPUT"
+          echo "Pre-flight check (secret values hidden):"
+          echo "- FTP_SERVER length: ${#RAW_SERVER}"
+          echo "- FTP_USERNAME length: ${#RAW_USER}"
+          echo "- FTP_PASSWORD length: ${#RAW_PASS}"
+          echo "- FTP_SERVER_DIR length: ${#RAW_SERVER_DIR}"
 
-          echo "Prepared static deploy bundle:"
-          ls -la deploy-dist
+          case "${RAW_SERVER}" in
+            ftp://*|ftps://*|http://*|https://*)
+              echo "::error::FTP_SERVER should NOT include ftp:// or http:// prefix — use only the hostname or IP (e.g. ftp.joskit.com or 43.241.73.34)."
+              exit 1
+              ;;
+          esac
+
+          TRIM_SERVER="$(printf '%s' "${RAW_SERVER}" | tr -d '[:space:]')"
+          if [ -z "${TRIM_SERVER}" ]; then
+            echo "::error::FTP_SERVER secret is empty or whitespace-only!"
+            exit 1
+          fi
+          if [ "${TRIM_SERVER}" != "${RAW_SERVER}" ]; then
+            echo "::warning::FTP_SERVER contains leading/trailing whitespace or newline!"
+          fi
+          if [ "${TRIM_SERVER}" = "localhost" ] || [ "${TRIM_SERVER}" = "127.0.0.1" ]; then
+            echo "::error::FTP_SERVER is set to localhost/127.0.0.1!"
+            exit 1
+          fi
+
+          if getent ahosts "${TRIM_SERVER}" >/dev/null 2>&1; then
+            echo "- DNS lookup for FTP_SERVER: OK"
+          else
+            echo "::error::DNS lookup failed for FTP_SERVER!"
+            exit 1
+          fi
+
+          if timeout 5 bash -c "exec 3<>/dev/tcp/${TRIM_SERVER}/21" 2>/dev/null; then
+            echo "- TCP port 21 reachable: OK"
+          else
+            echo "::warning::TCP port 21 did not respond within 5s"
+          fi
+
+          case "${RAW_SERVER_DIR}" in
+            */) echo "- FTP_SERVER_DIR trailing slash: OK" ;;
+            "") echo "- FTP_SERVER_DIR empty (will default to ./)" ;;
+            *)  echo "::warning::FTP_SERVER_DIR does not end with '/' — FTP-Deploy-Action requires a trailing slash!" ;;
+          esac
 
       - name: Sync files via FTP
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
@@ -55,6 +100,9 @@ jobs:
           server: ${{ secrets.FTP_SERVER }}
           username: ${{ secrets.FTP_USERNAME }}
           password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ${{ inputs.protocol || 'ftp' }}
+          security: loose
           local-dir: ./deploy-dist/
-          server-dir: ${{ steps.prep.outputs.server_dir }}
+          server-dir: ${{ secrets.FTP_SERVER_DIR || './' }}
           timeout: 60000
+          log-level: standard
