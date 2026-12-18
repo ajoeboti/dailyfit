@@ -1,0 +1,60 @@
+name: Deploy Website via FTP
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'index.html'
+      - 'i18n.js'
+      - 'privacy.html'
+      - 'manifest.json'
+      - 'sw.js'
+      - 'robots.txt'
+      - 'sitemap.xml'
+      - 'assets/**'
+      - '.github/workflows/deploy-ftp.yml'
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-ftp
+  cancel-in-progress: false
+
+jobs:
+  deploy-ftp:
+    name: Deploy to dailyfit.joskit.com
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Prepare static web bundle & normalize FTP path
+        id: prep
+        env:
+          RAW_SERVER_DIR: ${{ secrets.FTP_SERVER_DIR }}
+        run: |
+          rm -rf deploy-dist
+          mkdir -p deploy-dist
+          cp index.html i18n.js privacy.html manifest.json sw.js robots.txt sitemap.xml deploy-dist/
+          cp -R assets deploy-dist/assets
+
+          DIR="${RAW_SERVER_DIR:-./}"
+          case "$DIR" in
+            */) NORM_DIR="$DIR" ;;
+            *)  NORM_DIR="${DIR}/" ;;
+          esac
+          echo "::add-mask::${NORM_DIR}"
+          echo "server_dir=${NORM_DIR}" >> "$GITHUB_OUTPUT"
+
+          echo "Prepared static deploy bundle:"
+          ls -la deploy-dist
+
+      - name: Sync files via FTP
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          local-dir: ./deploy-dist/
+          server-dir: ${{ steps.prep.outputs.server_dir }}
+          timeout: 60000
