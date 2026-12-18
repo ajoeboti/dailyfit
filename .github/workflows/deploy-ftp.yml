@@ -17,13 +17,13 @@ on:
   workflow_dispatch:
     inputs:
       protocol:
-        description: 'FTP protocol to use (ftp or ftps)'
+        description: 'FTP protocol to use (ftps or ftp)'
         required: false
-        default: 'ftp'
+        default: 'ftps'
         type: choice
         options:
-          - ftp
           - ftps
+          - ftp
 
 concurrency:
   group: deploy-ftp
@@ -100,7 +100,7 @@ jobs:
           server: ${{ secrets.FTP_SERVER }}
           username: ${{ secrets.FTP_USERNAME }}
           password: ${{ secrets.FTP_PASSWORD }}
-          protocol: ${{ inputs.protocol || 'ftp' }}
+          protocol: ${{ inputs.protocol || 'ftps' }}
           security: loose
           local-dir: ./deploy-dist/
           server-dir: ${{ secrets.FTP_SERVER_DIR || './' }}
