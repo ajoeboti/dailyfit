@@ -1,4 +1,4 @@
-const CACHE_NAME = 'dailyfit-cache-v12';
+const CACHE_NAME = 'dailyfit-cache-v13';
 const CORE_ASSETS = [
   './',
   './index.html',
