@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://ajoeboti.github.io/dailyfit/sitemap.xml
+Sitemap: https://dailyfit.joskit.com/sitemap.xml

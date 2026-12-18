@@ -2,7 +2,7 @@
 
 一個輕量、免費、免登入、可直接部署於 GitHub Pages 嘅居家運動與頸肩練習倒數計時 Web App（支援廣東話／繁體中文／簡體中文／English、深色模式及 100% 離線 PWA）。
 
-🔗 **線上使用**：https://ajoeboti.github.io/dailyfit/  
+🔗 **線上使用**：https://dailyfit.joskit.com/  
 ☕ **請我飲杯咖啡**：https://buymeacoffee.com/ajoeboti
 
 ## 主要功能
